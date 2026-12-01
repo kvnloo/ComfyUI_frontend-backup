@@ -2350,6 +2350,156 @@
       }
     }
   },
+  "ByteDanceSeedAudio15": {
+    "description": "Generieren Sie mit ByteDance Seed Audio 1.5 aus einem Prompt Sprache, Dialoge mit mehreren Sprechern und Lieder mit Liedtexten sowie umgebende Atmosphäre, Soundeffekte und Musik. Klonen Sie bis zu 6 Stimmen aus Clips, verwenden Sie eine voreingestellte Stimme oder lassen Sie ein Charakterbild die Stimme auswählen. Bis zu 6 Minuten Audio.",
+    "display_name": "ByteDance Seed Audio 1.5",
+    "inputs": {
+      "control_after_generate": {
+        "name": "Steuerung nach Generierung"
+      },
+      "pitch_rate": {
+        "name": "pitch_rate",
+        "tooltip": "Tonhöhenverschiebung in Halbtönen."
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "Schreiben Sie die genauen zu sprechenden oder singenden Worte in Anführungszeichen; das Modell lehnt Prompts ohne gesprochene Worte ab, daher schlagen Prompts nur mit Soundeffekten oder Musik fehl. Beschreiben Sie Stimmen, Emotionen und Sounds außerhalb der Anführungszeichen. Verweisen Sie in Socket-Reihenfolge mit @Audio1, @Audio2, ... auf Sprachclips. Verwenden Sie für eine festgelegte Länge Zeitstempel wie [0.0s:5.0s] oder geben Sie an, was den Rest füllt (zum Beispiel „Musik läuft bis zum Ende weiter“), da das Modell andernfalls möglicherweise vor sich hin plappert. Bis zu 6 Minuten."
+      },
+      "reference_mode": {
+        "name": "reference_mode"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch."
+      },
+      "speech_rate": {
+        "name": "speech_rate",
+        "tooltip": "Beschleunigt (positiv) oder verlangsamt (negativ) die fertige Sprache."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      },
+      "1": {
+        "name": "Untertitel",
+        "tooltip": null
+      }
+    }
+  },
+  "ByteDanceSeedAudio15StemSeparation": {
+    "description": "Teilt Audio (2 s – 6 Min.) mit ByteDance Seed Audio 1.5 in Gesang, Soundeffekte und Musik auf. Funktioniert am besten bei Dialogen, Filmen und Videos; Lieder werden oft durch den Inhaltsfilter von ByteDance abgelehnt.",
+    "display_name": "ByteDance Seed Audio 1.5 Stem-Separation",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "control_after_generate": {
+        "name": "Steuerung nach Generierung"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Gesang",
+        "tooltip": null
+      },
+      "1": {
+        "name": "Effekte",
+        "tooltip": null
+      },
+      "2": {
+        "name": "Musik",
+        "tooltip": null
+      }
+    }
+  },
+  "ByteDanceSeedAudio15VideoToAudio": {
+    "description": "Vertonen Sie ein Video mit ByteDance Seed Audio 1.5: auf das Bild abgestimmte Sprache mit passender Atmosphäre, Soundeffekten und Musik. Klonen Sie bis zu 6 Stimmen aus Clips oder verwenden Sie eine voreingestellte Stimme. Gibt das Video mit seinem neuen Soundtrack, den Soundtrack allein und Untertitel zurück.",
+    "display_name": "ByteDance Seed Audio 1.5 Video zu Audio",
+    "inputs": {
+      "control_after_generate": {
+        "name": "Steuerung nach Generierung"
+      },
+      "pitch_rate": {
+        "name": "pitch_rate",
+        "tooltip": "Tonhöhenverschiebung in Halbtönen."
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "Schreiben Sie die genauen zu sprechenden oder singenden Worte in Anführungszeichen; das Modell lehnt Prompts ohne gesprochene Worte ab, daher schlagen Prompts nur mit Soundeffekten oder Musik fehl. Beschreiben Sie Stimmen, Emotionen und Sounds außerhalb der Anführungszeichen. Verweisen Sie in Socket-Reihenfolge mit @Audio1, @Audio2, ... auf Sprachclips. Schreiben Sie bei einem Video, in dem jemand spricht, auf, was diese Person sagt; diese Person behält ihre eigene Stimme. Das Audio ist so lang wie das Video."
+      },
+      "reference_mode": {
+        "name": "reference_mode"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch."
+      },
+      "video": {
+        "name": "Video",
+        "tooltip": "4 Sekunden bis 6 Minuten. Videos größer als 1920x1080 werden herunterskaliert, und das Ausgabevideo behält diese Größe bei."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      },
+      "1": {
+        "tooltip": null
+      },
+      "2": {
+        "name": "Untertitel",
+        "tooltip": null
+      }
+    }
+  },
+  "ByteDanceSeedAudio15VideoTranslation": {
+    "description": "Übersetzen Sie die Sprache in einem Video mit ByteDance Seed Audio 1.5 in eine andere Sprache, wobei die Stimmen der Sprecher, die Hintergrundmusik und die Soundeffekte erhalten bleiben. Gibt das synchronisierte Video, seinen neuen Soundtrack sowie Untertitel in der Ziel- und Originalsprache zurück.",
+    "display_name": "ByteDance Seed Audio 1.5 Videoübersetzung",
+    "inputs": {
+      "control_after_generate": {
+        "name": "Steuerung nach Generierung"
+      },
+      "dialogue_enhancement": {
+        "name": "dialogue_enhancement",
+        "tooltip": "Hebt die synchronisierte Stimme über die Hintergrundmusik an."
+      },
+      "seed": {
+        "name": "Seed",
+        "tooltip": "Der Seed steuert, ob der Node erneut ausgeführt wird; die Ergebnisse sind unabhängig vom Seed nicht deterministisch."
+      },
+      "target_language": {
+        "name": "target_language"
+      },
+      "translation": {
+        "name": "translation"
+      },
+      "video": {
+        "name": "Video",
+        "tooltip": "4 Sekunden bis 6 Minuten, mit hörbarer Sprache. Videos größer als 1920x1080 werden herunterskaliert, und das Ausgabevideo behält diese Größe bei."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      },
+      "1": {
+        "tooltip": null
+      },
+      "2": {
+        "name": "Untertitel",
+        "tooltip": null
+      },
+      "3": {
+        "name": "source_subtitles",
+        "tooltip": null
+      }
+    }
+  },
   "ByteDanceSeedNode": {
     "description": "Generiert Textantworten mit den Seed-2.0-Modellen von ByteDance. Geben Sie einen Text-Prompt und optional ein oder mehrere Bilder oder Videos für multimodalen Kontext an.",
     "display_name": "ByteDance Seed",
@@ -3477,7 +3627,8 @@
         "tooltip": "Bild(er), auf die die Farbtransformation angewendet wird."
       },
       "method": {
-        "name": "Methode"
+        "name": "Methode",
+        "tooltip": "reinhard_lab: Passt Lab-Mittelwert und -Streuung an. mkl_lab: Passt die Lab-Kovarianz an. histogram: Passt RGB-Histogramme an. wavelet: Übernimmt niedrige Frequenzen aus der Referenz und behält feine Details bei. Benötigt dasselbe Bild wie die Referenz (z. B. die Eingabe vor dem Upscaling) und ignoriert source_stats."
       },
       "source_stats": {
         "name": "source_stats",
@@ -20192,11 +20343,11 @@
       },
       "custom_height": {
         "name": "custom_height",
-        "tooltip": "Wird nur verwendet, wenn `size` auf „Custom“ gesetzt ist. Muss ein Vielfaches von 16 sein (nur GPT Image 2)."
+        "tooltip": "Wird nur verwendet, wenn `size` auf „Custom“ eingestellt ist. Muss ein Vielfaches von 16 sein."
       },
       "custom_width": {
         "name": "custom_width",
-        "tooltip": "Wird nur verwendet, wenn `size` auf „Custom“ gesetzt ist. Muss ein Vielfaches von 16 sein (nur GPT Image 2)."
+        "tooltip": "Wird nur verwendet, wenn `size` auf „Custom“ eingestellt ist. Muss ein Vielfaches von 16 sein."
       },
       "image": {
         "name": "Bild",
@@ -20227,7 +20378,7 @@
       },
       "size": {
         "name": "Größe",
-        "tooltip": "Bildgröße. Wählen Sie „Custom“, um die benutzerdefinierte Breite und Höhe zu verwenden (nur GPT Image 2)."
+        "tooltip": "Bildgröße. Wählen Sie „Custom“, um die benutzerdefinierte Breite und Höhe zu verwenden."
       }
     },
     "outputs": {
@@ -27795,6 +27946,137 @@
       }
     }
   },
+  "TencentHunyuan3D36ImageToModelNode": {
+    "display_name": "Hunyuan3D 3.6: Bild(er) zu Modell",
+    "inputs": {
+      "control_after_generate": {
+        "name": "Steuerung nach Generierung"
+      },
+      "face_count": {
+        "name": "face_count",
+        "tooltip": "Ungefähres Ziel; das Ergebnis kann abweichen."
+      },
+      "generate_type": {
+        "name": "generate_type",
+        "tooltip": "Geometry gibt ein untexturiertes Mesh nur als GLB zurück."
+      },
+      "generate_type_bake_lighting": {
+        "name": "bake_lighting"
+      },
+      "generate_type_pbr": {
+        "name": "pbr"
+      },
+      "generate_type_texture_resolution": {
+        "name": "texture_resolution"
+      },
+      "image": {
+        "name": "Bild",
+        "tooltip": "Vorderansicht."
+      },
+      "image_back": {
+        "name": "image_back"
+      },
+      "image_left": {
+        "name": "image_left"
+      },
+      "image_right": {
+        "name": "image_right"
+      },
+      "seed": {
+        "name": "Seed",
+        "tooltip": "Der Seed steuert, ob der Node erneut ausgeführt wird; die Ergebnisse sind unabhängig vom Seed nicht deterministisch."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "GLB",
+        "tooltip": null
+      },
+      "1": {
+        "name": "OBJ",
+        "tooltip": null
+      },
+      "2": {
+        "name": "texture_image",
+        "tooltip": null
+      },
+      "3": {
+        "name": "metallic",
+        "tooltip": null
+      },
+      "4": {
+        "name": "normal",
+        "tooltip": null
+      },
+      "5": {
+        "name": "roughness",
+        "tooltip": null
+      }
+    }
+  },
+  "TencentHunyuan3D36TextToModelNode": {
+    "display_name": "Hunyuan3D 3.6: Text zu Modell",
+    "inputs": {
+      "control_after_generate": {
+        "name": "Steuerung nach der Generierung"
+      },
+      "face_count": {
+        "name": "face_count",
+        "tooltip": "Ungefährer Zielwert; das Ergebnis kann abweichen."
+      },
+      "generate_type": {
+        "name": "generate_type",
+        "tooltip": "Geometrie gibt ein Mesh ohne Textur ausschließlich als GLB zurück."
+      },
+      "generate_type_bake_lighting": {
+        "name": "bake_lighting"
+      },
+      "generate_type_pbr": {
+        "name": "pbr"
+      },
+      "generate_type_texture_resolution": {
+        "name": "texture_resolution"
+      },
+      "prompt": {
+        "name": "Prompt",
+        "tooltip": "Bis zu 1024 Zeichen."
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch."
+      },
+      "style": {
+        "name": "Stil",
+        "tooltip": "qinghuaci ist blau-weißes Porzellan."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "GLB",
+        "tooltip": null
+      },
+      "1": {
+        "name": "OBJ",
+        "tooltip": null
+      },
+      "2": {
+        "name": "texture_image",
+        "tooltip": null
+      },
+      "3": {
+        "name": "metallic",
+        "tooltip": null
+      },
+      "4": {
+        "name": "normal",
+        "tooltip": null
+      },
+      "5": {
+        "name": "roughness",
+        "tooltip": null
+      }
+    }
+  },
   "TencentHyNode": {
     "description": "Generieren Sie Textantworten mit Tencents Hy4-Modell. Geben Sie einen Text-Prompt und optional ein oder mehrere Bilder als Kontext an.",
     "display_name": "Tencent HY",
@@ -29416,7 +29698,7 @@
       },
       "face_limit": {
         "name": "Flächenlimit",
-        "tooltip": "Maximale Anzahl von Flächen. Mit -1 wählt Tripo die Anzahl adaptiv aus (etwa 1,4 Mio. Flächen bei v3.x standard, 2 Mio. bei detailed). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
+        "tooltip": "Maximale Anzahl an Flächen. -1 lässt Tripo die Auswahl adaptiv treffen (etwa 1,4 Mio. Flächen bei v3.1, 1,9 Mio. bei v3.5; mit detaillierter Geometrie 2 Mio. bzw. 4,7 Mio.). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
       },
       "geometry_quality": {
         "name": "Geometriequalität"
@@ -29463,6 +29745,10 @@
       },
       "texture_seed": {
         "name": "Textur-Seed"
+      },
+      "upscale": {
+        "name": "Hochskalieren",
+        "tooltip": "Skaliert das Eingabebild vor der Generierung hoch (bei Text to Model das generierte Konzeptbild). Starke Verbesserung bei Bildern unter etwa 256 px, darüber gering. Nur mit model_version v3.5-20261108."
       }
     },
     "outputs": {
@@ -29493,7 +29779,7 @@
       },
       "face_limit": {
         "name": "face_limit",
-        "tooltip": "Maximale Anzahl von Flächen. Mit -1 wählt Tripo die Anzahl adaptiv aus (etwa 1,4 Mio. Flächen bei v3.x standard, 2 Mio. bei detailed). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
+        "tooltip": "Maximale Anzahl an Flächen. -1 lässt Tripo die Auswahl adaptiv treffen (etwa 1,4 Mio. Flächen bei v3.1, 1,9 Mio. bei v3.5; mit detaillierter Geometrie 2 Mio. bzw. 4,7 Mio.). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
       },
       "geometry_quality": {
         "name": "geometry_quality"
@@ -29536,6 +29822,10 @@
       },
       "texture_seed": {
         "name": "texture_seed"
+      },
+      "upscale": {
+        "name": "Hochskalieren",
+        "tooltip": "Skaliert das Eingabebild vor der Generierung hoch (bei Text to Model das generierte Konzeptbild). Starke Verbesserung bei Bildern unter etwa 256 px, darüber gering. Nur mit model_version v3.5-20261108."
       }
     },
     "outputs": {
@@ -29636,7 +29926,7 @@
       },
       "face_limit": {
         "name": "face_limit",
-        "tooltip": "Maximale Anzahl von Flächen. Mit -1 wählt Tripo die Anzahl adaptiv aus (etwa 1,4 Mio. Flächen bei v3.x standard, 2 Mio. bei detailed). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
+        "tooltip": "Maximale Anzahl an Flächen. -1 lässt Tripo die Auswahl adaptiv treffen (etwa 1,4 Mio. Flächen bei v3.1, 1,9 Mio. bei v3.5; mit detaillierter Geometrie 2 Mio. bzw. 4,7 Mio.). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
       },
       "geometry_quality": {
         "name": "geometry_quality"
@@ -29688,6 +29978,10 @@
       },
       "texture_seed": {
         "name": "texture_seed"
+      },
+      "upscale": {
+        "name": "Hochskalieren",
+        "tooltip": "Skaliert das Eingabebild vor der Generierung hoch (bei Text to Model das generierte Konzeptbild). Starke Verbesserung bei Bildern unter etwa 256 px, darüber gering. Nur mit model_version v3.5-20261108."
       }
     },
     "outputs": {
@@ -30408,7 +30702,7 @@
       },
       "face_limit": {
         "name": "face_limit",
-        "tooltip": "Maximale Anzahl von Flächen. Mit -1 wählt Tripo die Anzahl adaptiv aus (etwa 1,4 Mio. Flächen bei v3.x standard, 2 Mio. bei detailed). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
+        "tooltip": "Maximale Anzahl an Flächen. -1 lässt Tripo die Auswahl adaptiv treffen (etwa 1,4 Mio. Flächen bei v3.1, 1,9 Mio. bei v3.5; mit detaillierter Geometrie 2 Mio. bzw. 4,7 Mio.). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
       },
       "geometry_quality": {
         "name": "geometry_quality"
@@ -30455,6 +30749,10 @@
       },
       "texture_seed": {
         "name": "texture_seed"
+      },
+      "upscale": {
+        "name": "Hochskalieren",
+        "tooltip": "Skaliert das Eingabebild vor der Generierung hoch (bei Text to Model das generierte Konzeptbild). Starke Verbesserung bei Bildern unter etwa 256 px, darüber gering. Nur mit model_version v3.5-20261108."
       }
     },
     "outputs": {
@@ -30485,7 +30783,7 @@
       },
       "face_limit": {
         "name": "face_limit",
-        "tooltip": "Maximale Anzahl von Flächen. Mit -1 wählt Tripo die Anzahl adaptiv aus (etwa 1,4 Mio. Flächen bei v3.x standard, 2 Mio. bei detailed). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
+        "tooltip": "Maximale Anzahl an Flächen. -1 lässt Tripo die Auswahl adaptiv treffen (etwa 1,4 Mio. Flächen bei v3.1, 1,9 Mio. bei v3.5; mit detaillierter Geometrie 2 Mio. bzw. 4,7 Mio.). Tripo begrenzt Quad-Meshes stillschweigend auf 150.000."
       },
       "geometry_quality": {
         "name": "geometry_quality"
@@ -30528,6 +30826,10 @@
       },
       "texture_seed": {
         "name": "texture_seed"
+      },
+      "upscale": {
+        "name": "Hochskalieren",
+        "tooltip": "Skaliert das Eingabebild vor der Generierung hoch (bei Text to Model das generierte Konzeptbild). Starke Verbesserung bei Bildern unter etwa 256 px, darüber gering. Nur mit model_version v3.5-20261108."
       }
     },
     "outputs": {
