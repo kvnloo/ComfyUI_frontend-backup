@@ -1268,7 +1268,7 @@ const {
       normalizeModelThreadId(threadId.value)
     )
       return
-    void modelSelectionStore.load(failedThreadId, { force: true })
+    void modelSelectionStore.handleTurnModelUnavailable(failedThreadId)
   },
   onThreadStarted: (source) =>
     useTelemetry()?.trackAgentThreadStarted({ source }),
@@ -1705,8 +1705,11 @@ watch(
   [threadId, () => workspaceStore.activeWorkspaceId],
   ([nextThreadId, nextWorkspaceId], previous) => {
     const previousWorkspaceId = previous?.[1]
+    const workspaceChanged =
+      previous !== undefined && nextWorkspaceId !== previousWorkspaceId
+    if (workspaceChanged) modelSelectionStore.reset()
     void modelSelectionStore.load(nextThreadId, {
-      force: previous !== undefined && nextWorkspaceId !== previousWorkspaceId
+      force: workspaceChanged
     })
   },
   { immediate: true }
