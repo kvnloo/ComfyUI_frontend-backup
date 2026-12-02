@@ -1188,6 +1188,7 @@
   },
   "helpCenter": {
     "feedback": "Give Feedback",
+    "askAgent": "Ask agent",
     "docs": "Docs",
     "github": "Github",
     "help": "Help & Support",
@@ -1297,6 +1298,8 @@
     "loading": "Loading templates...",
     "noResults": "No templates found",
     "noResultsHint": "Try adjusting your search or filters",
+    "noResultsAskAgent": "Try other words, or {askAgent}",
+    "askAgentForHelp": "ask agent for help",
     "allTemplates": "All Templates",
     "modelFilter": "Model Filter",
     "useCaseFilter": "Tasks",
