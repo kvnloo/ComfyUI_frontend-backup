@@ -89,6 +89,7 @@ import {
   fetchHistory,
   fetchJobAssets,
   fetchJobDetail,
+  fetchJobOutputDescriptors,
   fetchQueue
 } from './jobs/fetchJobs'
 
@@ -1691,6 +1692,26 @@ export class ComfyApi extends EventTarget {
     signal?: AbortSignal
   ): Promise<JobDetail | undefined> {
     return fetchJobDetail(this.fetchApi.bind(this), jobId, signal)
+  }
+
+  async getJobOutputDescriptors(
+    jobId: string,
+    signal?: AbortSignal,
+    revision?: string
+  ) {
+    if (
+      !this.ports.isCloud &&
+      this.getServerFeature('job_output_descriptors') === true
+    ) {
+      return fetchJobOutputDescriptors(
+        this.fetchApi.bind(this),
+        jobId,
+        signal,
+        revision
+      )
+    }
+    const detail = await this.getJobDetail(jobId, signal)
+    return detail?.outputs
   }
 
   /**
