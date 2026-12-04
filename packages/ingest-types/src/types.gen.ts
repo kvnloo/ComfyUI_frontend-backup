@@ -4781,7 +4781,7 @@ export type Cccjson = {
   readonly draft_generation?: number
   readonly edit_sequence?: number
   /**
-   * Reserved read-only key; a save accepts and ignores it. A later release returns it on the draft item read.
+   * RFC3339 UTC time the record first went public on the Hub; null before that, including while a scheduled launch is still ahead. Draft item read only.
    */
   readonly first_published_at?: string | null
   /**
@@ -4805,7 +4805,7 @@ export type Cccjson = {
    */
   readonly saved_by_uid?: string
   /**
-   * Reserved read-only key; a save accepts and ignores it. A later release returns it on the draft item read.
+   * RFC3339 UTC time the record first went live on cloud_templates or local_templates; null before that, including while a scheduled launch is still ahead. Draft item read only.
    */
   readonly template_first_published_at?: string | null
   /**
@@ -10997,6 +10997,47 @@ export type TeamCreditStops = {
    */
   default_stop_index: number
   stops: Array<TeamCreditStop>
+}
+
+/**
+ * The template catalog cache of local ComfyUI, for support.
+ */
+export type TemplateCatalogStatus = {
+  /**
+   * Origin of the Comfy Content Catalog, chosen by --comfy-api-base
+   */
+  catalog_url: string
+  /**
+   * The ComfyUI version the cached lists were fetched for
+   */
+  comfyui_version: string
+  lists: Array<{
+    /**
+     * ETag of the cached full list
+     */
+    etag: string | null
+    /**
+     * Unix time of the last successful fetch or 304 check
+     */
+    fetched_at: number
+    /**
+     * Why the last check failed, or null after a successful one
+     */
+    last_error: string | null
+    locale: string
+    /**
+     * snapshot_id of the cached full list
+     */
+    snapshot_id: string
+    /**
+     * catalog, or cache when the last check failed
+     */
+    source: 'catalog' | 'cache'
+    /**
+     * Number of templates in the cached list
+     */
+    templates: number
+  }>
 }
 
 /**
@@ -19162,6 +19203,14 @@ export type GetFeaturesResponses = {
      */
     supports_preview_metadata?: boolean
     /**
+     * Local ComfyUI only: whether the server serves core workflow templates from the Comfy Content Catalog on /api/v1/catalog/templates and /api/v1/catalog/media. True with --templates-source auto, unless --offline or the ComfyUI version is not a plain x.y.z. Not settable with --feature-flag.
+     */
+    template_catalog?: boolean
+    /**
+     * Whether to offer the unified Platform shell. Evaluates the PostHog rollout for signed-in and signed-out callers. Defaults to false when unavailable.
+     */
+    unified_platform_enabled?: boolean
+    /**
      * Global switch, the same for every caller and readable without credentials. When true, first-party sites send the credentialed /api/features read and take behaviour from its per-user unified_web_session. It grants nothing itself. Defaults to false.
      */
     web_session_probe?: boolean
@@ -22548,6 +22597,50 @@ export type GetTaskResponses = {
 
 export type GetTaskResponse = GetTaskResponses[keyof GetTaskResponses]
 
+export type RefreshTemplateCatalogData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/api/templates/refresh'
+}
+
+export type RefreshTemplateCatalogErrors = {
+  /**
+   * Called again within 10 seconds (`REFRESH_TOO_SOON`)
+   */
+  429: ErrorResponse
+}
+
+export type RefreshTemplateCatalogError =
+  RefreshTemplateCatalogErrors[keyof RefreshTemplateCatalogErrors]
+
+export type RefreshTemplateCatalogResponses = {
+  /**
+   * The cache after the check
+   */
+  200: TemplateCatalogStatus
+}
+
+export type RefreshTemplateCatalogResponse =
+  RefreshTemplateCatalogResponses[keyof RefreshTemplateCatalogResponses]
+
+export type GetTemplateCatalogStatusData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/api/templates/status'
+}
+
+export type GetTemplateCatalogStatusResponses = {
+  /**
+   * The template catalog cache
+   */
+  200: TemplateCatalogStatus
+}
+
+export type GetTemplateCatalogStatusResponse =
+  GetTemplateCatalogStatusResponses[keyof GetTemplateCatalogStatusResponses]
+
 export type UploadImageData = {
   body: {
     /**
@@ -25589,7 +25682,7 @@ export type ListCatalogTemplatesData = {
       | 'he'
       | 'it'
     /**
-     * A plain ComfyUI version such as `0.3.60`. Hides templates whose minimum ComfyUI version is higher. Keeps templates with no minimum. Local and Desktop send it. Cloud does not.
+     * A plain ComfyUI version such as `0.3.60`. Hides templates whose minimum ComfyUI version is higher. Keeps templates with no minimum. Local and Desktop send it when they call the catalog directly. Local ComfyUI's server adds it itself and returns 400 when the browser sends it. Cloud does not send it.
      */
     comfyui_version?: string
     /**
@@ -25661,7 +25754,7 @@ export type ListCatalogTemplatesErrors = {
    */
   429: ErrorResponse
   /**
-   * `CATALOG_NOT_READY`: the pod has no snapshot yet, the surface has no published templates, or the mode is not available yet. When ingest cannot reach catalog-api, or catalog-api does not run, ingest answers 503 with no body and no Retry-After, like every catalog route. A client must treat any 503 as not ready
+   * `CATALOG_NOT_READY`: the pod has no snapshot yet, the surface has no published templates, or the mode is not available yet. When ingest cannot reach catalog-api, or catalog-api does not run, ingest answers 503 with no body and no Retry-After, like every catalog route. Local ComfyUI answers 503 `CATALOG_NOT_READY` with no Retry-After when it cannot reach the catalog (both modes) and, for `view=full`, has nothing cached. A client must treat any 503 as not ready
    */
   503: ErrorResponse
 }

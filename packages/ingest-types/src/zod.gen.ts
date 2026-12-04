@@ -2562,9 +2562,12 @@ export const zCccStaffPermissions = z.object({
   display_name: z.string().max(200).optional(),
   updated_at: z.iso.datetime(),
   updated_by: z.string(),
-  version: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
-  })
+  version: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
+    })
 })
 
 export const zCccStagingMediaUse = z.object({
@@ -6386,6 +6389,25 @@ export const zBillingPlansResponse = z.object({
 })
 
 /**
+ * The template catalog cache of local ComfyUI, for support.
+ */
+export const zTemplateCatalogStatus = z.object({
+  catalog_url: z.string(),
+  comfyui_version: z.string(),
+  lists: z.array(
+    z.object({
+      etag: z.string().nullable(),
+      fetched_at: z.number(),
+      last_error: z.string().nullable(),
+      locale: z.string(),
+      snapshot_id: z.string(),
+      source: z.enum(['catalog', 'cache']),
+      templates: z.int()
+    })
+  )
+})
+
+/**
  * One persisted tool call attached to an assistant message's content.tool_calls (services/agent/internal/persist.ToolCallSummary), so a chat reload can render the tool-call history a turn produced. Display data only — raw arguments/results are never projected here. The optional produced_asset field is a strict exception containing only the server-recorded id/hash from a successful asset-producing media call. Only terminal rows (status ok/error) are ever surfaced; a row a dead turn left in pending/running has no wire-status mapping and is dropped rather than shown as a perpetual-progress chip.
  * This object is projected at read time by services/agent/internal/persist.ToolCallsForThread from agent_tool_calls; it is never stored in agent_messages.content, so there is no legacy persisted shape. Because of that projection the contract holds for every row ever served: tool_call_id is always present (it falls back to id for rows written before the column existed), status is always one of the enum values (the audit-table word "ok" is translated by ToolCallWireStatus), and duration_ms is always an integer when present. Clients (the frontend's zPersistedToolCallSummary) must not relax these fields to parse "historical" rows — a row that fails this schema is a server bug (BE-20134).
  */
@@ -8684,6 +8706,8 @@ export const zGetFeaturesResponse = z.object({
   sso_enabled: z.boolean().optional(),
   stripe_publishable_key: z.string().optional(),
   supports_preview_metadata: z.boolean().optional(),
+  template_catalog: z.boolean().optional(),
+  unified_platform_enabled: z.boolean().optional(),
   web_session_probe: z.boolean().optional()
 })
 
@@ -9303,6 +9327,16 @@ export const zGetTaskPath = z.object({
  * Success - Task details retrieved
  */
 export const zGetTaskResponse = zTaskResponse
+
+/**
+ * The cache after the check
+ */
+export const zRefreshTemplateCatalogResponse = zTemplateCatalogStatus
+
+/**
+ * The template catalog cache
+ */
+export const zGetTemplateCatalogStatusResponse = zTemplateCatalogStatus
 
 export const zUploadImageBody = z.object({
   image: z.string(),
@@ -10081,9 +10115,12 @@ export const zGetCccPublicCacheAuthorityResponse = z.object({
 })
 
 export const zGetCccRevisionItemPath = z.object({
-  rev: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
-  }),
+  rev: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
+    }),
   uid: z.uuid()
 })
 
