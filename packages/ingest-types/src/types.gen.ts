@@ -144,6 +144,7 @@ export type AgentAdmissionError = {
    */
   blocking_budgets?: Array<SpendBudgetDetail>
   budget?: SpendBudgetDetail
+  charge?: RefusalCharge
   denied_reason?: string
   error: {
     /**
@@ -8258,7 +8259,7 @@ export type ListWorkspacesResponse = {
   default_workspace_id?: string
   denied_reasons?: WorkspaceCreationDenials
   /**
-   * Owner membership count at which new workspace creation is refused, including the personal workspace. This is a creation-only threshold; other owner assignments can raise the actual count above it.
+   * This account's owner membership count at which new workspace creation is refused, including the personal workspace. Staff can set it per account, so it differs between accounts: render this value and never a client-side constant. Served for every account, including one an SSO organization manages, where can_create_workspace is false for that reason instead. This is a creation-only threshold; other owner assignments can raise the actual count above it.
    */
   max_owned_workspaces: number
   workspaces: Array<WorkspaceWithRole>
@@ -9853,6 +9854,7 @@ export type PromptPaymentRequired = {
    */
   blocking_budgets?: Array<SpendBudgetDetail>
   budget?: SpendBudgetDetail
+  charge?: RefusalCharge
   /**
    * The billing policy reason for a hard-budget refusal.
    */
@@ -10137,6 +10139,18 @@ export type QueueManageResponse = {
  */
 export type RateLimitExceededError = {
   error: string
+}
+
+/**
+ * What a refused request charged. Present on `402` refusals only; treat a missing object as unknown. Facts cover the refused request, not earlier requests of the same turn.
+ */
+export type RefusalCharge = {
+  /**
+   * Whether the refused request took credits. A one-time free grant added while the request was being checked is not counted.
+   */
+  credits_charged: 'yes' | 'no' | 'unknown'
+  free_run_consumed: 'yes' | 'no' | 'unknown'
+  gpu_billed: 'yes' | 'no' | 'unknown'
 }
 
 /**
@@ -11888,7 +11902,7 @@ export type WorkspaceCreationLimitError = {
   code: 'OWNED_WORKSPACE_LIMIT'
   denied_reasons: WorkspaceCreationDenials
   /**
-   * Owner membership threshold for new workspace creation, including the personal workspace. Other owner assignments can raise the actual count above it.
+   * The threshold this refusal applied: this account's owner membership limit for new workspace creation, including the personal workspace. Staff can set it per account, so it differs between accounts. Other owner assignments can raise the actual count above it.
    */
   max_owned_workspaces: number
   message: string
@@ -21646,7 +21660,7 @@ export type ExecutePromptErrors = {
    */
   401: ErrorResponse
   /**
-   * The account cannot run this submission; nothing was queued and retrying unchanged will not resolve the refusal. Disambiguated by the body's `error.type`, NOT by parsing `error.message`: `PAYMENT_REQUIRED` (no active subscription, no funds, blocked tier), `CLOUD_SUBSCRIPTION_REQUIRED`, `FREE_TIER_EXHAUSTED`, `PARTNER_NODE_PAYMENT_REQUIRED`, or `MODEL_PAYMENT_REQUIRED`. A `PAYMENT_REQUIRED` body may also carry `error.reason`, the billing policy's reason for the refusal, e.g. `subscription_inactive`, `no_funds` or `manual_block`; treat an absent or unknown reason as the generic refusal. When the free-tier master switch is enabled, `CLOUD_SUBSCRIPTION_REQUIRED` may carry `error.reason: google_sign_in_required` for the Google-session gate. This identifies the gate hit, not a promise of unused allowance or partner-node eligibility; later free-tier checks still apply. A hard cap responds with top-level `error_type: budget_exceeded`, `denied_reason` and `budget`. Only workspace Owners receive amounts and `blocking_budgets`.
+   * The account cannot run this submission; nothing was queued and retrying unchanged will not resolve the refusal. Disambiguated by the body's `error.type`, NOT by parsing `error.message`: `PAYMENT_REQUIRED` (no active subscription, no funds, blocked tier), `CLOUD_SUBSCRIPTION_REQUIRED`, `FREE_TIER_EXHAUSTED`, `PARTNER_NODE_PAYMENT_REQUIRED`, or `MODEL_PAYMENT_REQUIRED`. A `PAYMENT_REQUIRED` body may also carry `error.reason`, the billing policy's reason for the refusal, e.g. `subscription_inactive`, `no_funds` or `manual_block`; treat an absent or unknown reason as the generic refusal. When the free-tier master switch is enabled, `CLOUD_SUBSCRIPTION_REQUIRED` may carry `error.reason: google_sign_in_required` for the Google-session gate. This identifies the gate hit, not a promise of unused allowance or partner-node eligibility; later free-tier checks still apply. A hard cap responds with top-level `error_type: budget_exceeded`, `denied_reason` and `budget`. Only workspace Owners receive amounts and `blocking_budgets`. Hard-budget, `FREE_TIER_EXHAUSTED` and `CLOUD_SUBSCRIPTION_REQUIRED` refusals include `charge` facts for the refused submission.
    */
   402: PromptPaymentRequired
   /**
@@ -27920,7 +27934,7 @@ export type CreateWorkspaceErrors = {
    */
   404: ErrorResponse
   /**
-   * The account already owns the maximum number of live workspaces
+   * The account already owns its limit of live workspaces (max_owned_workspaces)
    */
   409: WorkspaceCreationLimitError
   /**
