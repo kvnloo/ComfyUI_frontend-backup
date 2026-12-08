@@ -70,13 +70,12 @@ describe('TemplateCatalogNotice', () => {
     }
   )
 
-  it('asks the store to retry and then reports that it retried', async () => {
+  it('asks the store to retry', async () => {
     const user = userEvent.setup()
-    const { store, emitted } = renderNotice({ source: 'bundled' })
+    const { store } = renderNotice({ source: 'bundled' })
 
     await user.click(screen.getByRole('button', { name: 'Retry' }))
 
     expect(store.retryCatalog).toHaveBeenCalledOnce()
-    expect(emitted().retried).toHaveLength(1)
   })
 })

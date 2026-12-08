@@ -4,7 +4,7 @@ import { shallowRef } from 'vue'
 
 import { isCloud } from '@/platform/distribution/types'
 import {
-  CATALOG_TEMPLATES_USAGE_SOURCE,
+  catalogTemplatesUsageSource,
   catalogTemplatesEndpoint,
   serverHasTemplateCatalog
 } from '@/platform/workflow/templates/repositories/catalogTemplateSource'
@@ -63,6 +63,7 @@ export function useCatalogTemplateSource() {
 
   function retryCatalog(): void {
     sessionSource = undefined
+    fallbacks.value += 1
   }
 
   return {
@@ -70,6 +71,6 @@ export function useCatalogTemplateSource() {
     fallBackToStatic,
     retryCatalog,
     endpointUrl: catalogTemplatesEndpoint(),
-    usageSource: CATALOG_TEMPLATES_USAGE_SOURCE
+    usageSource: catalogTemplatesUsageSource()
   }
 }

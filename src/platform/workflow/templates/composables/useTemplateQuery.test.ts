@@ -1,8 +1,11 @@
+import { fromPartial } from '@total-typescript/shoehorn'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { effectScope, nextTick, ref } from 'vue'
 import type { EffectScope } from 'vue'
 
 import type { CatalogTemplatesPage } from '@/platform/workflow/templates/repositories/catalogTemplateSource'
+import { useSystemStatsStore } from '@/stores/systemStatsStore'
+import { api } from '@/scripts/api'
 import {
   nextTemplateQueryState,
   useTemplateQuery
@@ -17,8 +20,24 @@ import type {
 const mocks = vi.hoisted(() => ({
   source: 'catalog' as 'catalog' | 'static',
   fallBackToStatic: vi.fn(),
-  fallBackElsewhere: () => {}
+  fallBackElsewhere: () => {},
+  returnToCatalog: () => {}
 }))
+
+vi.mock(
+  import('@/platform/workflow/templates/utils/templateDistributions'),
+  async () => {
+    const { TemplateIncludeOnDistributionEnum } =
+      await import('@comfyorg/api-client/templateTypes')
+    return {
+      templateDistributions: (serverOs: () => string | undefined) => [
+        serverOs() === 'darwin'
+          ? TemplateIncludeOnDistributionEnum.Mac
+          : TemplateIncludeOnDistributionEnum.Local
+      ]
+    }
+  }
+)
 
 vi.mock(
   import('@/platform/workflow/templates/composables/useCatalogTemplateSource'),
@@ -27,6 +46,10 @@ vi.mock(
     const fallbacks = shallowRef(0)
     mocks.fallBackElsewhere = () => {
       mocks.source = 'static'
+      fallbacks.value += 1
+    }
+    mocks.returnToCatalog = () => {
+      mocks.source = 'catalog'
       fallbacks.value += 1
     }
     return {
@@ -268,6 +291,8 @@ describe('useTemplateQuery', () => {
 
   beforeEach(() => {
     mocks.source = 'catalog'
+    vi.spyOn(api, 'getSystemStats').mockReturnValue(new Promise(() => {}))
+    useSystemStatsStore().systemStats = null
     vi.useFakeTimers()
     vi.mocked(fetch).mockImplementation(async () =>
       Response.json(answer(['a']))
@@ -491,6 +516,40 @@ describe('useTemplateQuery', () => {
 
     expect(requestedQueries().at(-1)).toContain('sort=default')
     expect(requestedQueries().at(-1)).not.toContain('sort=relevance')
+  })
+
+  it.for([
+    { name: 'the server flags arrive after the dialog opened', from: 'static' },
+    { name: 'a retry after a fallback', from: 'catalog' }
+  ] as const)('returns to the catalog when $name', async ({ from }) => {
+    mocks.source = from
+    const { state } = start()
+    await vi.advanceTimersByTimeAsync(0)
+    if (from === 'catalog') mocks.fallBackElsewhere()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(state.value.mode).toBe('browser')
+    vi.mocked(fetch).mockClear()
+
+    mocks.returnToCatalog()
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(fetch).toHaveBeenCalledOnce()
+    expect(state.value).toMatchObject({ mode: 'server', status: 'ready' })
+  })
+
+  it('asks again when the server OS arrives after the first page', async () => {
+    start()
+    await vi.advanceTimersByTimeAsync(0)
+    vi.mocked(fetch).mockClear()
+
+    useSystemStatsStore().systemStats = fromPartial({
+      system: { os: 'darwin' }
+    })
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(fetch).toHaveBeenCalledOnce()
+    const params = new URLSearchParams(requestedQueries()[0])
+    expect(params.getAll('distribution')).toEqual(['mac'])
   })
 
   it('stops asking the catalog after another screen moves the session to the static list', async () => {

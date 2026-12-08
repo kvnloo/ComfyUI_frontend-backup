@@ -441,7 +441,7 @@ export function useTemplateWorkflows() {
         workflow_name: id,
         template_source: sourceModule,
         ...(sourceModule === 'default' &&
-          workflowTemplatesStore.catalogTelemetry())
+          workflowTemplatesStore.catalogTelemetry(id))
       })
 
       dialogStore.closeDialog()

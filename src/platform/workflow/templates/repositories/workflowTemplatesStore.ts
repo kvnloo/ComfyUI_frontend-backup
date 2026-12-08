@@ -112,7 +112,7 @@ export const useWorkflowTemplatesStore = defineStore(
     const catalogListOrigin = shallowRef<
       CatalogListOrigin | { source: 'bundled' } | undefined
     >()
-    const catalogSnapshotId = ref<string>()
+    const catalogSnapshotIds = new Map<string, string>()
     const isLoaded = ref(false)
     const knownTemplateNames = ref(new Set<string>())
 
@@ -151,9 +151,11 @@ export const useWorkflowTemplatesStore = defineStore(
       items: CatalogTemplatesPage['items'],
       snapshotId?: string
     ) {
-      if (snapshotId) catalogSnapshotId.value = snapshotId
       const next = new Map(catalogTemplates.value)
-      for (const item of items) next.set(item.name, toCatalogTemplateInfo(item))
+      for (const item of items) {
+        next.set(item.name, toCatalogTemplateInfo(item))
+        if (snapshotId) catalogSnapshotIds.set(item.name, snapshotId)
+      }
       catalogTemplates.value = next
     }
 
@@ -221,7 +223,7 @@ export const useWorkflowTemplatesStore = defineStore(
       )
       if (result.ok) {
         if (i18n.global.locale.value === locale)
-          rememberCatalogTemplates(result.value.items)
+          rememberCatalogTemplates(result.value.items, result.value.snapshot_id)
         return
       }
       source.fallBackToStatic(
@@ -246,7 +248,7 @@ export const useWorkflowTemplatesStore = defineStore(
       )
       if (result.ok) {
         if (i18n.global.locale.value === locale)
-          rememberCatalogTemplates(result.value.items)
+          rememberCatalogTemplates(result.value.items, result.value.snapshot_id)
         return
       }
       source.fallBackToStatic(
@@ -672,13 +674,21 @@ export const useWorkflowTemplatesStore = defineStore(
     }
 
     async function retryCatalog() {
-      await refreshTemplateCatalog()
+      const refresh = await refreshTemplateCatalog()
+      if (!refresh.ok)
+        reportError(refresh.error, {
+          errorType: 'failure_refreshing_template_catalog',
+          surface: 'platform',
+          level: 'warning'
+        })
       staticIndexRequested = false
       catalogListOrigin.value = undefined
       useCatalogTemplateSource().retryCatalog()
     }
 
-    function catalogTelemetry(): Pick<
+    function catalogTelemetry(
+      templateName: string
+    ): Pick<
       TemplateMetadata,
       'template_catalog_source' | 'template_catalog_version'
     > {
@@ -686,7 +696,7 @@ export const useWorkflowTemplatesStore = defineStore(
       if (useCatalogTemplateSource().source() === 'catalog')
         return {
           template_catalog_source: 'catalog',
-          template_catalog_version: catalogSnapshotId.value
+          template_catalog_version: catalogSnapshotIds.get(templateName)
         }
       const origin = catalogListOrigin.value
       if (!origin) return {}

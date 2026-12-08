@@ -188,13 +188,12 @@ export function nextTemplateQueryState(
 
 function endpointQuery(
   query: TemplateQuery,
+  distribution: CatalogTemplateQuery['distribution'],
   cursor?: string
 ): CatalogTemplateQuery {
   const q = query.q.trim() || undefined
   return {
-    distribution: catalogDistribution(
-      () => useSystemStatsStore().systemStats?.system.os
-    ),
+    distribution,
     q,
     category: query.category,
     is_app: query.isApp,
@@ -229,6 +228,9 @@ export function useTemplateQuery(
     ...filters.value,
     q: debouncedSearch.value.trim()
   }))
+  const distribution = computed(() =>
+    catalogDistribution(() => useSystemStatsStore().systemStats?.system.os)
+  )
   let controller: AbortController | undefined
 
   function dispatch(event: TemplateQueryEvent) {
@@ -249,7 +251,7 @@ export function useTemplateQuery(
     const current = new AbortController()
     controller = current
     const result = await fetchCatalogTemplatePage(
-      endpointQuery(target, cursor),
+      endpointQuery(target, distribution.value, cursor),
       locale.value,
       current.signal
     )
@@ -264,7 +266,13 @@ export function useTemplateQuery(
       })
   }
 
-  let lastRequest: { query: TemplateQuery; locale: CatalogLocale } | undefined
+  let lastRequest:
+    | {
+        query: TemplateQuery
+        locale: CatalogLocale
+        distribution: CatalogTemplateQuery['distribution']
+      }
+    | undefined
   let shownScope: ReturnType<typeof scopeOf> | undefined
 
   function scopeOf(target: TemplateQuery) {
@@ -281,13 +289,25 @@ export function useTemplateQuery(
     state.value = { mode: 'browser', reason: 'fallback_elsewhere' }
   }
 
+  function resumeServerMode() {
+    if (state.value.mode !== 'browser') return
+    lastRequest = undefined
+    shownScope = undefined
+    state.value = { mode: 'server', status: 'loading', query: query.value }
+    runQuery(query.value)
+  }
+
   function runQuery(target: TemplateQuery) {
     if (state.value.mode === 'browser' || paused.value) return
     if (source.source() !== 'catalog') {
       followFallbackElsewhere()
       return
     }
-    const next = { query: target, locale: locale.value }
+    const next = {
+      query: target,
+      locale: locale.value,
+      distribution: distribution.value
+    }
     if (isEqual(next, lastRequest)) return
     lastRequest = next
     pagesWithoutNewTemplates = 0
@@ -346,11 +366,14 @@ export function useTemplateQuery(
     })).then(() => continuePastRepeats(before.page, before.query, sentCursor))
   }
 
-  watch([query, locale], () => runQuery(query.value), { immediate: true })
+  watch([query, locale, distribution], () => runQuery(query.value), {
+    immediate: true
+  })
   watch(
     () => source.source(),
     (current) => {
-      if (current !== 'catalog') followFallbackElsewhere()
+      if (current === 'catalog') resumeServerMode()
+      else followFallbackElsewhere()
     }
   )
   watch(paused, (isPaused) => {

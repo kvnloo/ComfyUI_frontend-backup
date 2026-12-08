@@ -69,6 +69,45 @@ describe('catalogTemplateSource', () => {
     expect(init?.credentials).toBe('omit')
   })
 
+  it.for([
+    { distribution: 'cloud', expected: false },
+    { distribution: 'localhost', expected: true }
+  ])(
+    'reads the server catalog flag as $expected on $distribution',
+    async ({ distribution, expected }) => {
+      vi.stubGlobal('__DISTRIBUTION__', distribution)
+      vi.resetModules()
+      const { api } = await import('@/scripts/api')
+      const source = await import('./catalogTemplateSource')
+      api.serverFeatureFlags.value = { template_catalog: true }
+      api.serverFeatureFlagsSettled.value = true
+
+      expect(source.serverHasTemplateCatalog()).toBe(expected)
+    }
+  )
+
+  it.for([
+    { name: 'accepted', answer: async () => new Response(null), ok: true },
+    {
+      name: 'refused',
+      answer: async () => new Response(null, { status: 429 }),
+      ok: false
+    },
+    {
+      name: 'unreachable',
+      answer: async () => Promise.reject(new TypeError('offline')),
+      ok: false
+    }
+  ])(
+    'returns ok $ok for a refresh the server $name',
+    async ({ answer, ok }) => {
+      fetchMock.mockImplementation(answer)
+      const { refreshTemplateCatalog } = await import('./catalogTemplateSource')
+
+      expect(await refreshTemplateCatalog()).toMatchObject({ ok })
+    }
+  )
+
   describe('per distribution', () => {
     it.for([
       {

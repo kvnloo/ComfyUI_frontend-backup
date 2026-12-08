@@ -2,7 +2,6 @@ import { useSettingStore } from '@/platform/settings/settingStore'
 import { api } from '@/scripts/api'
 import { useDialogService } from '@/services/dialogService'
 import { assert, beforeEach, describe, expect, it, vi } from 'vitest'
-import { nextTick } from 'vue'
 import { useDialogStore } from '@/stores/dialogStore'
 import { useTelemetry } from '@comfyorg/telemetry'
 import { reportError } from '@comfyorg/telemetry/reportError'
@@ -48,28 +47,6 @@ describe('useWorkflowTemplateSelectorDialog', () => {
   }
 
   describe('show', () => {
-    it('reopens itself with the same options when the dialog asks to', async () => {
-      mockNewUserService.isNewUser.mockReturnValue(false)
-      const afterClose = vi.fn()
-      const dialog = useWorkflowTemplateSelectorDialog()
-      dialog.show('sidebar', { initialCategory: 'video', afterClose })
-      const [options] = vi.mocked(useDialogService().showLayoutDialog).mock
-        .calls[0]
-      assert('onReopen' in options.props)
-      const { onReopen } = options.props
-      assert(typeof onReopen === 'function')
-
-      onReopen()
-      await nextTick()
-
-      expect(mockDialogStore.closeDialog).toHaveBeenCalledWith({
-        key: 'global-workflow-template-selector'
-      })
-      expect(useDialogService().showLayoutDialog).toHaveBeenCalledTimes(2)
-      expect(lastInitialCategory()).toBe('video')
-      expect(afterClose).not.toHaveBeenCalled()
-    })
-
     it('defaults to "all" category for non-new users', () => {
       mockNewUserService.isNewUser.mockReturnValue(false)
 

@@ -568,7 +568,7 @@ describe('workflowTemplatesStore browser mode on a server with the catalog', () 
       await store.loadWorkflowTemplates()
 
       expect(store.catalogListOrigin).toEqual(origin)
-      expect(store.catalogTelemetry()).toEqual(telemetry)
+      expect(store.catalogTelemetry('static-one')).toEqual(telemetry)
     }
   )
 
@@ -587,6 +587,23 @@ describe('workflowTemplatesStore browser mode on a server with the catalog', () 
     )
     expect(sourceMocks.retryCatalog).toHaveBeenCalledOnce()
     expect(store.catalogListOrigin).toBeUndefined()
+  })
+
+  it('reports a refresh the server refuses and still returns to the catalog', async () => {
+    sourceMocks.source = 'static'
+    sourceMocks.serverCatalog = true
+    apiMocks.fetchApi.mockResolvedValueOnce(new Response(null, { status: 429 }))
+    const store = useWorkflowTemplatesStore()
+
+    await store.retryCatalog()
+
+    expect(reportError).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ message: expect.stringContaining('429') }),
+      expect.objectContaining({
+        errorType: 'failure_refreshing_template_catalog'
+      })
+    )
+    expect(sourceMocks.retryCatalog).toHaveBeenCalledOnce()
   })
 
   it.for([
@@ -659,6 +676,39 @@ describe('workflowTemplatesStore catalog telemetry', () => {
 
     store.rememberCatalogTemplates([catalogItemEn], 'snap-9')
 
-    expect(store.catalogTelemetry()).toEqual(expected)
+    expect(store.catalogTelemetry('catalog-only')).toEqual(expected)
+  })
+
+  it('names the snapshot each template was listed in', () => {
+    sourceMocks.source = 'catalog'
+    sourceMocks.serverCatalog = true
+    const store = useWorkflowTemplatesStore()
+
+    store.rememberCatalogTemplates([catalogItemEn], 'snap-1')
+    store.rememberCatalogTemplates(
+      [{ ...catalogItemEn, name: 'catalog-later' }],
+      'snap-2'
+    )
+
+    expect(store.catalogTelemetry('catalog-only')).toEqual({
+      template_catalog_source: 'catalog',
+      template_catalog_version: 'snap-1'
+    })
+  })
+
+  it('names the snapshot of a template found by name', async () => {
+    sourceMocks.source = 'catalog'
+    sourceMocks.serverCatalog = true
+    vi.mocked(fetch).mockResolvedValue(
+      Response.json({ snapshot_id: 'snap-7', total: 1, items: [catalogItemEn] })
+    )
+    const store = useWorkflowTemplatesStore()
+
+    await store.resolveTemplatesByName(['catalog-only'])
+
+    expect(store.catalogTelemetry('catalog-only')).toEqual({
+      template_catalog_source: 'catalog',
+      template_catalog_version: 'snap-7'
+    })
   })
 })

@@ -1,5 +1,3 @@
-import { nextTick } from 'vue'
-
 import { useSettingStore } from '@/platform/settings/settingStore'
 import WorkflowTemplateSelectorDialog from '@/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.vue'
 import { useTelemetry } from '@comfyorg/telemetry'
@@ -80,10 +78,6 @@ export const useWorkflowTemplateSelectorDialog = () => {
         onClose: () => {
           hide()
           options?.afterClose?.()
-        },
-        onReopen: () => {
-          hide()
-          void nextTick(() => show(source, options))
         },
         initialCategory
       }

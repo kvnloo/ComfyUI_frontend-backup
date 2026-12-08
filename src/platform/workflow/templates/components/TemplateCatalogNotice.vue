@@ -31,8 +31,6 @@ import Button from '@comfyorg/design-system/button/Button'
 import Message from '@comfyorg/design-system/message/Message'
 import { useWorkflowTemplatesStore } from '@/platform/workflow/templates/repositories/workflowTemplatesStore'
 
-const emit = defineEmits<{ retried: [] }>()
-
 const { t, d } = useI18n()
 const store = useWorkflowTemplatesStore()
 
@@ -52,10 +50,7 @@ const message = computed(() => {
 })
 
 const { isLoading: isRetrying, execute: retry } = useAsyncState(
-  async () => {
-    await store.retryCatalog()
-    emit('retried')
-  },
+  () => store.retryCatalog(),
   undefined,
   { immediate: false }
 )

@@ -157,7 +157,7 @@
 
     <template #content>
       <div v-if="!isLoading && !activeDetail" class="px-6 pb-4 empty:hidden">
-        <TemplateCatalogNotice @retried="onReopen?.()" />
+        <TemplateCatalogNotice />
       </div>
       <!-- No Results State (only show when loaded and no results) -->
       <div
@@ -586,13 +586,8 @@ import { cn } from '@comfyorg/tailwind-utils'
 
 const { t } = useI18n()
 
-const {
-  onClose: originalOnClose,
-  onReopen,
-  initialCategory = 'all'
-} = defineProps<{
+const { onClose: originalOnClose, initialCategory = 'all' } = defineProps<{
   onClose: () => void
-  onReopen?: () => void
   initialCategory?: string
 }>()
 

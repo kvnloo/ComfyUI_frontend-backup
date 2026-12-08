@@ -25,25 +25,36 @@ export function isSendableSearch(q: string): boolean {
 const TIMEOUT_MS = 5000
 const SURFACE = isCloud ? 'cloud_templates' : 'local_templates'
 
-export const CATALOG_TEMPLATES_USAGE_SOURCE = isCloud
-  ? 'comfy-cloud'
-  : isDesktop || window.__comfyDesktop2 !== undefined
+export function catalogTemplatesUsageSource() {
+  if (isCloud) return 'comfy-cloud'
+  return isDesktop || window.__comfyDesktop2 !== undefined
     ? 'comfy-desktop'
     : 'comfy-local'
+}
 
 export function serverHasTemplateCatalog(): boolean | undefined {
+  if (isCloud) return false
   if (!api.serverFeatureFlagsSettled.value) return undefined
   return api.getServerFeature(ServerFeatureFlag.TEMPLATE_CATALOG, false)
 }
 
-export async function refreshTemplateCatalog(): Promise<boolean> {
+export async function refreshTemplateCatalog(): Promise<
+  { ok: true } | { ok: false; error: unknown }
+> {
   try {
     const response = await api.fetchApi('/templates/refresh', {
       method: 'POST'
     })
     return response.ok
-  } catch {
-    return false
+      ? { ok: true }
+      : {
+          ok: false,
+          error: new Error(
+            `Template catalog refresh failed with HTTP ${response.status}`
+          )
+        }
+  } catch (error) {
+    return { ok: false, error }
   }
 }
 
@@ -152,7 +163,7 @@ async function fetchCatalog<T>(
       `${catalogTemplatesEndpoint()}?${searchParams(query)}`,
       {
         credentials: 'omit',
-        headers: { 'Comfy-Usage-Source': CATALOG_TEMPLATES_USAGE_SOURCE },
+        headers: { 'Comfy-Usage-Source': catalogTemplatesUsageSource() },
         signal: combineAbortSignals([signal, timeout])
       }
     )
