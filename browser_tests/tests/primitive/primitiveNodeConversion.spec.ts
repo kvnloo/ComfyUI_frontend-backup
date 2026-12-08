@@ -1,7 +1,33 @@
 import {
   comfyExpect as expect,
-  comfyPageFixture as test
+  comfyPageFixture as baseTest
 } from '@e2e/fixtures/ComfyPage'
+import { WidgetSelectDefaultFixture } from '@e2e/fixtures/components/WidgetSelectDefault'
+import { primitiveComboNodeDef } from '@e2e/fixtures/data/primitiveComboNodeDef'
+import { routeObjectInfoFromSetupApi } from '@e2e/fixtures/utils/objectInfo'
+import { toNodeId } from '@comfyorg/graph-model/nodeId'
+
+function withObjectInfo(
+  edit: Parameters<typeof routeObjectInfoFromSetupApi>[1]
+) {
+  return baseTest.extend({
+    page: async ({ page }, use) => {
+      const unrouteObjectInfo = await routeObjectInfoFromSetupApi(page, edit)
+      try {
+        await use(page)
+      } finally {
+        await unrouteObjectInfo()
+      }
+    }
+  })
+}
+
+const test = withObjectInfo((objectInfo) => {
+  objectInfo.PrimitiveCombo = primitiveComboNodeDef
+})
+const testWithoutCoreCombo = withObjectInfo((objectInfo) => {
+  delete objectInfo.PrimitiveCombo
+})
 
 const workflow = 'primitive/legacy_primitive_nodes'
 const convertOne = 'Convert to Typed Core Primitive'
@@ -91,10 +117,10 @@ test.describe(
         await comfyPage.contextMenu.clickLitegraphMenuItem(convertAll)
       })
 
-      await test.step('Four convert, keeping values and links', async () => {
+      await test.step('Five convert, keeping values and links', async () => {
         await expect(
           comfyPage.toast.withText(
-            'Converted 4 Primitive nodes to core primitives'
+            'Converted 5 Primitive nodes to core primitives'
           )
         ).toBeVisible()
         const converted = await comfyPage.workflow.getExportedWorkflow()
@@ -108,7 +134,10 @@ test.describe(
           10: { type: 'SeedNode', widgets_values: [123456, 'randomize'] },
           11: { type: 'PrimitiveInt', widgets_values: [20, 'fixed'] },
           12: { type: 'PrimitiveFloat', widgets_values: [7.5] },
-          13: { type: 'PrimitiveNode' },
+          13: {
+            type: 'PrimitiveCombo',
+            widgets_values: ['euler', 'KSampler.sampler_name', 'fixed', '']
+          },
           14: {
             type: 'PrimitiveStringMultiline',
             widgets_values: ['a red fox in snow']
@@ -134,7 +163,82 @@ test.describe(
       })
     })
 
-    for (const title of ['Sampler', 'Denoise', 'Random prompt']) {
+    test('Converts the Sampler Primitive node to a Combo that lists the sampler choices', async ({
+      comfyPage
+    }) => {
+      const sampler = comfyPage.vueNodes.getNodeLocator('13')
+      await sampler.click()
+      await comfyPage.contextMenu.openFor(sampler)
+      await comfyPage.contextMenu.clickMenuItemExact(convertOne)
+      await expect
+        .poll(async () => {
+          const exported = await comfyPage.workflow.getExportedWorkflow()
+          return exported.nodes.find((node) => node.id === 13)
+        })
+        .toMatchObject({
+          type: 'PrimitiveCombo',
+          widgets_values: ['euler', 'KSampler.sampler_name', 'fixed', '']
+        })
+
+      const samplerNames = await comfyPage.page.evaluate((id) => {
+        const values = window
+          .app!.graph.getNodeById(id)
+          ?.widgets?.find((widget) => widget.name === 'sampler_name')
+          ?.options.values
+        if (!Array.isArray(values)) throw new Error('KSampler has no samplers')
+        return values.map(String)
+      }, toNodeId(2))
+      const lastSampler = samplerNames.at(-1)!
+      const samplerNode = comfyPage.vueNodes.getNodeByTitle('Sampler')
+      await expect(
+        new WidgetSelectDefaultFixture(samplerNode, 'source').trigger
+      ).toHaveText('KSampler · sampler_name')
+      const value = new WidgetSelectDefaultFixture(samplerNode, 'value')
+      await value.open()
+      await expect(value.options.first()).toHaveText(samplerNames[0])
+      await value.searchInput.fill(lastSampler)
+      await value.options.getByText(lastSampler, { exact: true }).click()
+      await expect(value.menu).toBeHidden()
+      const prompt = await comfyPage.page.evaluate(async () => {
+        const { output } = await window.app!.graphToPrompt()
+        return {
+          samplerName: output['2'].inputs.sampler_name,
+          value: output['13'].inputs.value
+        }
+      })
+      expect(prompt).toEqual({ samplerName: ['13', 0], value: lastSampler })
+    })
+
+    test('Keeps a saved sampler the backend no longer offers', async ({
+      comfyPage
+    }) => {
+      await comfyPage.page.evaluate((id) => {
+        const widget = window.app!.graph.getNodeById(id)?.widgets?.[0]
+        if (!widget) throw new Error('Sampler Primitive node not found')
+        widget.value = 'retired_sampler'
+      }, toNodeId(13))
+      const sampler = comfyPage.vueNodes.getNodeLocator('13')
+      await sampler.click()
+      await comfyPage.contextMenu.openFor(sampler)
+      await comfyPage.contextMenu.clickMenuItemExact(convertOne)
+
+      await expect
+        .poll(async () => {
+          const exported = await comfyPage.workflow.getExportedWorkflow()
+          return exported.nodes.find((node) => node.id === 13)
+        })
+        .toMatchObject({
+          type: 'PrimitiveCombo',
+          widgets_values: [
+            'retired_sampler',
+            'KSampler.sampler_name',
+            'fixed',
+            ''
+          ]
+        })
+    })
+
+    for (const title of ['Denoise', 'Random prompt']) {
       test(`Omits the Repair action for the ${title} Primitive node`, async ({
         comfyPage
       }) => {
@@ -151,5 +255,31 @@ test.describe(
         })
       })
     }
+  }
+)
+
+testWithoutCoreCombo(
+  'Leaves the Sampler Primitive node unconverted without the core Combo primitive',
+  { tag: ['@vue-nodes', '@node', '@oss'] },
+  async ({ comfyPage }) => {
+    await comfyPage.workflow.loadWorkflow(workflow)
+    const sampler = comfyPage.vueNodes.getNodeLocator('13')
+    await sampler.click()
+    await comfyPage.contextMenu.openFor(sampler)
+    await expect(comfyPage.contextMenu.menuItem('Delete')).toBeVisible()
+    await expect(comfyPage.contextMenu.menuItem(convertOne)).toBeHidden()
+    await comfyPage.page.keyboard.press('Escape')
+
+    await comfyPage.canvasOps.rightClick(1150, 250)
+    await comfyPage.contextMenu.clickLitegraphMenuItem(convertAll)
+
+    await expect(
+      comfyPage.toast.withText('Converted 4 Primitive nodes to core primitives')
+    ).toBeVisible()
+    const { nodes } = await comfyPage.workflow.getExportedWorkflow()
+    expect(nodes.find((node) => node.id === 13)?.type).toBe('PrimitiveNode')
+    await expect(
+      comfyPage.page.getByRole('combobox', { name: 'source', exact: true })
+    ).toHaveCount(0)
   }
 )
