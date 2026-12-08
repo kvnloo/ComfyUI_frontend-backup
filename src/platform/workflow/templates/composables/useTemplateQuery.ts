@@ -10,8 +10,10 @@ import {
 } from 'vue'
 import type { Ref } from 'vue'
 
+import { useSystemStatsStore } from '@/stores/systemStatsStore'
 import { useCatalogTemplateSource } from '@/platform/workflow/templates/composables/useCatalogTemplateSource'
 import {
+  catalogDistribution,
   fetchCatalogTemplatePage,
   isSendableSearch
 } from '@/platform/workflow/templates/repositories/catalogTemplateSource'
@@ -37,6 +39,7 @@ export interface TemplateQuery {
 }
 
 export interface TemplatePage {
+  snapshotId?: string
   items: CatalogTemplatesPage['items']
   total: number
   scopeTotal?: number
@@ -110,6 +113,7 @@ function emptyPage(
 
 function toPage(answer: CatalogTemplatesPage): TemplatePage {
   return {
+    snapshotId: answer.snapshot_id,
     items: answer.items,
     total: answer.total,
     scopeTotal: answer.scope_total,
@@ -188,6 +192,9 @@ function endpointQuery(
 ): CatalogTemplateQuery {
   const q = query.q.trim() || undefined
   return {
+    distribution: catalogDistribution(
+      () => useSystemStatsStore().systemStats?.system.os
+    ),
     q,
     category: query.category,
     is_app: query.isApp,

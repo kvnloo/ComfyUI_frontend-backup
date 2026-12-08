@@ -9,6 +9,8 @@ type FlagCallback = (
 
 const mocks = vi.hoisted(() => ({
   isCloud: true,
+  serverFeatures: {} as Record<string, unknown>,
+  serverFeaturesSettled: true,
   isFeatureEnabled:
     vi.fn<
       (key: string, options?: { fresh?: boolean }) => boolean | undefined
@@ -39,8 +41,27 @@ vi.mock<unknown>(import('posthog-js'), () => ({
 vi.mock(import('@/platform/distribution/types'), () => ({
   get isCloud() {
     return mocks.isCloud
+  },
+  isDesktop: false
+}))
+
+vi.mock<unknown>(import('@/scripts/api'), () => ({
+  api: {
+    fileURL: (path: string) => path,
+    getServerFeature: (name: string, fallback?: unknown) =>
+      mocks.serverFeatures[name] ?? fallback,
+    serverFeatureFlagsSettled: {
+      get value() {
+        return mocks.serverFeaturesSettled
+      }
+    }
   }
 }))
+
+function mockServerCatalog() {
+  mocks.isCloud = false
+  mocks.serverFeatures = { template_catalog: true }
+}
 
 async function loadSource() {
   vi.resetModules()
@@ -60,6 +81,8 @@ function deliverFlag(enabled: boolean, context = { errorsLoading: false }) {
 describe('useCatalogTemplateSource', () => {
   beforeEach(() => {
     mocks.isCloud = true
+    mocks.serverFeatures = {}
+    mocks.serverFeaturesSettled = true
     mocks.isFeatureEnabled.mockReturnValue(undefined)
   })
 
@@ -142,6 +165,48 @@ describe('useCatalogTemplateSource', () => {
 
     expect(mocks.onFeatureFlags).not.toHaveBeenCalled()
     expect(useCatalogTemplateSource().source()).toBe('static')
+  })
+
+  it('uses the catalog outside Cloud when the server serves it', async () => {
+    mocks.isCloud = false
+    mocks.serverFeatures = { template_catalog: true }
+    const { useCatalogTemplateSource } = await loadSource()
+
+    expect(useCatalogTemplateSource().source()).toBe('catalog')
+  })
+
+  it('uses the static list on Cloud when only the server serves the catalog', async () => {
+    mocks.serverFeatures = { template_catalog: true }
+    const { watchCatalogTemplatesFlag, useCatalogTemplateSource } =
+      await loadSource()
+    await watchCatalogTemplatesFlag()
+    deliverFlag(false)
+
+    expect(useCatalogTemplateSource().source()).toBe('static')
+  })
+
+  it('waits for the server flags outside Cloud before fixing the source', async () => {
+    mocks.isCloud = false
+    mocks.serverFeaturesSettled = false
+    const { useCatalogTemplateSource } = await loadSource()
+    const { source } = useCatalogTemplateSource()
+
+    expect(source()).toBe('static')
+    mocks.serverFeatures = { template_catalog: true }
+    mocks.serverFeaturesSettled = true
+    expect(source()).toBe('catalog')
+  })
+
+  it('uses the catalog again after a retry when the server serves it', async () => {
+    mockServerCatalog()
+    const { useCatalogTemplateSource } = await loadSource()
+    const { source, fallBackToStatic, retryCatalog } =
+      useCatalogTemplateSource()
+
+    fallBackToStatic('timeout')
+    expect(source()).toBe('static')
+    retryCatalog()
+    expect(source()).toBe('catalog')
   })
 
   it('keeps the first source for the session when the flag changes later', async () => {

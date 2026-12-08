@@ -33,6 +33,7 @@ vi.mock(
       useCatalogTemplateSource: () => ({
         source: () => (fallbacks.value >= 0 ? mocks.source : mocks.source),
         fallBackToStatic: mocks.fallBackToStatic,
+        retryCatalog: () => {},
         endpointUrl: '/api/v1/catalog/templates',
         usageSource: 'comfy-cloud'
       })
@@ -77,6 +78,7 @@ const browse: TemplateQuery = {
 const search: TemplateQuery = { ...browse, q: 'flux' }
 
 const readyPage: TemplatePage = {
+  snapshotId: 'snap',
   items: answer(['a', 'b']).items,
   total: 4,
   scopeTotal: 9,
@@ -285,6 +287,15 @@ describe('useTemplateQuery', () => {
 
     expect(state.value).toEqual({ mode: 'browser', reason: 'flag_off' })
     expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it("asks the local surface with this install's distribution", async () => {
+    start()
+    await vi.advanceTimersByTimeAsync(0)
+
+    const params = new URLSearchParams(requestedQueries()[0])
+    expect(params.get('surface')).toBe('local_templates')
+    expect(params.getAll('distribution')).toEqual(['local'])
   })
 
   it('asks once, 250 ms after the last key, also for one character', async () => {

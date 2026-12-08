@@ -5,7 +5,8 @@ import { shallowRef } from 'vue'
 import { isCloud } from '@/platform/distribution/types'
 import {
   CATALOG_TEMPLATES_USAGE_SOURCE,
-  catalogTemplatesEndpoint
+  catalogTemplatesEndpoint,
+  serverHasTemplateCatalog
 } from '@/platform/workflow/templates/repositories/catalogTemplateSource'
 
 const CATALOG_TEMPLATES_FLAG = 'catalog_templates_enabled'
@@ -40,7 +41,9 @@ export function useCatalogTemplateSource() {
   function source(): TemplateSource {
     void fallbacks.value
     if (sessionSource) return sessionSource
-    sessionSource = isCloud && flagEnabled ? 'catalog' : 'static'
+    const usesCatalog = isCloud ? flagEnabled : serverHasTemplateCatalog()
+    if (usesCatalog === undefined) return 'static'
+    sessionSource = usesCatalog ? 'catalog' : 'static'
     if (sessionSource === 'catalog')
       useTelemetry()?.trackCatalogTemplatesSessionStarted()
     return sessionSource
@@ -58,9 +61,14 @@ export function useCatalogTemplateSource() {
     fallbacks.value += 1
   }
 
+  function retryCatalog(): void {
+    sessionSource = undefined
+  }
+
   return {
     source,
     fallBackToStatic,
+    retryCatalog,
     endpointUrl: catalogTemplatesEndpoint(),
     usageSource: CATALOG_TEMPLATES_USAGE_SOURCE
   }
