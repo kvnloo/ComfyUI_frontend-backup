@@ -680,6 +680,16 @@ export const zAgentSkillPublishRequest = z.object({
 })
 
 /**
+ * Body of POST /api/agent/threads/{id}/turns.
+ */
+export const zAgentStartTurnRequest = z.object({
+  attachments: z.array(z.string()).optional(),
+  model_selection: zAgentModelSelection.optional(),
+  prompt: z.string().min(1),
+  workflow: z.record(z.string(), z.unknown()).optional()
+})
+
+/**
  * One model round's thinking as persisted on an assistant message's content.thinking (services/agent/internal/loop.persistedThinking): the round's reasoning text, then its narration, scrubbed exactly as the live agent_thinking frames were. Display data only.
  */
 export const zAgentThinkingEntry = z.object({
@@ -846,6 +856,17 @@ export const zAgentMessageDoneData = z.object({
 export const zAgentMessageDoneFrame = z.object({
   data: zAgentMessageDoneData,
   type: z.enum(['agent_message_done'])
+})
+
+/**
+ * Acknowledgement that an unattended turn was accepted. Keep `thread_id` and `turn_id`: together they address the turn's result and its cancel.
+ */
+export const zAgentUnattendedTurnAccepted = z.object({
+  message_id: z.string(),
+  model_selection: zAgentModelReceipt.optional(),
+  thread_id: z.string(),
+  turn_id: z.string(),
+  workflow_id: z.string().optional()
 })
 
 export const zAgentUsageStatusResponse = z.object({
@@ -1400,7 +1421,8 @@ export const zBillingAddress = z.object({
  * follows the same rule as with billing enabled; can_manage_members,
  * can_invite_members, can_manage_subscription, can_manage_auto_top_up and
  * can_view_auto_top_up follow the owner role, and
- * can_view_auto_top_up_member_notice is true for a non-owner. Other billing-action fields are false. These role
+ * can_view_auto_top_up_member_notice is true for a non-owner who may see
+ * the workspace's usage. Other billing-action fields are false. These role
  * facts do not promise that billing endpoints are available.
  *
  */
@@ -1697,6 +1719,7 @@ export const zBillingCapabilityDenials = z.object({
     .enum([
       'not_a_member',
       'workspace_owner',
+      'not_workspace_owner',
       'payment_past_due',
       'tier_not_self_serve',
       'subscription_status_unrecognized',
@@ -2633,9 +2656,12 @@ export const zCccStaffPermissions = z.object({
   display_name: z.string().max(200).optional(),
   updated_at: z.iso.datetime(),
   updated_by: z.string(),
-  version: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
-  })
+  version: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
+    })
 })
 
 export const zCccStagingMediaUse = z.object({
@@ -5775,6 +5801,8 @@ export const zAgentAdmissionError = z.object({
 export const zDeploymentStartPaymentRequired = z.object({
   blocking_budgets: z.array(zSpendBudgetDetail).optional(),
   budget: zSpendBudgetDetail.optional(),
+  catalog_id: z.string().optional(),
+  charge: zRefusalCharge.optional(),
   code: z.string(),
   denied_reason: z.string().optional(),
   error_type: z.string().optional(),
@@ -6601,6 +6629,72 @@ export const zAgentMessage = z.object({
   thread_id: z.string(),
   turn_id: z.string(),
   workflow_id: z.string().optional()
+})
+
+/**
+ * One turn's status and everything it has produced.
+ */
+export const zAgentTurnResult = z.object({
+  agent_build: z.string().optional(),
+  ended_at: z.iso.datetime().nullable(),
+  final_text: z.string(),
+  jobs: z.array(
+    z.object({
+      job_id: z.string(),
+      paid: z.boolean().nullable(),
+      partner: z.boolean().nullable(),
+      status: z.string(),
+      submitted_at: z.iso.datetime()
+    })
+  ),
+  jobs_complete: z.boolean(),
+  message_id: z.string(),
+  model_id: z.string().optional(),
+  outputs: z.array(
+    z.object({
+      asset_id: z.string(),
+      content_url: z.string(),
+      job_id: z.string(),
+      mime_type: z.string().optional(),
+      name: z.string(),
+      size_bytes: z.coerce
+        .bigint()
+        .min(BigInt('-9223372036854775808'), {
+          error: 'Invalid value: Expected int64 to be >= -9223372036854775808'
+        })
+        .max(BigInt('9223372036854775807'), {
+          error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
+        })
+    })
+  ),
+  pause_reason: z.string().optional(),
+  schema_version: z.enum(['agent-turn.v1']),
+  started_at: z.iso.datetime(),
+  status: z.enum(['running', 'paused', 'completed', 'failed', 'cancelled']),
+  stop_reason: z
+    .enum([
+      'end_turn',
+      'model_refused',
+      'output_limit',
+      'budget_exceeded',
+      'turn_expired',
+      'paused_expired',
+      'out_of_credit',
+      'cancelled',
+      'error'
+    ])
+    .nullable(),
+  thread_id: z.string(),
+  tool_calls: z.array(zToolCallSummary),
+  turn_id: z.string(),
+  usage: z.record(z.string(), z.unknown()).nullable(),
+  workflow: z
+    .object({
+      content: z.record(z.string(), z.unknown()),
+      version: z.int(),
+      workflow_id: z.string()
+    })
+    .nullable()
 })
 
 /**
@@ -7727,10 +7821,11 @@ export const zMediaWorkspaceId = z.string()
 
 /**
  * The project a request acts in. The operations that list it are the
- * ones that read it: they list workflows, runs or assets, create one,
- * export assets, clear the caller's queue or History, pick the
- * deployment a browser runs on, or serve the editor that deployment
- * (the node, extension and model lists). Absent means
+ * ones that read it: they list workflows, runs or assets, count asset
+ * tags, check an asset hash, create one, export assets, clear the
+ * caller's queue or History, pick the deployment a browser runs on, or
+ * serve the editor that deployment (the node, extension and model
+ * lists). Absent means
  * the workspace's default project, which is how existing clients keep
  * working.
  *
@@ -7750,6 +7845,12 @@ export const zMediaWorkspaceId = z.string()
  * included, is 403 `permission_denied`, and so is any such request
  * where Projects is not enabled for the workspace. The refusal says the
  * token is bound to another project, not what the caller's role allows.
+ * An operation that does not take this parameter, or that takes it only
+ * to pick the editor's deployment, refuses such a token with the same
+ * 403, and one open to anonymous callers answers it as an anonymous
+ * caller. The exceptions are billing status, partner-node renewal and
+ * revoke, secret resolution, and the permission check, which refuses
+ * any project but the token's.
  *
  */
 export const zProjectId = z.string()
@@ -8074,6 +8175,49 @@ export const zAgentPutThreadModelSelectionPath = z.object({
  */
 export const zAgentPutThreadModelSelectionResponse = zAgentModelSelectionSaved
 
+export const zAgentStartTurnBody = zAgentStartTurnRequest
+
+export const zAgentStartTurnHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
+
+export const zAgentStartTurnPath = z.object({
+  id: z.string()
+})
+
+/**
+ * Turn accepted; it runs asynchronously
+ */
+export const zAgentStartTurnResponse = zAgentUnattendedTurnAccepted
+
+export const zAgentGetTurnHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
+
+export const zAgentGetTurnPath = z.object({
+  id: z.uuid(),
+  turn_id: z.uuid()
+})
+
+/**
+ * The turn's status and what it has produced so far
+ */
+export const zAgentGetTurnResponse = zAgentTurnResult
+
+export const zAgentCancelTurnHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
+
+export const zAgentCancelTurnPath = z.object({
+  id: z.uuid(),
+  turn_id: z.uuid()
+})
+
+/**
+ * Cancellation requested
+ */
+export const zAgentCancelTurnResponse = zAgentCancelAccepted
+
 /**
  * Message usage for the authenticated user and workspace.
  */
@@ -8147,6 +8291,10 @@ export const zDeleteAssetResponse = z.void()
 
 export const zGetAssetByIdPath = z.object({
   id: z.uuid()
+})
+
+export const zGetAssetByIdQuery = z.object({
+  short_link: z.enum(['ephemeral_tool_chain', 'default']).optional()
 })
 
 /**
@@ -8282,11 +8430,19 @@ export const zPostAssetsFromWorkflowBody = zWorkflowApiAssetsRequest
  */
 export const zPostAssetsFromWorkflowResponse = zWorkflowApiAssetsResponse
 
+export const zCheckAssetByHashHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
+
 export const zCheckAssetByHashPath = z.object({
   hash: z.string().regex(/^blake3:[a-f0-9]{64}$/)
 })
 
 export const zImportPublishedAssetsBody = zImportPublishedAssetsRequest
+
+export const zImportPublishedAssetsHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
 
 /**
  * Successfully imported assets
@@ -8332,6 +8488,10 @@ export const zCancelAssetSeedResponse = z.object({
  * Scan progress details (files scanned, total, status, etc.)
  */
 export const zGetAssetSeedStatusResponse = z.record(z.string(), z.unknown())
+
+export const zGetAssetTagHistogramHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
 
 export const zGetAssetTagHistogramQuery = z.object({
   include_tags: z.array(z.string()).optional(),
@@ -8946,6 +9106,7 @@ export const zGetFeaturesResponse = z.object({
   agent_gratis_local_arm: z.enum(['control', 'treatment']).optional(),
   agent_proactive_greeting_assignment:
     zAgentProactiveGreetingAssignment.optional(),
+  assets: z.boolean().optional(),
   billing_web_url: z.string().optional(),
   can_run_partner_nodes: z.boolean().optional(),
   deploy_to_cloud: z.boolean().optional(),
@@ -9192,6 +9353,10 @@ export const zListHubWorkflowIndexResponse = z.array(zHubWorkflowTemplateEntry)
 export const zGetI18nResponse = z.record(z.string(), z.unknown())
 
 export const zCreateInputUploadUrlBody = zInputUploadUrlRequest
+
+export const zCreateInputUploadUrlHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
 
 /**
  * Upload grant minted
@@ -9559,6 +9724,10 @@ export const zUpdateSettingByIdResponse = z.object({
  * Success
  */
 export const zGetSystemStatsResponse = zSystemStatsResponse
+
+export const zListTagsHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
 
 export const zListTagsQuery = z.object({
   prefix: z.string().optional(),
@@ -10447,9 +10616,12 @@ export const zGetCccPublicCacheAuthorityResponse = z.object({
 })
 
 export const zGetCccRevisionItemPath = z.object({
-  rev: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
-  }),
+  rev: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
+    }),
   uid: z.uuid()
 })
 
@@ -10906,6 +11078,10 @@ export const zCreateWorkflowVersionPath = z.object({
  * Version created successfully
  */
 export const zCreateWorkflowVersionResponse = zWorkflowVersionResponse
+
+export const zGetPublishedWorkflowHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
 
 export const zGetPublishedWorkflowPath = z.object({
   share_id: z.string()
@@ -11442,8 +11618,13 @@ export const zGetViewCompatAliasQuery = z.object({
  */
 export const zGetViewCompatAliasResponse = z.string()
 
+export const zGetWebsocketHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
+
 export const zGetWebsocketQuery = z.object({
   token: z.string().optional(),
   workspace_id: z.string().optional(),
+  project_id: z.string().optional(),
   clientId: z.string().optional()
 })
