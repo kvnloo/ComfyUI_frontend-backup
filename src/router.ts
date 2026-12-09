@@ -149,14 +149,16 @@ function installCloudAuthGuards(router: Router): void {
     'cloud-signup',
     'cloud-forgot-password',
     'cloud-oauth-consent',
-    'cloud-sorry-contact-support'
+    'cloud-sorry-contact-support',
+    'cloud-account-deleted'
   ])
   const PUBLIC_ROUTE_PATHS = new Set([
     '/cloud/login',
     '/cloud/signup',
     '/cloud/forgot-password',
     '/oauth/consent',
-    '/cloud/sorry-contact-support'
+    '/cloud/sorry-contact-support',
+    '/cloud/account-deleted'
   ])
 
   function isPublicRoute(to: RouteLocationNormalized) {
