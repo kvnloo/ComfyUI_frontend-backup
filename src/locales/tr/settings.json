@@ -91,8 +91,8 @@
     "name": "Geliştirici modu seçeneklerini etkinleştir (API kaydetme, vb.)"
   },
   "Comfy_DisableFloatRounding": {
-    "name": "Varsayılan kayan noktalı sayı bileşeni yuvarlamasını devre dışı bırak (kullanımdan kaldırıldı).",
-    "tooltip": "(sayfanın yeniden yüklenmesini gerektirir) Kullanımdan kaldırılmıştır ve varsayılan olarak açıktır. Kapatıldığında, düzenlenen kayan noktalı değerler bileşen adımının ondalık basamaklarına yuvarlanır. Düğüm tarafından tanımlanan yuvarlama her zaman uygulanır."
+    "name": "Varsayılan kayan noktalı sayı bileşeni yuvarlamasını devre dışı bırak (kullanımdan kaldırıldı)",
+    "tooltip": "Kullanımdan kaldırıldı: artık hiçbir etkisi yok. Kayan noktalı sayı bileşenleri, ondalık basamaklarını ve yuvarlamalarını düğümden alır."
   },
   "Comfy_DisableSliders": {
     "name": "Düğüm widget kaydırıcılarını devre dışı bırak"
@@ -126,8 +126,8 @@
     "tooltip": "Görüntü oluşturma sırasında canlı önizleme yöntemi. \"default\" sunucu CLI ayarını kullanır."
   },
   "Comfy_FloatRoundingPrecision": {
-    "name": "Ondalık sayı widget yuvarlama ondalık basamakları [0 = otomatik].",
-    "tooltip": "(sayfanın yeniden yüklenmesini gerektirir)"
+    "name": "Kayan noktalı sayı bileşeni ondalık basamakları geçersiz kılma seçeneği (kullanımdan kaldırıldı)",
+    "tooltip": "Kullanımdan kaldırıldı: artık hiçbir etkisi yok. Kayan noktalı sayı bileşenleri, ondalık basamaklarını ve yuvarlamalarını düğümden alır."
   },
   "Comfy_Graph_AutoPanSpeed": {
     "name": "Otomatik kaydırma hızı",
@@ -437,6 +437,10 @@
   "Comfy_TreeExplorer_ItemPadding": {
     "name": "Ağaç gezgini öğe dolgusu"
   },
+  "Comfy_TrimFloatTrailingZeros": {
+    "name": "Kayan noktalı sayı bileşenlerindeki sondaki sıfırları gizle",
+    "tooltip": "1.50'yi 1.5, 2.00'ı 2 olarak gösterir."
+  },
   "Comfy_UI_TabBarLayout": {
     "name": "Sekme Çubuğu Düzeni",
     "options": {
@@ -456,6 +460,10 @@
   "Comfy_Validation_Workflows": {
     "name": "İş akışlarını doğrula"
   },
+  "Comfy_VueNodes_CaseInsensitiveModelSort": {
+    "name": "Büyük/küçük harfe duyarsız sıralama",
+    "tooltip": "Yalnızca Nodes 2.0 için. Modeller gibi dosya listelerini, büyük/küçük harf fark etmeksizin alfabetik olarak sıralar; oluşturma sonrası denetimler de dahildir. Sunucunun kasıtlı bir sırayla gönderdiği listeler bu sırayı korur."
+  },
   "Comfy_VueNodes_Enabled": {
     "name": "Modern Düğüm Tasarımı (Vue Düğümleri)",
     "tooltip": "Modern: Gelişmiş etkileşim, yerel tarayıcı özellikleri ve güncellenmiş görsel tasarıma sahip DOM tabanlı işleme. Klasik: Geleneksel tuval işleme."
@@ -463,6 +471,15 @@
   "Comfy_VueNodes_HideSafeModelExtensions": {
     "name": " .safetensors ve .sft uzantılarını gizle",
     "tooltip": "Yalnızca Düğümler 2.0 için. Bu uzantıları kapalı model parçacıklarında gizleyin. Diğer uzantılar görünür kalır; açılır menü seçenekleri ve kaydedilen değerler tam dosya adlarını korur."
+  },
+  "Comfy_VueNodes_ShowNestedValuePath": {
+    "name": "İç içe değerlerin bulunduğu yolu göster",
+    "options": {
+      "Always": "Her zaman",
+      "Never": "Hiçbir zaman",
+      "When Locked": "Kilitliyken"
+    },
+    "tooltip": "Yalnızca Nodes 2.0 için. Kapalı model bileşenlerinde dosya adından önce klasör yolunu gösterir. \"Kilitliyken\", bunu yalnızca bileşen bir klasöre kilitliyken gösterir. Kilitliyken, kilitli klasör içindeki değerler ona göreli yolu; diğer değerler ise tam yolu gösterir."
   },
   "Comfy_WidgetControlMode": {
     "name": "Widget kontrol modu",
@@ -488,6 +505,15 @@
   },
   "Comfy_Workflow_ConfirmDelete": {
     "name": "İş akışlarını silerken onay göster"
+  },
+  "Comfy_Workflow_DefaultGraph": {
+    "name": "Hiçbir iş akışı açık değilken yüklenen grafik",
+    "options": {
+      "Default": "Varsayılan",
+      "Empty": "Boş",
+      "Stable Diffusion 1_5": "Stable Diffusion 1.5",
+      "Z-Image Turbo": "Z-Image Turbo"
+    }
   },
   "Comfy_Workflow_NamedValuesRestore": {
     "name": "Widget değerlerini ada göre geri yükle"
