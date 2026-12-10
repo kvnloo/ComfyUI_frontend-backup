@@ -80,10 +80,11 @@ import type { FailedVirtualNode } from '@/utils/executionUtil'
 import { executeWidgetsCallback } from '@/utils/litegraphUtil'
 
 interface PromptBuild {
+  graph: LGraph
   runErrorKey: string | null
   startTime: number
   intent: WorkflowExecutionIntent
-  failedVirtualNode?: FailedVirtualNode
+  failure?: { node: FailedVirtualNode; graphLoadGeneration: number }
 }
 
 function queueHookFailure(
@@ -112,11 +113,19 @@ function recordPromptBuildFailure(
     ...build.intent
   })
   return (
-    !!build.failedVirtualNode &&
+    !!build.failure &&
+    !failedBeforeGraphReload(build) &&
     useExecutionErrorStore().surfaceNodeErrors(
-      queueHookFailure(build.failedVirtualNode, error),
+      queueHookFailure(build.failure.node, error),
       build.runErrorKey
     )
+  )
+}
+
+function failedBeforeGraphReload({ graph, failure }: PromptBuild): boolean {
+  return (
+    !!failure &&
+    hasQueueingGraphReloadedInPlace(graph, failure.graphLoadGeneration)
   )
 }
 
@@ -471,6 +480,7 @@ export class QueueSubmission {
           const queuedMode = getWorkflowMode(queuedWorkflow)
           const startTime = performance.now()
           const promptBuild: PromptBuild = {
+            graph: queueingGraph,
             runErrorKey: queuedRunErrorKey,
             startTime,
             intent: workflowExecutionIntent
@@ -479,7 +489,10 @@ export class QueueSubmission {
           const p = await this.app
             .graphToPrompt(queueingGraph, {
               onVirtualNodeFailure(node) {
-                promptBuild.failedVirtualNode = node
+                promptBuild.failure = {
+                  node,
+                  graphLoadGeneration: getGraphLoadGeneration(queueingGraph)
+                }
               }
             })
             .catch((error: unknown) => {
@@ -493,7 +506,11 @@ export class QueueSubmission {
                 fingerprint: promptBuildErrorFingerprint(error),
                 logToConsole: false
               })
-              if (rejectionShownInOverlay) return undefined
+              if (
+                rejectionShownInOverlay ||
+                failedBeforeGraphReload(promptBuild)
+              )
+                return undefined
               throw error
             })
           if (
