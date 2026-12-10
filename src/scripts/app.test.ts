@@ -3416,7 +3416,7 @@ describe('ComfyApp', () => {
         return vi.spyOn(api, 'queuePrompt')
       }
 
-      function hookFailure(classType: string, message: string) {
+      function virtualNodeFailure(classType: string, message: string) {
         return {
           class_type: classType,
           dependent_outputs: [],
@@ -3477,7 +3477,10 @@ describe('ComfyApp', () => {
 
         expect(post).not.toHaveBeenCalled()
         expect(useExecutionErrorStore().lastNodeErrors).toEqual({
-          [String(node.id)]: hookFailure('PresetText|pysssss', thrown.message)
+          [String(node.id)]: virtualNodeFailure(
+            'PresetText|pysssss',
+            thrown.message
+          )
         })
         expect(useExecutionErrorStore().isErrorOverlayOpen).toBe(true)
         expect(useToast().toasts).toEqual([])
@@ -3575,7 +3578,10 @@ describe('ComfyApp', () => {
 
         expect(post).not.toHaveBeenCalled()
         expect(useExecutionErrorStore().lastNodeErrors).toEqual({
-          [String(primitive.id)]: hookFailure('PrimitiveNode', thrown.message)
+          [String(primitive.id)]: virtualNodeFailure(
+            'PrimitiveNode',
+            thrown.message
+          )
         })
       })
 
@@ -3601,7 +3607,7 @@ describe('ComfyApp', () => {
 
           expect(post).not.toHaveBeenCalled()
           expect(useExecutionErrorStore().lastNodeErrors).toEqual({
-            [String(node.id)]: hookFailure('PresetText|pysssss', '')
+            [String(node.id)]: virtualNodeFailure('PresetText|pysssss', '')
           })
           expect(useExecutionErrorStore().isErrorOverlayOpen).toBe(errorsTab)
           expect(useToast().toasts).toEqual(toasts)
@@ -3629,7 +3635,7 @@ describe('ComfyApp', () => {
           await expect(app.queuePrompt(0)).rejects.toBe(thrown)
 
           expect(useExecutionErrorStore().lastNodeErrors).toEqual({
-            [String(node.id)]: hookFailure('PresetText|pysssss', '')
+            [String(node.id)]: virtualNodeFailure('PresetText|pysssss', '')
           })
         }
       )
@@ -3660,7 +3666,10 @@ describe('ComfyApp', () => {
         await expect(app.queuePrompt(0)).rejects.toBe(thrown)
 
         expect(useExecutionErrorStore().lastNodeErrors).toEqual({
-          [String(node.id)]: hookFailure('PresetText|pysssss', thrown.message)
+          [String(node.id)]: virtualNodeFailure(
+            'PresetText|pysssss',
+            thrown.message
+          )
         })
         expect(useExecutionErrorStore().isErrorOverlayOpen).toBe(false)
       })
@@ -3677,7 +3686,7 @@ describe('ComfyApp', () => {
         await expect(app.queuePrompt(0)).rejects.toBe(thrown)
 
         expect(useExecutionErrorStore().lastNodeErrors).toEqual({
-          [`${host.id}:${inner.id}`]: hookFailure(
+          [`${host.id}:${inner.id}`]: virtualNodeFailure(
             'PresetText|pysssss',
             thrown.message
           )
@@ -3706,7 +3715,10 @@ describe('ComfyApp', () => {
         await expect(app.queuePrompt(0)).rejects.toBe(thrown)
 
         expect(useExecutionErrorStore().lastNodeErrors).toEqual({
-          [String(second.id)]: hookFailure('PresetText|pysssss', thrown.message)
+          [String(second.id)]: virtualNodeFailure(
+            'PresetText|pysssss',
+            thrown.message
+          )
         })
       })
 
@@ -3746,7 +3758,9 @@ describe('ComfyApp', () => {
           true
         const store = useExecutionErrorStore()
         const original = app.graphToPrompt
-        const otherWorkflowErrors = { '9': hookFailure('Other', 'older error') }
+        const otherWorkflowErrors = {
+          '9': virtualNodeFailure('Other', 'older error')
+        }
         Reflect.set(app, 'graphToPrompt', async function (...args: unknown[]) {
           store.setActiveGraph('33333333-3333-4333-8333-333333333333')
           store.recordNodeErrors(otherWorkflowErrors)
