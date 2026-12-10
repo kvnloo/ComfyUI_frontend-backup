@@ -12753,9 +12753,9 @@ export type MediaWorkspaceId = string
  * The project a request acts in. The operations that list it are the
  * ones that read it: they list workflows, runs or assets, count asset
  * tags, check an asset hash, create one, export assets, clear the
- * caller's queue or History, pick the deployment a browser runs on, or
- * serve the editor that deployment (the node, extension and model
- * lists). Absent means
+ * caller's queue or History, pick the deployment a browser runs on or
+ * list the deployments it may pick, or serve the editor that deployment
+ * (the node, extension and model lists). Absent means
  * the workspace's default project, which is how existing clients keep
  * working.
  *
@@ -13062,9 +13062,9 @@ export type AgentGetExecutionsData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -13175,9 +13175,9 @@ export type AgentGetFeaturesData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14069,9 +14069,9 @@ export type AgentListThreadsData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14179,9 +14179,9 @@ export type AgentCreateThreadData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14259,9 +14259,9 @@ export type AgentDeleteThreadData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14352,9 +14352,9 @@ export type AgentAnswerAskData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14464,9 +14464,9 @@ export type AgentGetMessagesData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14553,9 +14553,9 @@ export type AgentPostMessageData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14654,9 +14654,9 @@ export type AgentCancelMessageData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14759,9 +14759,9 @@ export type AgentPutThreadModelSelectionData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14860,9 +14860,9 @@ export type AgentStartTurnData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -14969,9 +14969,9 @@ export type AgentGetTurnData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -15065,9 +15065,9 @@ export type AgentCancelTurnData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -15217,9 +15217,9 @@ export type ListAssetsData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -15472,9 +15472,9 @@ export type CreateAssetData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -16029,9 +16029,9 @@ export type CreateAssetExportData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -16176,9 +16176,9 @@ export type CreateAssetFromHashData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -16325,9 +16325,9 @@ export type CheckAssetByHashData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -16407,9 +16407,9 @@ export type ImportPublishedAssetsData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -16615,9 +16615,9 @@ export type GetAssetTagHistogramData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -19860,9 +19860,9 @@ export type GetModelFoldersData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -19936,9 +19936,9 @@ export type GetModelsInFolderData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -20116,9 +20116,9 @@ export type GetExtensionsData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -20704,9 +20704,9 @@ export type ManageHistoryData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -20796,9 +20796,9 @@ export type GetHistoryData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -21491,9 +21491,9 @@ export type CreateInputUploadUrlData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -21575,9 +21575,9 @@ export type InterruptJobData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -21784,9 +21784,9 @@ export type ListJobsData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -22219,9 +22219,9 @@ export type GetNodeInfoData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -22717,9 +22717,9 @@ export type GetPromptInfoData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -22792,9 +22792,9 @@ export type ExecutePromptData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -22972,9 +22972,9 @@ export type GetQueueInfoData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -23047,9 +23047,9 @@ export type ManageQueueData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -23126,9 +23126,9 @@ export type GetReleaseUnsupportedPacksData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -23696,9 +23696,9 @@ export type ListTagsData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -24030,9 +24030,9 @@ export type UploadImageData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -24131,9 +24131,9 @@ export type UploadMaskData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -28137,9 +28137,9 @@ export type ListWorkflowsData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -28231,9 +28231,9 @@ export type CreateWorkflowData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -28506,9 +28506,9 @@ export type ForkWorkflowData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -28702,9 +28702,9 @@ export type GetPublishedWorkflowData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -30066,9 +30066,9 @@ export type PickWorkspaceDeploymentData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -30159,9 +30159,9 @@ export type GetWorkspaceDeploymentCpuServerData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
@@ -30243,6 +30243,43 @@ export type GetWorkspaceDeploymentCpuServerResponse =
 
 export type ListWorkspaceDeploymentsData = {
   body?: never
+  headers?: {
+    /**
+     * The project a request acts in. The operations that list it are the
+     * ones that read it: they list workflows, runs or assets, count asset
+     * tags, check an asset hash, create one, export assets, clear the
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
+     * the workspace's default project, which is how existing clients keep
+     * working.
+     *
+     * An operation on one existing workflow, run or asset does not take
+     * it: the row's own project decides. Any other operation that creates
+     * a workflow, run or asset acts in the default project until it lists
+     * this parameter.
+     *
+     * The project must be in the workspace the request resolves to. A
+     * project that does not exist, or that the caller may not view, is 404
+     * `not_found`; the two look the same. Where Projects is not enabled for
+     * the workspace the header is ignored.
+     *
+     * A Cloud JWT that carries a `project_id` claim acts only in that
+     * project. Without the header such a request acts in the claimed
+     * project; a header naming any other project, the default project
+     * included, is 403 `permission_denied`, and so is any such request
+     * where Projects is not enabled for the workspace. The refusal says the
+     * token is bound to another project, not what the caller's role allows.
+     * An operation that does not take this parameter, or that takes it only
+     * to pick the editor's deployment, refuses such a token with the same
+     * 403, and one open to anonymous callers answers it as an anonymous
+     * caller. The exceptions are billing status, partner-node renewal and
+     * revoke, secret resolution, and the permission check, which refuses
+     * any project but the token's.
+     *
+     */
+    'X-Comfy-Project-ID'?: string
+  }
   path: {
     /**
      * Workspace ID (w-{uuid} format)
@@ -30276,7 +30313,7 @@ export type ListWorkspaceDeploymentsErrors = {
    */
   403: ErrorResponse
   /**
-   * Workspace not found, or the caller is not a member
+   * Workspace not found, or the caller is not a member; or the project `X-Comfy-Project-ID` names does not exist or the caller may not view it (`not_found`)
    */
   404: ErrorResponse
   /**
@@ -30294,7 +30331,7 @@ export type ListWorkspaceDeploymentsError =
 
 export type ListWorkspaceDeploymentsResponses = {
   /**
-   * The workspace's live deployments, newest first
+   * The selected project's live deployments, newest first
    */
   200: WorkspaceDeploymentList
 }
@@ -31492,9 +31529,9 @@ export type GetWebsocketData = {
      * The project a request acts in. The operations that list it are the
      * ones that read it: they list workflows, runs or assets, count asset
      * tags, check an asset hash, create one, export assets, clear the
-     * caller's queue or History, pick the deployment a browser runs on, or
-     * serve the editor that deployment (the node, extension and model
-     * lists). Absent means
+     * caller's queue or History, pick the deployment a browser runs on or
+     * list the deployments it may pick, or serve the editor that deployment
+     * (the node, extension and model lists). Absent means
      * the workspace's default project, which is how existing clients keep
      * working.
      *
