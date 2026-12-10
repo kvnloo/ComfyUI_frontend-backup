@@ -3535,7 +3535,7 @@ describe('ComfyApp', () => {
           Reflect.deleteProperty(app, 'graphToPrompt')
         })
 
-        await app.queuePrompt(0)
+        await expect(app.queuePrompt(0)).resolves.toBe(true)
 
         expect(useExecutionErrorStore().lastNodeErrors).toBeNull()
         expect(useExecutionErrorStore().isErrorOverlayOpen).toBe(false)
