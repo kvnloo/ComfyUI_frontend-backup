@@ -2693,9 +2693,12 @@ export const zCccStaffPermissions = z.object({
   display_name: z.string().max(200).optional(),
   updated_at: z.iso.datetime(),
   updated_by: z.string(),
-  version: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
-  })
+  version: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
+    })
 })
 
 export const zCccStagingMediaUse = z.object({
@@ -4858,6 +4861,7 @@ export const zPendingInvite = z.object({
   expires_at: z.iso.datetime(),
   id: z.string(),
   invited_at: z.iso.datetime(),
+  status: z.enum(['pending', 'expired']).optional(),
   token: z.string().optional()
 })
 
@@ -7545,6 +7549,7 @@ export const zWorkspaceDeploymentList = z.object({
   gone_default_deployment_id: z.string().optional(),
   gone_picked_deployment_id: z.string().optional(),
   items: z.array(zWorkspaceDeployment),
+  pick_required: z.boolean(),
   pick_source: z.enum(['browser', 'workspace_default']).optional(),
   picked_deployment_id: z.string().optional()
 })
@@ -7871,9 +7876,9 @@ export const zMediaWorkspaceId = z.string()
  * The project a request acts in. The operations that list it are the
  * ones that read it: they list workflows, runs or assets, count asset
  * tags, check an asset hash, create one, export assets, clear the
- * caller's queue or History, pick the deployment a browser runs on, or
- * serve the editor that deployment (the node, extension and model
- * lists). Absent means
+ * caller's queue or History, pick the deployment a browser runs on or
+ * list the deployments it may pick, or serve the editor that deployment
+ * (the node, extension and model lists). Absent means
  * the workspace's default project, which is how existing clients keep
  * working.
  *
@@ -9768,6 +9773,34 @@ export const zUpdateSettingByIdResponse = z.object({
   value: z.unknown().optional()
 })
 
+export const zGetSignedOutNodeInfoQuery = z.object({
+  share_id: z.string()
+})
+
+/**
+ * Success
+ */
+export const zGetSignedOutNodeInfoResponse = z.record(z.string(), zNodeInfo)
+
+export const zGetSignedOutSharePath = z.object({
+  share_id: z.string()
+})
+
+/**
+ * The published workflow, with no asset statuses
+ */
+export const zGetSignedOutShareResponse = zPublishedWorkflowDetail
+
+export const zGetSignedOutShareSnapshotPath = z.object({
+  share_id: z.string(),
+  variant: z.enum(['desktop', 'phone'])
+})
+
+/**
+ * The saved copy, as stored
+ */
+export const zGetSignedOutShareSnapshotResponse = z.string()
+
 /**
  * Success
  */
@@ -10677,9 +10710,12 @@ export const zGetCccPublicCacheAuthorityResponse = z.object({
 })
 
 export const zGetCccRevisionItemPath = z.object({
-  rev: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
-  }),
+  rev: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
+    }),
   uid: z.uuid()
 })
 
@@ -11402,6 +11438,10 @@ export const zGetWorkspaceDeploymentCpuServerPath = z.object({
 export const zGetWorkspaceDeploymentCpuServerResponse =
   zWorkspaceDeploymentCpuServer
 
+export const zListWorkspaceDeploymentsHeaders = z.object({
+  'X-Comfy-Project-ID': z.string().optional()
+})
+
 export const zListWorkspaceDeploymentsPath = z.object({
   id: z.string()
 })
@@ -11412,7 +11452,7 @@ export const zListWorkspaceDeploymentsQuery = z.object({
 })
 
 /**
- * The workspace's live deployments, newest first
+ * The selected project's live deployments, newest first
  */
 export const zListWorkspaceDeploymentsResponse = zWorkspaceDeploymentList
 
