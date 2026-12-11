@@ -3433,11 +3433,6 @@
       "count": 1
     }
   },
-  "src/platform/telemetry/providers/host/HostTelemetrySink.test.ts": {
-    "comfy/no-unread-hoisted-mock-state": {
-      "count": 1
-    }
-  },
   "src/platform/telemetry/redactTelemetryUrls.test.ts": {
     "comfy/no-conditional-test-logic": {
       "count": 3

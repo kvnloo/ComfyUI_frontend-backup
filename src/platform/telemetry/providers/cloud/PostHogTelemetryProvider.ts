@@ -103,6 +103,8 @@ import type {
   InAppSurveyEvent,
   InAppSurveyStage,
   LinkDedupDropMetadata,
+  MissingModelsActionMetadata,
+  MissingModelsShownMetadata,
   NamedValuesShadowDiffMismatchMetadata,
   NamedValuesShadowDiffSummaryMetadata,
   NodeAddedMetadata,
@@ -1324,5 +1326,13 @@ export class PostHogTelemetryProvider implements TelemetryProvider {
       page_name: pageName,
       ...properties,
     })
+  }
+
+  trackMissingModelsShown(metadata: MissingModelsShownMetadata): void {
+    this.trackEvent(TelemetryEvents.MISSING_MODELS_SHOWN, metadata)
+  }
+
+  trackMissingModelsAction(metadata: MissingModelsActionMetadata): void {
+    this.trackEvent(TelemetryEvents.MISSING_MODELS_ACTION_TAKEN, metadata)
   }
 }
