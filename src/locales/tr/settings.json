@@ -106,6 +106,15 @@
   "Comfy_EnableWorkflowViewRestore": {
     "name": "İş akışlarında tuval konumunu ve yakınlaştırma seviyesini kaydet ve geri yükle"
   },
+  "Comfy_ErrorSystem_AutoReplaceMissingModels": {
+    "name": "Eksik modelleri otomatik olarak değiştir",
+    "options": {
+      "Alternative quantization": "Alternatif kuantizasyon",
+      "Exact name": "Tam ad",
+      "Never": "Asla"
+    },
+    "tooltip": "Bir iş akışı bulunamayan bir modele başvurduğunda ve kullanılabilir modellerden tam olarak biri eşleştiğinde, onu kullanın ve değişikliği bir bildirimde listeleyin. \"Tam ad\", bir alt klasöre taşınmış veya alt klasörden çıkarılmış aynı dosya adına sahip modellerle eşleşir. \"Alternatif kuantizasyon\" ayrıca aynı modelin farklı bir kuantizasyondaki sürümüyle de eşleşir."
+  },
   "Comfy_ErrorSystem_ShowMissingModels": {
     "name": "Sorunlar sekmesinde eksik modelleri göster",
     "tooltip": "Devre dışı bırakıldığında, bulunamayan model dosyaları sorunlar sekmesinde listelenmez ve düğümleri vurgulanmaz."

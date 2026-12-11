@@ -652,6 +652,7 @@
     "turnWaitStarting": "در انتظار شروع…",
     "typeToSearch": "برای جستجو تایپ کنید",
     "unavailableWorkflowReference": "{name} (دردسترس نیست)",
+    "unknownNodeInstance": "شناسایی این نمونهٔ node ممکن نیست. دوباره وارد subgraph آن شوید و مجدداً آن را انتخاب کنید.",
     "unsavedWorkflow": "ذخیره‌نشده",
     "untitledChat": "بدون عنوان",
     "untitledSkill": "مهارت بدون عنوان",
@@ -3222,6 +3223,14 @@
     "resizeFromTopRight": "تغییر اندازه از گوشه بالا-راست",
     "resizeNumberedPreviewHeight": "تغییر اندازهٔ ارتفاع پیش‌نمایش {index}",
     "resizePreviewHeight": "تغییر اندازهٔ ارتفاع پیش‌نمایش",
+    "resizeSelectionFromBottom": "تغییر اندازهٔ انتخاب از پایین",
+    "resizeSelectionFromBottomLeft": "تغییر اندازهٔ انتخاب از گوشهٔ پایین-چپ",
+    "resizeSelectionFromBottomRight": "تغییر اندازهٔ انتخاب از گوشهٔ پایین-راست",
+    "resizeSelectionFromLeft": "تغییر اندازهٔ انتخاب از چپ",
+    "resizeSelectionFromRight": "تغییر اندازهٔ انتخاب از راست",
+    "resizeSelectionFromTop": "تغییر اندازهٔ انتخاب از بالا",
+    "resizeSelectionFromTopLeft": "تغییر اندازهٔ انتخاب از گوشهٔ بالا-چپ",
+    "resizeSelectionFromTopRight": "تغییر اندازهٔ انتخاب از گوشهٔ بالا-راست",
     "resizeWidgetHeight": "تغییر اندازهٔ ارتفاع {name}",
     "restart": "راه‌اندازی مجدد",
     "restore": "بازیابی",
@@ -6140,6 +6149,15 @@
       "title": "کتابخانهٔ فضای کاری"
     }
   },
+  "signedOutPreview": {
+    "bannerAction": "برای اجرا وارد شوید",
+    "bannerText": "شما بدون حساب در حال کاوش Comfy Cloud هستید",
+    "body": "یک حساب رایگان ایجاد کنید تا این workflow را اجرا کنید، فایل‌های خود را بارگذاری کنید، نتایج را دانلود و به اشتراک بگذارید. پس از ثبت‌نام، به همین workflow بازمی‌گردید.",
+    "dialogTitle": "برای ادامه ثبت‌نام کنید",
+    "heading": "این workflow را در Comfy Cloud اجرا کنید",
+    "keepExploring": "به کاوش ادامه دهید",
+    "signUp": "ثبت‌نام"
+  },
   "skillPacks": {
     "errors": {
       "bodyRequired": "دستورالعمل‌ها الزامی هستند",
@@ -6651,11 +6669,17 @@
     "scheduledChangeNotice": "طرح شما در {date} به {plan} تغییر می‌کند.",
     "signupPaymentRecovery": {
       "body": "پرداخت را تکمیل کنید تا طرحتان آغاز شود.",
+      "cancelPayment": "لغو پرداخت",
+      "cancelingPayment": "در حال لغو پرداخت…",
+      "completeVerification": "تکمیل تأیید",
       "contactSupport": "تماس با پشتیبانی",
       "finishPayment": "تکمیل پرداخت",
+      "paymentDeclined": "برای آغاز طرح خود، روشی دیگر را انتخاب کنید.",
       "title": "پرداخت {plan} شما انجام نشد.",
       "titleNoPlan": "پرداخت طرح شما انجام نشد.",
-      "unavailable": "نتوانستیم صفحهٔ پرداخت را باز کنیم. دوباره تلاش کنید یا با پشتیبانی تماس بگیرید."
+      "tryAnotherPaymentMethod": "روش پرداخت دیگری را امتحان کنید",
+      "unavailable": "نتوانستیم صفحهٔ پرداخت را باز کنیم. دوباره تلاش کنید یا با پشتیبانی تماس بگیرید.",
+      "waitingForCancellation": "پیش از تلاش دوباره، صبر کنید لغو این پرداخت تمام شود."
     },
     "subscribe": "اشتراک",
     "subscribeFailed": "اشتراک‌گذاری ناموفق بود",
@@ -6870,7 +6894,8 @@
       "retryDownloadNamed": "تلاش مجدد برای دانلود {model}",
       "unavailable": "در دسترس نیست",
       "unknown": "نامشخص",
-      "usedBy": "استفاده‌شده توسط {nodes}"
+      "usedBy": "استفاده‌شده توسط {nodes}",
+      "willUse": "از {model} استفاده خواهد شد"
     },
     "error": {
       "loading": "باز کردن الگو ممکن نشد. لطفاً دوباره تلاش کنید.",
@@ -6986,6 +7011,7 @@
     "migrateToLitegraphReroute": "nodeهای reroute در نسخه‌های آینده حذف خواهند شد. برای مهاجرت به reroute بومی litegraph کلیک کنید.",
     "missingMediaVerificationFailed": "تأیید رسانه‌های مفقود ناموفق بود. ممکن است برخی ورودی‌ها در زبانهٔ مشکلات نمایش داده نشوند.",
     "missingModelVerificationFailed": "تأیید مدل‌های مفقود ناموفق بود. ممکن است برخی مدل‌ها در زبانهٔ مشکلات نمایش داده نشوند.",
+    "missingModelsReplaced": "{count} مدلِ مفقود جایگزین شد | {count} مدلِ مفقود جایگزین شدند",
     "modelLoadedSuccessfully": "مدل سه‌بعدی با موفقیت بارگذاری شد",
     "modelsAndCacheCleared": "مدل‌ها و کش اجرا پاک شدند.",
     "modelsUnloaded": "مدل‌ها باربرداری شدند.",
@@ -7231,6 +7257,8 @@
     "inviteSignIn": "ورود",
     "inviteSsoUnavailable": "از مدیر خود بخواهید شما را اضافه کند",
     "inviteSsoUnavailableDetail": "هنوز نمی‌توان پیوندهای دعوت را از حساب SSO پذیرفت. از یکی از مدیران workspace بخواهید شما را مستقیماً به workspace اضافه کند.",
+    "openCloudChoose": "یک فضای کاری انتخاب کنید",
+    "openCloudUnavailable": "این حساب نتوانست فضای کاری درخواستی را باز کند.",
     "switchFailed": "تغییر ورک‌اسپیس ناموفق بود. لطفاً دوباره تلاش کنید.",
     "viewWorkspace": "مشاهده workspace"
   },
@@ -7759,10 +7787,12 @@
     "chooseAccount": "یک حساب Cloud انتخاب کنید",
     "continueWithAccount": "ادامه با حساب {email}",
     "continueWithApiKey": "ادامه با کلید API ذخیره‌شدهٔ شما",
+    "desktopAccountDetail": "برای تغییر حساب، با حسابی که در Desktop استفاده می‌کنید وارد شوید.",
     "failedDetail": "Cloud نتوانست حساب Comfy Workspace شما را تأیید کند.",
     "reload": "بارگذاری مجدد Cloud",
     "reloadDetail": "ورود به Workspace بیش از حد طول کشید. برای انتخاب امن یک حساب، Cloud را دوباره بارگذاری کنید.",
-    "signIn": "با حساب Workspace خود وارد شوید"
+    "signIn": "با حساب Workspace خود وارد شوید",
+    "signInToAnotherAccount": "ورود به حسابی دیگر"
   },
   "workspaceSwitcher": {
     "cannotCreateWorkspace": "در حال حاضر نمی‌توانید در این حساب فضای کاری ایجاد کنید.",

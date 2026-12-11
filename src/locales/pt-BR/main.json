@@ -652,6 +652,7 @@
     "turnWaitStarting": "Aguardando para iniciar…",
     "typeToSearch": "digite para pesquisar",
     "unavailableWorkflowReference": "{name} (indisponível)",
+    "unknownNodeInstance": "Não é possível identificar esta instância de nó. Entre novamente no subgrafo dela e selecione-a outra vez.",
     "unsavedWorkflow": "Não salvo",
     "untitledChat": "Sem título",
     "untitledSkill": "Habilidade sem título",
@@ -3222,6 +3223,14 @@
     "resizeFromTopRight": "Redimensionar pelo canto superior direito",
     "resizeNumberedPreviewHeight": "Redimensionar a altura da prévia {index}",
     "resizePreviewHeight": "Redimensionar a altura da prévia",
+    "resizeSelectionFromBottom": "Redimensionar a seleção pela parte inferior",
+    "resizeSelectionFromBottomLeft": "Redimensionar a seleção pelo canto inferior esquerdo",
+    "resizeSelectionFromBottomRight": "Redimensionar a seleção pelo canto inferior direito",
+    "resizeSelectionFromLeft": "Redimensionar a seleção pelo lado esquerdo",
+    "resizeSelectionFromRight": "Redimensionar a seleção pelo lado direito",
+    "resizeSelectionFromTop": "Redimensionar a seleção pela parte superior",
+    "resizeSelectionFromTopLeft": "Redimensionar a seleção pelo canto superior esquerdo",
+    "resizeSelectionFromTopRight": "Redimensionar a seleção pelo canto superior direito",
     "resizeWidgetHeight": "Redimensionar a altura de {name}",
     "restart": "Reiniciar",
     "restore": "Restaurar",
@@ -6140,6 +6149,15 @@
       "title": "Biblioteca do espaço de trabalho"
     }
   },
+  "signedOutPreview": {
+    "bannerAction": "Entre para executar",
+    "bannerText": "Você está explorando o Comfy Cloud sem uma conta",
+    "body": "Crie uma conta gratuita para executar este fluxo de trabalho, enviar seus próprios arquivos, baixar resultados e compartilhar. Depois de se cadastrar, você voltará a este mesmo fluxo de trabalho.",
+    "dialogTitle": "Cadastre-se para continuar",
+    "heading": "Execute este fluxo de trabalho no Comfy Cloud",
+    "keepExploring": "Continue explorando",
+    "signUp": "Cadastre-se"
+  },
   "skillPacks": {
     "errors": {
       "bodyRequired": "As instruções são obrigatórias",
@@ -6651,11 +6669,17 @@
     "scheduledChangeNotice": "Seu plano muda para {plan} em {date}.",
     "signupPaymentRecovery": {
       "body": "Conclua o pagamento para iniciar seu plano.",
+      "cancelPayment": "Cancelar pagamento",
+      "cancelingPayment": "Cancelando o pagamento…",
+      "completeVerification": "Concluir verificação",
       "contactSupport": "Contatar o suporte",
       "finishPayment": "Concluir pagamento",
+      "paymentDeclined": "Escolha um método diferente para iniciar seu plano.",
       "title": "Não foi possível processar o pagamento do seu plano {plan}.",
       "titleNoPlan": "Não foi possível processar o pagamento do seu plano.",
-      "unavailable": "Não foi possível abrir a página de pagamento. Tente novamente ou entre em contato com o suporte."
+      "tryAnotherPaymentMethod": "Tentar outro método de pagamento",
+      "unavailable": "Não foi possível abrir a página de pagamento. Tente novamente ou entre em contato com o suporte.",
+      "waitingForCancellation": "Aguarde o término do cancelamento deste pagamento antes de tentar novamente."
     },
     "subscribe": "Assinar",
     "subscribeFailed": "Falha ao assinar",
@@ -6870,7 +6894,8 @@
       "retryDownloadNamed": "Tentar baixar novamente {model}",
       "unavailable": "Indisponível",
       "unknown": "Desconhecido",
-      "usedBy": "Usado por {nodes}"
+      "usedBy": "Usado por {nodes}",
+      "willUse": "Usará {model}"
     },
     "error": {
       "loading": "Não foi possível abrir o modelo. Tente novamente.",
@@ -6986,6 +7011,7 @@
     "migrateToLitegraphReroute": "Nós de redirecionamento serão removidos em versões futuras. Clique para migrar para o redirecionamento nativo do litegraph.",
     "missingMediaVerificationFailed": "Não foi possível verificar mídias ausentes. Algumas entradas podem não ser exibidas na aba Problemas.",
     "missingModelVerificationFailed": "Não foi possível verificar modelos ausentes. Alguns modelos podem não ser exibidos na aba Problemas.",
+    "missingModelsReplaced": "Substituído {count} modelo ausente | Substituídos {count} modelos ausentes",
     "modelLoadedSuccessfully": "Modelo 3D carregado com sucesso",
     "modelsAndCacheCleared": "Os modelos e o cache de execução foram limpos.",
     "modelsUnloaded": "Os modelos foram descarregados.",
@@ -7231,6 +7257,8 @@
     "inviteSignIn": "Iniciar sessão",
     "inviteSsoUnavailable": "Peça ao seu administrador para adicionar você",
     "inviteSsoUnavailableDetail": "Ainda não é possível aceitar links de convite com uma conta SSO. Peça a um administrador do espaço de trabalho para adicionar você diretamente ao espaço de trabalho.",
+    "openCloudChoose": "Escolha um espaço de trabalho",
+    "openCloudUnavailable": "Não foi possível abrir o espaço de trabalho solicitado com esta conta.",
     "switchFailed": "Falha ao alternar o workspace. Por favor, tente novamente.",
     "viewWorkspace": "Ver workspace"
   },
@@ -7759,10 +7787,12 @@
     "chooseAccount": "Escolha uma conta do Cloud",
     "continueWithAccount": "Continuar como {email}",
     "continueWithApiKey": "Continuar com sua chave de API salva",
+    "desktopAccountDetail": "Para trocar de conta, entre com a conta que você usa no Desktop.",
     "failedDetail": "O Cloud não conseguiu confirmar sua conta do Comfy Workspace.",
     "reload": "Recarregar o Cloud",
     "reloadDetail": "O login no Workspace demorou demais. Recarregue o Cloud para escolher uma conta com segurança.",
-    "signIn": "Entrar com sua conta do Workspace"
+    "signIn": "Entrar com sua conta do Workspace",
+    "signInToAnotherAccount": "Entrar em outra conta"
   },
   "workspaceSwitcher": {
     "cannotCreateWorkspace": "Você não pode criar um workspace nesta conta no momento.",

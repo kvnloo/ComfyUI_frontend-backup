@@ -652,6 +652,7 @@
     "turnWaitStarting": "In attesa di avvio…",
     "typeToSearch": "digita per cercare",
     "unavailableWorkflowReference": "{name} (non disponibile)",
+    "unknownNodeInstance": "Impossibile identificare questa istanza di nodo. Rientra nel relativo sottografo e selezionala di nuovo.",
     "unsavedWorkflow": "Non salvato",
     "untitledChat": "Senza titolo",
     "untitledSkill": "Skill senza titolo",
@@ -3222,6 +3223,14 @@
     "resizeFromTopRight": "Ridimensiona dall'angolo in alto a destra",
     "resizeNumberedPreviewHeight": "Ridimensiona l'altezza dell'anteprima {index}",
     "resizePreviewHeight": "Ridimensiona l'altezza dell'anteprima",
+    "resizeSelectionFromBottom": "Ridimensiona la selezione dal basso",
+    "resizeSelectionFromBottomLeft": "Ridimensiona la selezione dall'angolo in basso a sinistra",
+    "resizeSelectionFromBottomRight": "Ridimensiona la selezione dall'angolo in basso a destra",
+    "resizeSelectionFromLeft": "Ridimensiona la selezione da sinistra",
+    "resizeSelectionFromRight": "Ridimensiona la selezione da destra",
+    "resizeSelectionFromTop": "Ridimensiona la selezione dall'alto",
+    "resizeSelectionFromTopLeft": "Ridimensiona la selezione dall'angolo in alto a sinistra",
+    "resizeSelectionFromTopRight": "Ridimensiona la selezione dall'angolo in alto a destra",
     "resizeWidgetHeight": "Ridimensiona l'altezza di {name}",
     "restart": "Riavvia",
     "restore": "Ripristina",
@@ -6140,6 +6149,15 @@
       "title": "Libreria dello spazio di lavoro"
     }
   },
+  "signedOutPreview": {
+    "bannerAction": "Accedi per eseguire",
+    "bannerText": "Stai esplorando Comfy Cloud senza un account",
+    "body": "Crea un account gratuito per eseguire questo workflow, caricare i tuoi file, scaricare i risultati e condividere. Tornerai a questo stesso workflow dopo la registrazione.",
+    "dialogTitle": "Registrati per continuare",
+    "heading": "Esegui questo workflow su Comfy Cloud",
+    "keepExploring": "Continua a esplorare",
+    "signUp": "Registrati"
+  },
   "skillPacks": {
     "errors": {
       "bodyRequired": "Le istruzioni sono obbligatorie",
@@ -6651,11 +6669,17 @@
     "scheduledChangeNotice": "Il tuo piano cambia in {plan} il {date}.",
     "signupPaymentRecovery": {
       "body": "Completa il pagamento per avviare il tuo piano.",
+      "cancelPayment": "Annulla il pagamento",
+      "cancelingPayment": "Annullamento del pagamento…",
+      "completeVerification": "Completa la verifica",
       "contactSupport": "Contatta l'assistenza",
       "finishPayment": "Completa il pagamento",
+      "paymentDeclined": "Scegli un metodo di pagamento diverso per avviare il tuo piano.",
       "title": "Il pagamento del tuo piano {plan} non è andato a buon fine.",
       "titleNoPlan": "Il pagamento del tuo piano non è andato a buon fine.",
-      "unavailable": "Non è stato possibile aprire la pagina di pagamento. Riprova o contatta l'assistenza."
+      "tryAnotherPaymentMethod": "Prova un altro metodo di pagamento",
+      "unavailable": "Non è stato possibile aprire la pagina di pagamento. Riprova o contatta l'assistenza.",
+      "waitingForCancellation": "Attendi che l'annullamento di questo pagamento sia completato prima di riprovare."
     },
     "subscribe": "Abbonati",
     "subscribeFailed": "Impossibile completare l'abbonamento",
@@ -6870,7 +6894,8 @@
       "retryDownloadNamed": "Riprova a scaricare {model}",
       "unavailable": "Non disponibile",
       "unknown": "Sconosciuto",
-      "usedBy": "Utilizzato da {nodes}"
+      "usedBy": "Utilizzato da {nodes}",
+      "willUse": "Verrà usato {model}"
     },
     "error": {
       "loading": "Non è stato possibile aprire il modello. Riprova.",
@@ -6986,6 +7011,7 @@
     "migrateToLitegraphReroute": "I nodi di reroute verranno rimossi nelle versioni future. Clicca per migrare al reroute nativo di litegraph.",
     "missingMediaVerificationFailed": "Impossibile verificare i contenuti multimediali mancanti. Alcuni input potrebbero non essere visualizzati nella scheda Problemi.",
     "missingModelVerificationFailed": "Impossibile verificare i modelli mancanti. Alcuni modelli potrebbero non essere visualizzati nella scheda Problemi.",
+    "missingModelsReplaced": "Sostituito {count} modello mancante | Sostituiti {count} modelli mancanti",
     "modelLoadedSuccessfully": "Modello 3D caricato con successo",
     "modelsAndCacheCleared": "I modelli e la cache di esecuzione sono stati svuotati.",
     "modelsUnloaded": "I modelli sono stati scaricati.",
@@ -7231,6 +7257,8 @@
     "inviteSignIn": "Accedi",
     "inviteSsoUnavailable": "Chiedi al tuo amministratore di aggiungerti",
     "inviteSsoUnavailableDetail": "I link di invito non possono ancora essere accettati da un account SSO. Chiedi a un amministratore del workspace di aggiungerti direttamente al workspace.",
+    "openCloudChoose": "Scegli uno spazio di lavoro",
+    "openCloudUnavailable": "Questo account non è riuscito ad aprire lo spazio di lavoro richiesto.",
     "switchFailed": "Cambio workspace non riuscito. Riprova.",
     "viewWorkspace": "Visualizza workspace"
   },
@@ -7759,10 +7787,12 @@
     "chooseAccount": "Scegli un account Cloud",
     "continueWithAccount": "Continua come {email}",
     "continueWithApiKey": "Continua con la chiave API salvata",
+    "desktopAccountDetail": "Per cambiare account, accedi con l'account che usi in Desktop.",
     "failedDetail": "Cloud non ha potuto confermare il tuo account Comfy Workspace.",
     "reload": "Ricarica Cloud",
     "reloadDetail": "L'accesso al Workspace ha richiesto troppo tempo. Ricarica Cloud per scegliere un account in sicurezza.",
-    "signIn": "Accedi con il tuo account Workspace"
+    "signIn": "Accedi con il tuo account Workspace",
+    "signInToAnotherAccount": "Accedi a un altro account"
   },
   "workspaceSwitcher": {
     "cannotCreateWorkspace": "Al momento non puoi creare uno spazio di lavoro con questo account.",

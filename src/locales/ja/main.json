@@ -652,6 +652,7 @@
     "turnWaitStarting": "開始を待機中…",
     "typeToSearch": "入力して検索",
     "unavailableWorkflowReference": "{name}（利用不可）",
+    "unknownNodeInstance": "このノードインスタンスを識別できません。サブグラフに再度入り、もう一度選択してください。",
     "unsavedWorkflow": "未保存",
     "untitledChat": "無題",
     "untitledSkill": "無題のスキル",
@@ -3222,6 +3223,14 @@
     "resizeFromTopRight": "右上隅からリサイズ",
     "resizeNumberedPreviewHeight": "プレビュー {index} の高さを変更",
     "resizePreviewHeight": "プレビューの高さを変更",
+    "resizeSelectionFromBottom": "下端から選択範囲のサイズを変更",
+    "resizeSelectionFromBottomLeft": "左下隅から選択範囲のサイズを変更",
+    "resizeSelectionFromBottomRight": "右下隅から選択範囲のサイズを変更",
+    "resizeSelectionFromLeft": "左端から選択範囲のサイズを変更",
+    "resizeSelectionFromRight": "右端から選択範囲のサイズを変更",
+    "resizeSelectionFromTop": "上端から選択範囲のサイズを変更",
+    "resizeSelectionFromTopLeft": "左上隅から選択範囲のサイズを変更",
+    "resizeSelectionFromTopRight": "右上隅から選択範囲のサイズを変更",
     "resizeWidgetHeight": "{name} の高さを変更",
     "restart": "再起動",
     "restore": "復元",
@@ -6140,6 +6149,15 @@
       "title": "ワークスペースライブラリ"
     }
   },
+  "signedOutPreview": {
+    "bannerAction": "実行するにはサインイン",
+    "bannerText": "アカウントなしでComfy Cloudを探索しています",
+    "body": "このワークフローを実行し、自分のファイルをアップロードし、結果をダウンロードして共有するには、無料アカウントを作成してください。登録後、この同じワークフローに戻ります。",
+    "dialogTitle": "続けるには登録してください",
+    "heading": "Comfy Cloudでこのワークフローを実行",
+    "keepExploring": "探索を続ける",
+    "signUp": "登録"
+  },
   "skillPacks": {
     "errors": {
       "bodyRequired": "指示は必須です",
@@ -6651,11 +6669,17 @@
     "scheduledChangeNotice": "プランは{date}に{plan}へ変更されます。",
     "signupPaymentRecovery": {
       "body": "プランを開始するには、お支払いを完了してください。",
+      "cancelPayment": "支払いをキャンセル",
+      "cancelingPayment": "支払いをキャンセルしています…",
+      "completeVerification": "認証を完了",
       "contactSupport": "サポートに問い合わせる",
       "finishPayment": "支払いを完了",
+      "paymentDeclined": "プランを開始するには、別の方法を選択してください。",
       "title": "{plan} のお支払いが完了しませんでした。",
       "titleNoPlan": "プランのお支払いが完了しませんでした。",
-      "unavailable": "支払いページを開けませんでした。もう一度お試しいただくか、サポートにお問い合わせください。"
+      "tryAnotherPaymentMethod": "別の支払い方法を試す",
+      "unavailable": "支払いページを開けませんでした。もう一度お試しいただくか、サポートにお問い合わせください。",
+      "waitingForCancellation": "再試行する前に、この支払いのキャンセルが完了するまでお待ちください。"
     },
     "subscribe": "購読する",
     "subscribeFailed": "購読に失敗しました",
@@ -6870,7 +6894,8 @@
       "retryDownloadNamed": "{model}のダウンロードを再試行",
       "unavailable": "利用不可",
       "unknown": "不明",
-      "usedBy": "使用ノード: {nodes}"
+      "usedBy": "使用ノード: {nodes}",
+      "willUse": "{model} を使用します"
     },
     "error": {
       "loading": "テンプレートを開けませんでした。もう一度お試しください。",
@@ -6986,6 +7011,7 @@
     "migrateToLitegraphReroute": "将来のバージョンではRerouteノードが削除されます。litegraph-native rerouteに移行するにはクリックしてください。",
     "missingMediaVerificationFailed": "不足しているメディアを検証できませんでした。一部の入力は［問題］タブに表示されない場合があります。",
     "missingModelVerificationFailed": "不足しているモデルを検証できませんでした。一部のモデルは［問題］タブに表示されない場合があります。",
+    "missingModelsReplaced": "不足しているモデル {count} 個を置き換えました | 不足しているモデル {count} 個を置き換えました",
     "modelLoadedSuccessfully": "3Dモデルが正常に読み込まれました",
     "modelsAndCacheCleared": "モデルと実行キャッシュをクリアしました。",
     "modelsUnloaded": "モデルをアンロードしました。",
@@ -7231,6 +7257,8 @@
     "inviteSignIn": "サインイン",
     "inviteSsoUnavailable": "管理者に追加を依頼してください",
     "inviteSsoUnavailableDetail": "SSOアカウントからは、まだ招待リンクを受け入れられません。ワークスペース管理者に、ワークスペースへ直接追加するよう依頼してください。",
+    "openCloudChoose": "ワークスペースを選択",
+    "openCloudUnavailable": "このアカウントでは、リクエストされたワークスペースを開けませんでした。",
     "switchFailed": "ワークスペースの切り替えに失敗しました。もう一度お試しください。",
     "viewWorkspace": "ワークスペースを見る"
   },
@@ -7759,10 +7787,12 @@
     "chooseAccount": "Cloud アカウントを選択",
     "continueWithAccount": "{email} として続行",
     "continueWithApiKey": "保存済みの API キーで続行",
+    "desktopAccountDetail": "アカウントを切り替えるには、Desktopで使用しているアカウントでサインインしてください。",
     "failedDetail": "Cloud で Comfy Workspace アカウントを確認できませんでした。",
     "reload": "Cloud を再読み込み",
     "reloadDetail": "Workspace へのサインインに時間がかかりすぎました。安全にアカウントを選択するには、Cloud を再読み込みしてください。",
-    "signIn": "Workspace アカウントでサインイン"
+    "signIn": "Workspace アカウントでサインイン",
+    "signInToAnotherAccount": "別のアカウントでサインイン"
   },
   "workspaceSwitcher": {
     "cannotCreateWorkspace": "現在、このアカウントではワークスペースを作成できません。",

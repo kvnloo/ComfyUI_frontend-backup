@@ -652,6 +652,7 @@
     "turnWaitStarting": "في انتظار البدء…",
     "typeToSearch": "اكتب للبحث",
     "unavailableWorkflowReference": "{name} (غير متاح)",
+    "unknownNodeInstance": "تعذّر تحديد مثيل هذه العقدة. أعد الدخول إلى الرسم البياني الفرعي الخاص بها وحددها مرة أخرى.",
     "unsavedWorkflow": "غير محفوظ",
     "untitledChat": "بلا عنوان",
     "untitledSkill": "مهارة بلا عنوان",
@@ -3222,6 +3223,14 @@
     "resizeFromTopRight": "تغيير الحجم من الزاوية اليمنى العلوية",
     "resizeNumberedPreviewHeight": "تغيير ارتفاع المعاينة {index}",
     "resizePreviewHeight": "تغيير ارتفاع المعاينة",
+    "resizeSelectionFromBottom": "تغيير حجم التحديد من الأسفل",
+    "resizeSelectionFromBottomLeft": "تغيير حجم التحديد من الزاوية السفلية اليسرى",
+    "resizeSelectionFromBottomRight": "تغيير حجم التحديد من الزاوية السفلية اليمنى",
+    "resizeSelectionFromLeft": "تغيير حجم التحديد من اليسار",
+    "resizeSelectionFromRight": "تغيير حجم التحديد من اليمين",
+    "resizeSelectionFromTop": "تغيير حجم التحديد من الأعلى",
+    "resizeSelectionFromTopLeft": "تغيير حجم التحديد من الزاوية العلوية اليسرى",
+    "resizeSelectionFromTopRight": "تغيير حجم التحديد من الزاوية العلوية اليمنى",
     "resizeWidgetHeight": "تغيير ارتفاع {name}",
     "restart": "إعادة التشغيل",
     "restore": "استعادة",
@@ -6140,6 +6149,15 @@
       "title": "مكتبة مساحة العمل"
     }
   },
+  "signedOutPreview": {
+    "bannerAction": "سجّل الدخول للتشغيل",
+    "bannerText": "أنت تستكشف Comfy Cloud بدون حساب",
+    "body": "أنشئ حسابًا مجانيًا لتشغيل سير العمل هذا، وتحميل ملفاتك الخاصة، وتنزيل النتائج ومشاركتها. ستعود إلى سير العمل نفسه بعد إنشاء حسابك.",
+    "dialogTitle": "أنشئ حسابًا للمتابعة",
+    "heading": "شغّل سير العمل هذا على Comfy Cloud",
+    "keepExploring": "واصل الاستكشاف",
+    "signUp": "إنشاء حساب"
+  },
   "skillPacks": {
     "errors": {
       "bodyRequired": "التعليمات مطلوبة",
@@ -6651,11 +6669,17 @@
     "scheduledChangeNotice": "تتغير خطتك إلى {plan} في {date}.",
     "signupPaymentRecovery": {
       "body": "أكمل الدفع لبدء خطتك.",
+      "cancelPayment": "إلغاء الدفع",
+      "cancelingPayment": "جارٍ إلغاء الدفع…",
+      "completeVerification": "أكمل التحقق",
       "contactSupport": "الاتصال بالدعم",
       "finishPayment": "إتمام الدفع",
+      "paymentDeclined": "اختر طريقة مختلفة لبدء خطتك.",
       "title": "لم تتم عملية الدفع لخطة {plan} الخاصة بك.",
       "titleNoPlan": "لم تتم عملية الدفع لخطتك.",
-      "unavailable": "تعذّر علينا فتح صفحة الدفع. حاول مرة أخرى أو تواصل مع الدعم."
+      "tryAnotherPaymentMethod": "جرّب طريقة دفع أخرى",
+      "unavailable": "تعذّر علينا فتح صفحة الدفع. حاول مرة أخرى أو تواصل مع الدعم.",
+      "waitingForCancellation": "انتظر حتى يكتمل إلغاء هذا الدفع قبل المحاولة مرة أخرى."
     },
     "subscribe": "اشترك",
     "subscribeFailed": "فشل الاشتراك",
@@ -6870,7 +6894,8 @@
       "retryDownloadNamed": "إعادة محاولة تنزيل {model}",
       "unavailable": "غير متاح",
       "unknown": "غير معروف",
-      "usedBy": "تستخدمه {nodes}"
+      "usedBy": "تستخدمه {nodes}",
+      "willUse": "سيستخدم {model}"
     },
     "error": {
       "loading": "تعذّر فتح القالب. يُرجى المحاولة مرة أخرى.",
@@ -6986,6 +7011,7 @@
     "migrateToLitegraphReroute": "سيتم إزالة عقد إعادة التوجيه في الإصدارات المستقبلية. انقر للترحيل إلى إعادة التوجيه الأصلية في Litegraph.",
     "missingMediaVerificationFailed": "فشل التحقق من الوسائط المفقودة. قد لا تظهر بعض المدخلات في علامة تبويب المشكلات.",
     "missingModelVerificationFailed": "فشل التحقق من النماذج المفقودة. قد لا تظهر بعض النماذج في علامة تبويب المشكلات.",
+    "missingModelsReplaced": "تم استبدال {count} نموذج مفقود | تم استبدال {count} نماذج مفقودة",
     "modelLoadedSuccessfully": "تم تحميل النموذج ثلاثي الأبعاد بنجاح",
     "modelsAndCacheCleared": "تم مسح النماذج وذاكرة التخزين المؤقت للتنفيذ.",
     "modelsUnloaded": "تم إلغاء تحميل النماذج.",
@@ -7231,6 +7257,8 @@
     "inviteSignIn": "تسجيل الدخول",
     "inviteSsoUnavailable": "اطلب من المسؤول إضافتك",
     "inviteSsoUnavailableDetail": "لا يمكن قبول روابط الدعوة من حساب SSO حتى الآن. اطلب من مسؤول مساحة العمل إضافتك إليها مباشرةً.",
+    "openCloudChoose": "اختر مساحة عمل",
+    "openCloudUnavailable": "تعذّر على هذا الحساب فتح مساحة العمل المطلوبة.",
     "switchFailed": "فشل في تبديل مساحة العمل. يرجى المحاولة مرة أخرى.",
     "viewWorkspace": "عرض مساحة العمل"
   },
@@ -7759,10 +7787,12 @@
     "chooseAccount": "اختر حساب Cloud",
     "continueWithAccount": "المتابعة باسم {email}",
     "continueWithApiKey": "المتابعة باستخدام مفتاح API المحفوظ",
+    "desktopAccountDetail": "لتبديل الحسابات، سجّل الدخول باستخدام الحساب الذي تستخدمه في Desktop.",
     "failedDetail": "لم يتمكّن Cloud من تأكيد حساب Comfy Workspace الخاص بك.",
     "reload": "أعد تحميل Cloud",
     "reloadDetail": "استغرق تسجيل الدخول إلى Workspace وقتًا طويلًا جدًا. أعد تحميل Cloud لاختيار حساب بأمان.",
-    "signIn": "سجّل الدخول باستخدام حساب Workspace الخاص بك"
+    "signIn": "سجّل الدخول باستخدام حساب Workspace الخاص بك",
+    "signInToAnotherAccount": "سجّل الدخول إلى حساب آخر"
   },
   "workspaceSwitcher": {
     "cannotCreateWorkspace": "لا يمكنك إنشاء مساحة عمل على هذا الحساب حاليًا.",

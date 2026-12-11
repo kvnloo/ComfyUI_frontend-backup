@@ -106,6 +106,15 @@
   "Comfy_EnableWorkflowViewRestore": {
     "name": "ワークフロー内のキャンバスの位置とズームレベルを保存および復元する"
   },
+  "Comfy_ErrorSystem_AutoReplaceMissingModels": {
+    "name": "見つからないモデルを自動的に置き換える",
+    "options": {
+      "Alternative quantization": "代替量子化",
+      "Exact name": "完全一致の名前",
+      "Never": "しない"
+    },
+    "tooltip": "ワークフローが見つからないモデルを参照しており、利用可能なモデルのうち一致するものがちょうど1つだけある場合、それを使用し、変更内容を通知に表示します。「完全一致の名前」は、サブフォルダー内に移動された、またはサブフォルダーから移動された同じファイル名にも一致します。「代替量子化」は、異なる量子化の同じモデルにも一致します。"
+  },
   "Comfy_ErrorSystem_ShowMissingModels": {
     "name": "問題タブに不足しているモデルを表示",
     "tooltip": "無効にすると、見つからないモデルファイルは問題タブに表示されず、該当ノードも強調表示されません。"

@@ -106,6 +106,15 @@
   "Comfy_EnableWorkflowViewRestore": {
     "name": "Guardar y restaurar la posición del lienzo y el nivel de zoom en los flujos de trabajo"
   },
+  "Comfy_ErrorSystem_AutoReplaceMissingModels": {
+    "name": "Reemplazar automáticamente los modelos faltantes",
+    "options": {
+      "Alternative quantization": "Cuantización alternativa",
+      "Exact name": "Nombre exacto",
+      "Never": "Nunca"
+    },
+    "tooltip": "Cuando un flujo de trabajo hace referencia a un modelo que no se encuentra y coincide exactamente con un único modelo disponible, úsalo y muestra el cambio en una notificación. «Nombre exacto» coincide con el mismo nombre de archivo movido a una subcarpeta o fuera de ella. «Cuantización alternativa» también coincide con el mismo modelo con una cuantización diferente."
+  },
   "Comfy_ErrorSystem_ShowMissingModels": {
     "name": "Mostrar los modelos que faltan en la pestaña de incidencias",
     "tooltip": "Cuando se desactiva, los archivos de modelo que no se encuentran no se muestran en la pestaña de incidencias y sus nodos no se resaltan."

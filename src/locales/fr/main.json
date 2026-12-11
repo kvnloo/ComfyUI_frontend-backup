@@ -652,6 +652,7 @@
     "turnWaitStarting": "En attente du démarrage…",
     "typeToSearch": "saisissez pour rechercher",
     "unavailableWorkflowReference": "{name} (indisponible)",
+    "unknownNodeInstance": "Impossible d’identifier cette instance de nœud. Retournez dans son sous-graphe et sélectionnez-la à nouveau.",
     "unsavedWorkflow": "Non enregistré",
     "untitledChat": "Sans titre",
     "untitledSkill": "Compétence sans titre",
@@ -3222,6 +3223,14 @@
     "resizeFromTopRight": "Redimensionner depuis le coin supérieur droit",
     "resizeNumberedPreviewHeight": "Redimensionner la hauteur de l’aperçu {index}",
     "resizePreviewHeight": "Redimensionner la hauteur de l’aperçu",
+    "resizeSelectionFromBottom": "Redimensionner la sélection depuis le bas",
+    "resizeSelectionFromBottomLeft": "Redimensionner la sélection depuis le coin inférieur gauche",
+    "resizeSelectionFromBottomRight": "Redimensionner la sélection depuis le coin inférieur droit",
+    "resizeSelectionFromLeft": "Redimensionner la sélection depuis la gauche",
+    "resizeSelectionFromRight": "Redimensionner la sélection depuis la droite",
+    "resizeSelectionFromTop": "Redimensionner la sélection depuis le haut",
+    "resizeSelectionFromTopLeft": "Redimensionner la sélection depuis le coin supérieur gauche",
+    "resizeSelectionFromTopRight": "Redimensionner la sélection depuis le coin supérieur droit",
     "resizeWidgetHeight": "Redimensionner la hauteur de {name}",
     "restart": "Redémarrer",
     "restore": "Restaurer",
@@ -6140,6 +6149,15 @@
       "title": "Bibliothèque de l’espace de travail"
     }
   },
+  "signedOutPreview": {
+    "bannerAction": "Se connecter pour exécuter",
+    "bannerText": "Vous explorez Comfy Cloud sans compte",
+    "body": "Créez un compte gratuit pour exécuter ce workflow, importer vos propres fichiers, télécharger les résultats et les partager. Vous reviendrez à ce même workflow après votre inscription.",
+    "dialogTitle": "Inscrivez-vous pour continuer",
+    "heading": "Exécutez ce workflow sur Comfy Cloud",
+    "keepExploring": "Continuer à explorer",
+    "signUp": "S’inscrire"
+  },
   "skillPacks": {
     "errors": {
       "bodyRequired": "Les instructions sont requises",
@@ -6651,11 +6669,17 @@
     "scheduledChangeNotice": "Votre forfait passe à {plan} le {date}.",
     "signupPaymentRecovery": {
       "body": "Finalisez le paiement pour démarrer votre forfait.",
+      "cancelPayment": "Annuler le paiement",
+      "cancelingPayment": "Annulation du paiement…",
+      "completeVerification": "Terminer la vérification",
       "contactSupport": "Contacter l’assistance",
       "finishPayment": "Finaliser le paiement",
+      "paymentDeclined": "Choisissez un autre mode de paiement pour démarrer votre abonnement.",
       "title": "Le paiement de votre forfait {plan} n’a pas abouti.",
       "titleNoPlan": "Le paiement de votre forfait n’a pas abouti.",
-      "unavailable": "Nous n’avons pas pu ouvrir la page de paiement. Réessayez ou contactez l’assistance."
+      "tryAnotherPaymentMethod": "Essayer un autre mode de paiement",
+      "unavailable": "Nous n’avons pas pu ouvrir la page de paiement. Réessayez ou contactez l’assistance.",
+      "waitingForCancellation": "Attendez que l’annulation de ce paiement soit terminée avant de réessayer."
     },
     "subscribe": "S’abonner",
     "subscribeFailed": "Échec de l'abonnement",
@@ -6870,7 +6894,8 @@
       "retryDownloadNamed": "Réessayer de télécharger {model}",
       "unavailable": "Indisponible",
       "unknown": "Inconnu",
-      "usedBy": "Utilisé par {nodes}"
+      "usedBy": "Utilisé par {nodes}",
+      "willUse": "Utilisera {model}"
     },
     "error": {
       "loading": "Impossible d’ouvrir le modèle. Veuillez réessayer.",
@@ -6986,6 +7011,7 @@
     "migrateToLitegraphReroute": "Les nœuds de reroute seront supprimés dans les futures versions. Cliquez pour migrer vers le reroute natif de litegraph.",
     "missingMediaVerificationFailed": "Échec de la vérification des médias manquants. Certaines entrées peuvent ne pas s’afficher dans l’onglet Problèmes.",
     "missingModelVerificationFailed": "Échec de la vérification des modèles manquants. Certains modèles peuvent ne pas s’afficher dans l’onglet Problèmes.",
+    "missingModelsReplaced": "{count} modèle manquant remplacé | {count} modèles manquants remplacés",
     "modelLoadedSuccessfully": "Modèle 3D chargé avec succès",
     "modelsAndCacheCleared": "Les modèles et le cache d’exécution ont été effacés.",
     "modelsUnloaded": "Les modèles ont été déchargés.",
@@ -7231,6 +7257,8 @@
     "inviteSignIn": "Se connecter",
     "inviteSsoUnavailable": "Demandez à votre administrateur de vous ajouter",
     "inviteSsoUnavailableDetail": "Les liens d'invitation ne peuvent pas encore être acceptés depuis un compte SSO. Demandez à un administrateur de l'espace de travail de vous ajouter directement à l'espace de travail.",
+    "openCloudChoose": "Choisir un espace de travail",
+    "openCloudUnavailable": "Ce compte n’a pas pu ouvrir l’espace de travail demandé.",
     "switchFailed": "Échec du changement d’espace de travail. Veuillez réessayer.",
     "viewWorkspace": "Voir l’espace de travail"
   },
@@ -7759,10 +7787,12 @@
     "chooseAccount": "Choisir un compte Cloud",
     "continueWithAccount": "Continuer en tant que {email}",
     "continueWithApiKey": "Continuer avec votre clé API enregistrée",
+    "desktopAccountDetail": "Pour changer de compte, connectez-vous avec le compte que vous utilisez dans Desktop.",
     "failedDetail": "Cloud n’a pas pu confirmer votre compte Comfy Workspace.",
     "reload": "Recharger Cloud",
     "reloadDetail": "La connexion à Workspace a pris trop de temps. Rechargez Cloud pour choisir un compte en toute sécurité.",
-    "signIn": "Se connecter avec votre compte Workspace"
+    "signIn": "Se connecter avec votre compte Workspace",
+    "signInToAnotherAccount": "Se connecter à un autre compte"
   },
   "workspaceSwitcher": {
     "cannotCreateWorkspace": "Vous ne pouvez pas créer d’espace de travail avec ce compte pour le moment.",

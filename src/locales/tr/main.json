@@ -652,6 +652,7 @@
     "turnWaitStarting": "Başlaması bekleniyor…",
     "typeToSearch": "aramak için yazın",
     "unavailableWorkflowReference": "{name} (kullanılamıyor)",
+    "unknownNodeInstance": "Bu düğüm örneği tanımlanamıyor. Alt grafiğine yeniden girin ve onu tekrar seçin.",
     "unsavedWorkflow": "Kaydedilmemiş",
     "untitledChat": "Başlıksız",
     "untitledSkill": "Adsız beceri",
@@ -3222,6 +3223,14 @@
     "resizeFromTopRight": "Sağ üst köşeden yeniden boyutlandır",
     "resizeNumberedPreviewHeight": "{index} numaralı önizlemenin yüksekliğini yeniden boyutlandır",
     "resizePreviewHeight": "Önizleme yüksekliğini yeniden boyutlandır",
+    "resizeSelectionFromBottom": "Seçimi alttan yeniden boyutlandır",
+    "resizeSelectionFromBottomLeft": "Seçimi sol alt köşeden yeniden boyutlandır",
+    "resizeSelectionFromBottomRight": "Seçimi sağ alt köşeden yeniden boyutlandır",
+    "resizeSelectionFromLeft": "Seçimi soldan yeniden boyutlandır",
+    "resizeSelectionFromRight": "Seçimi sağdan yeniden boyutlandır",
+    "resizeSelectionFromTop": "Seçimi üstten yeniden boyutlandır",
+    "resizeSelectionFromTopLeft": "Seçimi sol üst köşeden yeniden boyutlandır",
+    "resizeSelectionFromTopRight": "Seçimi sağ üst köşeden yeniden boyutlandır",
     "resizeWidgetHeight": "{name} yüksekliğini yeniden boyutlandır",
     "restart": "Yeniden Başlat",
     "restore": "Geri yükle",
@@ -6140,6 +6149,15 @@
       "title": "Çalışma alanı kitaplığı"
     }
   },
+  "signedOutPreview": {
+    "bannerAction": "Çalıştırmak için oturum açın",
+    "bannerText": "Hesapsız olarak Comfy Cloud'u keşfediyorsunuz",
+    "body": "Bu iş akışını çalıştırmak, kendi dosyalarınızı yüklemek, sonuçları indirmek ve paylaşmak için ücretsiz bir hesap oluşturun. Kaydolduktan sonra aynı iş akışına geri dönersiniz.",
+    "dialogTitle": "Devam etmek için kaydolun",
+    "heading": "Bu iş akışını Comfy Cloud'da çalıştırın",
+    "keepExploring": "Keşfetmeye devam et",
+    "signUp": "Kaydol"
+  },
   "skillPacks": {
     "errors": {
       "bodyRequired": "Talimatlar gerekli",
@@ -6651,11 +6669,17 @@
     "scheduledChangeNotice": "Planınız {date} tarihinde {plan} olarak değişecek.",
     "signupPaymentRecovery": {
       "body": "Planınızı başlatmak için ödemeyi tamamlayın.",
+      "cancelPayment": "Ödemeyi iptal et",
+      "cancelingPayment": "Ödeme iptal ediliyor…",
+      "completeVerification": "Doğrulamayı tamamla",
       "contactSupport": "Destek ekibiyle iletişime geçin",
       "finishPayment": "Ödemeyi tamamla",
+      "paymentDeclined": "Planınızı başlatmak için farklı bir yöntem seçin.",
       "title": "{plan} ödemeniz gerçekleşmedi.",
       "titleNoPlan": "Plan ödemeniz gerçekleşmedi.",
-      "unavailable": "Ödeme sayfasını açamadık. Tekrar deneyin veya destek ekibiyle iletişime geçin."
+      "tryAnotherPaymentMethod": "Başka bir ödeme yöntemi deneyin",
+      "unavailable": "Ödeme sayfasını açamadık. Tekrar deneyin veya destek ekibiyle iletişime geçin.",
+      "waitingForCancellation": "Yeniden denemeden önce bu ödemenin iptal işleminin tamamlanmasını bekleyin."
     },
     "subscribe": "Abone ol",
     "subscribeFailed": "Abonelik başarısız oldu",
@@ -6870,7 +6894,8 @@
       "retryDownloadNamed": "{model} için indirmeyi yeniden dene",
       "unavailable": "Kullanılamıyor",
       "unknown": "Bilinmiyor",
-      "usedBy": "{nodes} tarafından kullanılıyor"
+      "usedBy": "{nodes} tarafından kullanılıyor",
+      "willUse": "{model} kullanılacak"
     },
     "error": {
       "loading": "Şablon açılamadı. Lütfen tekrar deneyin.",
@@ -6986,6 +7011,7 @@
     "migrateToLitegraphReroute": "Yeniden yönlendirme düğümleri gelecekteki sürümlerde kaldırılacaktır. Litegraph yerel yeniden yönlendirmeye geçmek için tıklayın.",
     "missingMediaVerificationFailed": "Eksik medya doğrulanamadı. Bazı girdiler Sorunlar sekmesinde gösterilmeyebilir.",
     "missingModelVerificationFailed": "Eksik modeller doğrulanamadı. Bazı modeller Sorunlar sekmesinde gösterilmeyebilir.",
+    "missingModelsReplaced": "Eksik {count} model değiştirildi | Eksik {count} model değiştirildi",
     "modelLoadedSuccessfully": "3B model başarıyla yüklendi",
     "modelsAndCacheCleared": "Modeller ve Yürütme Önbelleği temizlendi.",
     "modelsUnloaded": "Modeller kaldırıldı.",
@@ -7231,6 +7257,8 @@
     "inviteSignIn": "Oturum aç",
     "inviteSsoUnavailable": "Yöneticinizden sizi eklemesini isteyin",
     "inviteSsoUnavailableDetail": "SSO hesabından davet bağlantıları henüz kabul edilemiyor. Bir çalışma alanı yöneticisinden sizi doğrudan çalışma alanına eklemesini isteyin.",
+    "openCloudChoose": "Bir çalışma alanı seçin",
+    "openCloudUnavailable": "Bu hesap, istenen çalışma alanını açamadı.",
     "switchFailed": "Çalışma alanı değiştirilemedi. Lütfen tekrar deneyin.",
     "viewWorkspace": "Çalışma alanını görüntüle"
   },
@@ -7759,10 +7787,12 @@
     "chooseAccount": "Bir Cloud hesabı seçin",
     "continueWithAccount": "{email} olarak devam et",
     "continueWithApiKey": "Kayıtlı API anahtarınızla devam edin",
+    "desktopAccountDetail": "Hesap değiştirmek için Desktop'ta kullandığınız hesapla oturum açın.",
     "failedDetail": "Cloud, Comfy Workspace hesabınızı doğrulayamadı.",
     "reload": "Cloud'u Yeniden Yükle",
     "reloadDetail": "Workspace oturum açma işlemi çok uzun sürdü. Güvenle hesap seçmek için Cloud'u yeniden yükleyin.",
-    "signIn": "Workspace hesabınızla oturum açın"
+    "signIn": "Workspace hesabınızla oturum açın",
+    "signInToAnotherAccount": "Başka bir hesapla oturum açın"
   },
   "workspaceSwitcher": {
     "cannotCreateWorkspace": "Şu anda bu hesapta çalışma alanı oluşturamazsınız.",

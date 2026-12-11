@@ -652,6 +652,7 @@
     "turnWaitStarting": "ממתין להתחלה…",
     "typeToSearch": "הקלד כדי לחפש",
     "unavailableWorkflowReference": "{name} (לא זמין)",
+    "unknownNodeInstance": "לא ניתן לזהות מופע צומת זה. היכנסו מחדש לתת-הגרף שלו ובחרו בו שוב.",
     "unsavedWorkflow": "לא נשמר",
     "untitledChat": "ללא כותרת",
     "untitledSkill": "מיומנות ללא כותרת",
@@ -3222,6 +3223,14 @@
     "resizeFromTopRight": "שינוי גודל מהפינה הימנית העליונה",
     "resizeNumberedPreviewHeight": "שינוי גובה התצוגה המקדימה {index}",
     "resizePreviewHeight": "שינוי גובה התצוגה המקדימה",
+    "resizeSelectionFromBottom": "שינוי גודל הבחירה מלמטה",
+    "resizeSelectionFromBottomLeft": "שינוי גודל הבחירה מהפינה השמאלית התחתונה",
+    "resizeSelectionFromBottomRight": "שינוי גודל הבחירה מהפינה הימנית התחתונה",
+    "resizeSelectionFromLeft": "שינוי גודל הבחירה משמאל",
+    "resizeSelectionFromRight": "שינוי גודל הבחירה מימין",
+    "resizeSelectionFromTop": "שינוי גודל הבחירה מלמעלה",
+    "resizeSelectionFromTopLeft": "שינוי גודל הבחירה מהפינה השמאלית העליונה",
+    "resizeSelectionFromTopRight": "שינוי גודל הבחירה מהפינה הימנית העליונה",
     "resizeWidgetHeight": "שינוי גובה {name}",
     "restart": "הפעלה מחדש",
     "restore": "שחזר",
@@ -6140,6 +6149,15 @@
       "title": "ספריית סביבת העבודה"
     }
   },
+  "signedOutPreview": {
+    "bannerAction": "היכנסו כדי להפעיל",
+    "bannerText": "אתם חוקרים את Comfy Cloud ללא חשבון",
+    "body": "צרו חשבון בחינם כדי להפעיל את תהליך העבודה הזה, להעלות קבצים משלכם, להוריד תוצאות ולשתף אותן. לאחר ההרשמה תחזרו לאותו תהליך עבודה.",
+    "dialogTitle": "הירשמו כדי להמשיך",
+    "heading": "הפעילו את תהליך העבודה הזה ב-Comfy Cloud",
+    "keepExploring": "המשיכו לחקור",
+    "signUp": "הירשמו"
+  },
   "skillPacks": {
     "errors": {
       "bodyRequired": "נדרשות הוראות",
@@ -6651,11 +6669,17 @@
     "scheduledChangeNotice": "התוכנית שלך משתנה ל-{plan} בתאריך {date}.",
     "signupPaymentRecovery": {
       "body": "יש להשלים את התשלום כדי להתחיל את התוכנית שלך.",
+      "cancelPayment": "בטלו את התשלום",
+      "cancelingPayment": "מבטלים את התשלום…",
+      "completeVerification": "השלימו את האימות",
       "contactSupport": "יצירת קשר עם התמיכה",
       "finishPayment": "השלמת התשלום",
+      "paymentDeclined": "בחרו באמצעי תשלום אחר כדי להתחיל את התוכנית שלכם.",
       "title": "התשלום עבור התוכנית שלך מסוג {plan} לא עבר.",
       "titleNoPlan": "התשלום עבור התוכנית שלך לא עבר.",
-      "unavailable": "לא הצלחנו לפתוח את דף התשלום. נסו שוב או פנו לתמיכה."
+      "tryAnotherPaymentMethod": "נסו אמצעי תשלום אחר",
+      "unavailable": "לא הצלחנו לפתוח את דף התשלום. נסו שוב או פנו לתמיכה.",
+      "waitingForCancellation": "יש להמתין עד לסיום ביטול התשלום הזה לפני ניסיון חוזר."
     },
     "subscribe": "הירשם",
     "subscribeFailed": "ההרשמה נכשלה",
@@ -6870,7 +6894,8 @@
       "retryDownloadNamed": "נסה שוב להוריד את {model}",
       "unavailable": "לא זמין",
       "unknown": "לא ידוע",
-      "usedBy": "בשימוש על ידי {nodes}"
+      "usedBy": "בשימוש על ידי {nodes}",
+      "willUse": "ייעשה שימוש ב־{model}"
     },
     "error": {
       "loading": "לא ניתן היה לפתוח את התבנית. נסו שוב.",
@@ -6986,6 +7011,7 @@
     "migrateToLitegraphReroute": "צמתי ניתוב (Reroute) יוסרו בגרסאות עתידיות. לחץ כדי לעבור לניתוב המקורי של litegraph.",
     "missingMediaVerificationFailed": "אימות המדיה החסרה נכשל. ייתכן שחלק מהקלטים לא יוצגו בלשונית הבעיות.",
     "missingModelVerificationFailed": "אימות המודלים החסרים נכשל. ייתכן שחלק מהמודלים לא יוצגו בלשונית הבעיות.",
+    "missingModelsReplaced": "הוחלף {count} מודל חסר | הוחלפו {count} מודלים חסרים",
     "modelLoadedSuccessfully": "מודל התלת-ממד נטען בהצלחה",
     "modelsAndCacheCleared": "המודלים ומטמון הביצוע נוקו.",
     "modelsUnloaded": "המודלים נפרקו מהזיכרון.",
@@ -7231,6 +7257,8 @@
     "inviteSignIn": "כניסה",
     "inviteSsoUnavailable": "בקש ממנהל המערכת שלך להוסיף אותך",
     "inviteSsoUnavailableDetail": "עדיין לא ניתן לקבל קישורי הזמנה מחשבון SSO. בקש ממנהל סביבת עבודה להוסיף אותך ישירות לסביבת העבודה.",
+    "openCloudChoose": "בחרו סביבת עבודה",
+    "openCloudUnavailable": "חשבון זה לא הצליח לפתוח את סביבת העבודה המבוקשת.",
     "switchFailed": "המעבר לסביבת העבודה נכשל. אנא נסה שוב.",
     "viewWorkspace": "הצגת סביבת העבודה"
   },
@@ -7759,10 +7787,12 @@
     "chooseAccount": "בחר חשבון Cloud",
     "continueWithAccount": "המשך בתור {email}",
     "continueWithApiKey": "המשך עם מפתח ה-API השמור שלך",
+    "desktopAccountDetail": "כדי להחליף חשבונות, יש להיכנס עם החשבון שבו אתם משתמשים ב-Desktop.",
     "failedDetail": "Cloud לא הצליח לאמת את חשבון Comfy Workspace שלך.",
     "reload": "טען מחדש את Cloud",
     "reloadDetail": "הכניסה ל-Workspace ארכה זמן רב מדי. טען מחדש את Cloud כדי לבחור חשבון בבטחה.",
-    "signIn": "היכנס עם חשבון ה-Workspace שלך"
+    "signIn": "היכנס עם חשבון ה-Workspace שלך",
+    "signInToAnotherAccount": "היכנסו לחשבון אחר"
   },
   "workspaceSwitcher": {
     "cannotCreateWorkspace": "אין באפשרותך ליצור סביבת עבודה בחשבון זה כעת.",

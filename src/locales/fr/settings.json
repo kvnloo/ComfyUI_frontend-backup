@@ -106,6 +106,15 @@
   "Comfy_EnableWorkflowViewRestore": {
     "name": "Sauvegarder et restaurer la position et le niveau de zoom du canevas dans les flux de travail"
   },
+  "Comfy_ErrorSystem_AutoReplaceMissingModels": {
+    "name": "Remplacer automatiquement les modèles manquants",
+    "options": {
+      "Alternative quantization": "Quantification alternative",
+      "Exact name": "Nom exact",
+      "Never": "Jamais"
+    },
+    "tooltip": "Lorsqu’un workflow référence un modèle introuvable et qu’exactement un modèle disponible correspond, l’utiliser et indiquer la modification dans une notification. « Nom exact » correspond au même nom de fichier déplacé dans un sous-dossier ou hors d’un sous-dossier. « Quantification alternative » correspond également au même modèle avec une quantification différente."
+  },
   "Comfy_ErrorSystem_ShowMissingModels": {
     "name": "Afficher les modèles manquants dans l’onglet Problèmes",
     "tooltip": "Lorsqu’ils sont désactivés, les fichiers de modèles introuvables ne sont pas répertoriés dans l’onglet Problèmes et leurs nœuds ne sont pas mis en évidence."

@@ -106,6 +106,15 @@
   "Comfy_EnableWorkflowViewRestore": {
     "name": "在工作流中保存和恢复视图位置及缩放"
   },
+  "Comfy_ErrorSystem_AutoReplaceMissingModels": {
+    "name": "自动替换缺失的模型",
+    "options": {
+      "Alternative quantization": "替代量化",
+      "Exact name": "精确名称",
+      "Never": "从不"
+    },
+    "tooltip": "当工作流引用的模型未找到，且恰好有一个可用模型匹配时，使用该模型并在通知中列出此更改。“精确名称”匹配移入或移出子文件夹的同一文件名。“替代量化”还会匹配采用不同量化方式的同一模型。"
+  },
   "Comfy_ErrorSystem_ShowMissingModels": {
     "name": "在问题选项卡中显示缺失的模型",
     "tooltip": "禁用后，未找到的模型文件不会列在问题选项卡中，其节点也不会高亮显示。"

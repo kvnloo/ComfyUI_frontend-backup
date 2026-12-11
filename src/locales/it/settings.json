@@ -106,6 +106,15 @@
   "Comfy_EnableWorkflowViewRestore": {
     "name": "Salva e ripristina posizione e livello di zoom del canvas nei workflow"
   },
+  "Comfy_ErrorSystem_AutoReplaceMissingModels": {
+    "name": "Sostituisci automaticamente i modelli mancanti",
+    "options": {
+      "Alternative quantization": "Quantizzazione alternativa",
+      "Exact name": "Nome esatto",
+      "Never": "Mai"
+    },
+    "tooltip": "Quando un workflow fa riferimento a un modello non trovato e corrisponde esattamente un solo modello disponibile, usalo ed elenca la modifica in una notifica. \"Nome esatto\" corrisponde allo stesso nome file spostato in una sottocartella o fuori da essa. \"Quantizzazione alternativa\" corrisponde anche allo stesso modello con una quantizzazione diversa."
+  },
   "Comfy_ErrorSystem_ShowMissingModels": {
     "name": "Mostra i modelli mancanti nella scheda Problemi",
     "tooltip": "Se disabilitato, i file dei modelli non trovati non vengono elencati nella scheda Problemi e i relativi nodi non vengono evidenziati."
