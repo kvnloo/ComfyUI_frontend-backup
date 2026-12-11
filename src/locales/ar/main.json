@@ -927,6 +927,38 @@
     "uploadingModel": "جاري استيراد النموذج...",
     "useDisabledNoProvider": "نوع النموذج هذا غير مدعوم بعد"
   },
+  "assetDetails": {
+    "asNewNode": "كعقدة {nodeType} جديدة",
+    "assetDetails": "تفاصيل الأصل",
+    "controls": "عناصر التحكم",
+    "copyFileName": "نسخ اسم الملف",
+    "createdOn": "أُنشئ في {date}",
+    "details": "التفاصيل",
+    "duration": "المدة",
+    "fileFacts": "حقائق الملف",
+    "filmstrip": "الأصول في هذه القائمة",
+    "fit": "ملاءمة",
+    "fps": "{fps} إطار/ثانية",
+    "frameRate": "معدل الإطارات",
+    "frames": "الإطارات",
+    "insertIntoWorkflow": "إدراج في سير العمل",
+    "intoSelectedNode": "في العقدة المحددة",
+    "kind": {
+      "audio": "صوت",
+      "file": "ملف",
+      "image": "صورة",
+      "model": "نموذج ثلاثي الأبعاد",
+      "text": "نص",
+      "video": "فيديو"
+    },
+    "loadMoreLookFurther": "البحث عن المزيد من الأصول",
+    "loadMoreRetry": "تعذر تحميل المزيد من الأصول. حاول مرة أخرى",
+    "loadingMore": "جارٍ تحميل المزيد من الأصول",
+    "openAsWorkflow": "فتح كسير عمل",
+    "savedIn": "محفوظ في",
+    "zoom": "تكبير/تصغير",
+    "zoomLevel": "التكبير/التصغير: {level}"
+  },
   "auth": {
     "accountChanged": {
       "detail": "سجّل تبويب آخر أو موقع Comfy الدخول باسم {email}، لذا أُعيد تعيين هذه الصفحة.",
@@ -1616,6 +1648,7 @@
     "Add Group For Selected Nodes": "إضافة مجموعة للعقد المحددة",
     "Add Node": "إضافة عقدة",
     "Add Subgraph to Library": "إضافة الرسم البياني الفرعي إلى المكتبة",
+    "Advanced Node Search": "بحث متقدم عن العُقد",
     "Align Selected To": "محاذاة المحدد إلى",
     "Bottom": "أسفل",
     "Bypass": "تجاوز",
@@ -2329,6 +2362,13 @@
         "toastMessage": "تم حظر هذا الطلب بواسطة نظام مراقبة المحتوى. حاول تغيير النص أو المدخلات.",
         "toastTitle": "تم حظر المحتوى"
       },
+      "disk_error": {
+        "itemLabel": "{nodeName}",
+        "message": "القرص ممتلئ. حرّر بعض المساحة، ثم شغّل مرة أخرى.",
+        "title": "القرص ممتلئ",
+        "toastMessage": "القرص ممتلئ. حرّر بعض المساحة، ثم شغّل مرة أخرى.",
+        "toastTitle": "القرص ممتلئ"
+      },
       "execution_failed": {
         "itemLabel": "{nodeName}",
         "message": "حدث خطأ في العقدة أثناء التنفيذ.",
@@ -2336,12 +2376,26 @@
         "toastMessage": "حدث خطأ في هذه العقدة أثناء التنفيذ. تحقق من المدخلات أو جرّب إعدادًا مختلفًا.",
         "toastTitle": "فشل {nodeName}"
       },
+      "file_not_found": {
+        "itemLabel": "{nodeName}",
+        "message": "لم يتم العثور على ملف يحتاجه هذا التشغيل. تحقّق من مسار الملف، أو اختر الملف مرة أخرى.",
+        "title": "لم يتم العثور على الملف",
+        "toastMessage": "لم يتم العثور على ملف يحتاجه هذا التشغيل. تحقّق من مسار الملف أو اختر الملف مجددًا.",
+        "toastTitle": "لم يتم العثور على الملف"
+      },
       "generation_stalled": {
         "itemLabel": "{nodeName}",
         "message": "توقف سير العمل عن التقدم. حاول تشغيله مرة أخرى.",
         "title": "توقف التوليد",
         "toastMessage": "توقف سير العمل عن التقدم. حاول تشغيله مرة أخرى.",
         "toastTitle": "توقف التوليد"
+      },
+      "gpu_error": {
+        "itemLabel": "{nodeName}",
+        "message": "أبلغت بطاقة الرسوميات أو برنامج تشغيلها عن خطأ. حدِّث برنامج تشغيل GPU، وأعد تشغيل ComfyUI ثم شغِّل مرة أخرى.",
+        "title": "خطأ في GPU",
+        "toastMessage": "أبلغت بطاقة الرسوميات أو برنامج تشغيلها عن خطأ. حدِّث برنامج تشغيل GPU، وأعد تشغيل ComfyUI ثم شغِّل مرة أخرى.",
+        "toastTitle": "خطأ في GPU"
       },
       "image_not_loaded": {
         "itemLabel": "{nodeName}",
@@ -2371,12 +2425,33 @@
         "toastMessage": "أدخل نصًا قبل تشغيل سير العمل هذا.",
         "toastTitle": "النص فارغ"
       },
+      "invalid_vae_input": {
+        "itemLabel": "{nodeName}",
+        "message": "إدخال VAE مفقود. لا تحتوي نقطة التحقق هذه على VAE: حمّل واحدًا باستخدام مُحمِّل VAE وصِله.",
+        "title": "إدخال VAE غير صالح",
+        "toastMessage": "لدى {nodeName} إدخال VAE مفقود.",
+        "toastTitle": "إدخال VAE غير صالح"
+      },
       "invalid_workflow_request": {
         "itemLabel": "{nodeName}",
         "message": "طلب سير العمل غير صالح. تحقق من سير العمل وحاول مرة أخرى.",
         "title": "طلب سير عمل غير صالح",
         "toastMessage": "طلب سير العمل غير صالح. تحقق من سير العمل وحاول مرة أخرى.",
         "toastTitle": "طلب سير عمل غير صالح"
+      },
+      "missing_model": {
+        "itemLabel": "{nodeName}",
+        "message": "تعذّر على {nodeName} العثور على النموذج الذي يحتاجه. نزّل النموذج إلى مجلد النماذج الصحيح، ثم شغِّل مرة أخرى.",
+        "title": "لم يتم العثور على النموذج",
+        "toastMessage": "تعذّر على {nodeName} العثور على النموذج الذي يحتاجه. نزّل النموذج إلى مجلد النماذج الصحيح، ثم شغِّل مرة أخرى.",
+        "toastTitle": "لم يتم العثور على النموذج"
+      },
+      "missing_python_package": {
+        "itemLabel": "{nodeName}",
+        "message": "تحتاج {nodeName} إلى حزمة Python غير مثبّتة. ثبّت متطلبات حزمة العقدة المخصصة، ثم أعد تشغيل ComfyUI.",
+        "title": "حزمة Python مفقودة",
+        "toastMessage": "تحتاج {nodeName} إلى حزمة Python غير مثبّتة.",
+        "toastTitle": "حزمة Python مفقودة"
       },
       "model_access_error": {
         "itemLabel": "{nodeName}",
@@ -2385,12 +2460,47 @@
         "toastMessage": "تعذر الوصول إلى نموذج أو أكثر من النماذج المطلوبة.",
         "toastTitle": "يتطلب الوصول إلى النموذج"
       },
+      "model_compiler_error": {
+        "itemLabel": "{nodeName}",
+        "message": "فشل مترجم النماذج في ComfyUI أثناء هذا التشغيل. ابدأ ComfyUI بالخيار --disable-comfy-compiler ثم شغِّل مرة أخرى.",
+        "title": "فشل مترجم النماذج",
+        "toastMessage": "فشل مترجم النماذج في ComfyUI أثناء هذا التشغيل. ابدأ ComfyUI بالخيار --disable-comfy-compiler ثم شغِّل مرة أخرى.",
+        "toastTitle": "فشل مترجم النماذج"
+      },
       "model_download_failed": {
         "itemLabel": "{nodeName}",
         "message": "تعذر تحميل نموذج. حاول مرة أخرى.",
         "title": "فشل تحميل النموذج",
         "toastMessage": "تعذر تحميل نموذج. حاول مرة أخرى.",
         "toastTitle": "فشل تحميل النموذج"
+      },
+      "model_file_unreadable": {
+        "itemLabel": "{nodeName}",
+        "message": "ملف نموذج تالف أو لم يُنزَّل إلا جزئيًا. احذفه ونزّله مرة أخرى.",
+        "title": "ملف النموذج تالف",
+        "toastMessage": "ملف نموذج تالف أو لم يُنزَّل إلا جزئيًا. احذفه ونزّله مرة أخرى.",
+        "toastTitle": "ملف النموذج تالف"
+      },
+      "model_incompatible": {
+        "itemLabel": "{nodeName}",
+        "message": "تم تحميل ملف النموذج هذا، لكنه من النوع الخاطئ لهذه العقدة، أو أن هذا الإصدار من ComfyUI لا يدعمه. تحقّق من نوع النموذج، أو حدِّث ComfyUI وحزمة العقد.",
+        "title": "النموذج غير مدعوم",
+        "toastMessage": "تم تحميل ملف النموذج هذا، لكنه من النوع الخاطئ لهذه العقدة، أو أن هذا الإصدار من ComfyUI لا يدعمه. تحقّق من نوع النموذج، أو حدِّث ComfyUI وحزمة العقد.",
+        "toastTitle": "النموذج غير مدعوم"
+      },
+      "network_error": {
+        "itemLabel": "{nodeName}",
+        "message": "تعذّر على ComfyUI الوصول إلى خادم عبر الشبكة. تحقّق من اتصالك وشغّل مرة أخرى.",
+        "title": "خطأ في الشبكة",
+        "toastMessage": "تعذّر على ComfyUI الوصول إلى خادم عبر الشبكة. تحقّق من اتصالك وشغّل مرة أخرى.",
+        "toastTitle": "خطأ في الشبكة"
+      },
+      "node_code_error": {
+        "itemLabel": "{nodeName}",
+        "message": "واجهت {nodeName} خللًا في تعليماتها البرمجية الخاصة. حدِّث حزمة العقد المخصصة للعقدة، أو أبلغ مؤلفها عن الخطأ.",
+        "title": "خطأ في العقدة",
+        "toastMessage": "واجهت {nodeName} خللًا في تعليماتها البرمجية الخاصة. حدِّث حزمة العقد المخصصة لها أو أبلغ مؤلفها عن الخطأ.",
+        "toastTitle": "خطأ في العقدة"
       },
       "out_of_memory": {
         "itemLabel": "{nodeName}",
@@ -2434,6 +2544,13 @@
         "toastMessage": "فشل الطلب قبل اكتمال التشغيل. حاول مرة أخرى.",
         "toastTitle": "فشل الطلب"
       },
+      "run_cancelled": {
+        "itemLabel": "{nodeName}",
+        "message": "أُلغي التشغيل قبل اكتماله.",
+        "title": "تم إلغاء التشغيل",
+        "toastMessage": "أُلغي التشغيل قبل اكتماله.",
+        "toastTitle": "تم إلغاء التشغيل"
+      },
       "run_ended_unexpectedly": {
         "itemLabel": "{nodeName}",
         "message": "انتهى التشغيل بشكل غير متوقع. حاول مرة أخرى.",
@@ -2447,6 +2564,13 @@
         "title": "تعذر بدء التشغيل",
         "toastMessage": "تعذر بدء التشغيل. حاول مرة أخرى.",
         "toastTitle": "تعذر بدء التشغيل"
+      },
+      "run_stopped_by_node": {
+        "itemLabel": "{nodeName}",
+        "message": "أوقفت {nodeName} التشغيل عمدًا، مثلًا لأن الدفعة اكتملت.",
+        "title": "أوقفت عقدة التشغيل",
+        "toastMessage": "أوقفت {nodeName} التشغيل عمدًا، مثلًا لأن الدفعة اكتملت.",
+        "toastTitle": "أوقفت عقدة التشغيل"
       },
       "server_busy": {
         "itemLabel": "{nodeName}",
@@ -2490,6 +2614,13 @@
         "title": "ترقية الاشتراك مطلوبة",
         "toastMessage": "قم بترقية اشتراكك لاستخدام هذه النماذج الخاصة: {modelNames}.",
         "toastTitle": "ترقية الاشتراك مطلوبة"
+      },
+      "tensor_shape_mismatch": {
+        "itemLabel": "{nodeName}",
+        "message": "لا يتوافق جزءان من سير العمل هذا معًا، وعادةً ما يكون السبب نموذجًا أو LoRA أو مُرمِّز نص من عائلة نماذج مختلفة. تحقق من أنها جميعًا متطابقة مع نقطة التحقق.",
+        "title": "النماذج غير متطابقة",
+        "toastMessage": "جزآن من سير العمل هذا لا يتوافقان معًا، وعادةً ما يكون أحدهما نموذجًا أو LoRA أو مُرمِّزًا نصيًا من عائلة نماذج مختلفة. تحقّق من أنها جميعًا تتطابق مع نقطة التحقق.",
+        "toastTitle": "النماذج غير متطابقة"
       },
       "timeout": {
         "itemLabel": "{nodeName}",
@@ -4096,6 +4227,7 @@
     "deletionUnsupported": "الأصول مفعّلة، لكن الخادم لا يدعم الحذف",
     "failedToCreateNode": "فشل في إنشاء العقدة",
     "failedToExportWorkflow": "فشل في تصدير سير العمل",
+    "fileSetOnSelectedNode": "تم تعيين الملف على عقدة {nodeType} المحددة",
     "jobIdToast": {
       "copied": "تم النسخ",
       "error": "خطأ",
@@ -4104,6 +4236,7 @@
     },
     "jobsDeleted": "تم حذف {n} / {total} من المهام",
     "noJobIdFound": "لم يتم العثور على معرف مهمة لهذا الأصل",
+    "noLoaderNodeSelected": "حدد أولًا عقدة {nodeType} واحدة على اللوحة",
     "noWorkflowDataFound": "لا توجد بيانات سير عمل في هذا الأصل",
     "nodeAddedToWorkflow": "تمت إضافة عقدة {nodeType} إلى سير العمل",
     "nodeTypeNotFound": "نوع العقدة {nodeType} غير موجود",
@@ -4211,6 +4344,7 @@
     "File": "ملف",
     "Fit Group To Contents": "ملائمة المجموعة للمحتويات",
     "Focus Mode": "وضع التركيز",
+    "Focus start screen search": "تركيز البحث في شاشة البدء",
     "Group Selected Nodes": "تجميع العقد المحددة",
     "Help": "مساعدة",
     "Help Center": "مركز المساعدة",
@@ -4345,6 +4479,42 @@
       "findAndDownload": "اطلب من الوكيل العثور عليه وتنزيله",
       "findSimilar": "اطلب من الوكيل العثور على نموذج مشابه"
     }
+  },
+  "newTabStart": {
+    "addNodeHint": "انقر نقرًا مزدوجًا في أي مكان لإضافة عقدة",
+    "askAgent": "اسأل الوكيل",
+    "askAgentHint": "صِف ما تريد إنشاءه",
+    "askTheAgentAbout": "اسأل الوكيل: «{query}»",
+    "audioGeneration": "إنشاء الصوت",
+    "clearSearch": "مسح البحث",
+    "downloadSize": "تنزيل بحجم {size}",
+    "editedAgo": "عُدّل {time}",
+    "emptyWorkflow": "مهمة سير عمل فارغة",
+    "finding": "جارٍ البحث…",
+    "imageGeneration": "إنشاء الصور",
+    "justNow": "الآن فقط",
+    "noMatches": "لا توجد مطابقات",
+    "noMatchesAskAgent": "لا توجد مطابقات. يمكنك سؤال الوكيل بدلًا من ذلك.",
+    "openFile": "فتح ملف",
+    "openFileHint": "حمّل مهمة سير عمل من ملف .json أو صورة أو فيديو",
+    "openInTab": "فتح",
+    "partner": "شريك",
+    "popularTemplates": "القوالب الشائعة",
+    "recent": "الأخيرة",
+    "resultCount": "{count} نتيجة | {count} نتائج",
+    "resultCountOrAskAgent": "{count} نتيجة، أو اسأل الوكيل | {count} نتائج، أو اسأل الوكيل",
+    "results": "سير العمل والقوالب",
+    "screenLabel": "شاشة البدء",
+    "searchLabel": "البحث في مهام سير العمل والقوالب",
+    "searchPlaceholder": "البحث في مهام سير العمل والقوالب",
+    "seeAll": "عرض الكل",
+    "sizeGigabytes": "{size} غيغابايت",
+    "sizeMegabytes": "{size} ميغابايت",
+    "startFromScratch": "البدء من الصفر",
+    "templates": "القوالب",
+    "templatesHint": "استعرض مهام سير العمل الجاهزة",
+    "threeDGeneration": "إنشاء ثلاثي الأبعاد",
+    "videoGeneration": "إنشاء الفيديو"
   },
   "nightly": {
     "badge": {
@@ -4585,7 +4755,9 @@
     "replaceFailed": "فشل في استبدال العقد",
     "replaceNode": "استبدال العقدة",
     "replaceSelected": "استبدال المحدد ({count})",
+    "replaceSelectedWithCoreEquivalents": "استبدال التحديد المؤهل بعُقد أساسية",
     "replaceWarning": "سيؤدي هذا إلى تعديل سير العمل بشكل دائم. احفظ نسخة أولاً إذا لم تكن متأكدًا.",
+    "replaceWithCoreEquivalent": "استبدال بالمكافئ الأساسي",
     "replaceable": "قابل للاستبدال",
     "replaced": "تم الاستبدال",
     "replacedAllNodes": "تم استبدال {count} نوع/أنواع من العقد",
@@ -5103,10 +5275,9 @@
     "members": {
       "clearSearch": "مسح البحث",
       "invite": "دعوة",
-      "inviteRole": "دور الأعضاء المدعوين",
       "noMatches": "لا توجد أعضاء مطابقة",
       "owner": "المالك",
-      "ownersSeeOutputs": "يمكن لمالكي مساحة العمل رؤية مخرجات الأعضاء",
+      "ownersSeeOutputs": "يمكن لمالكي مساحة العمل رؤية مخرجات الأعضاء.",
       "remove": "إزالة {name}",
       "roleFor": "دور {name}",
       "roles": {
@@ -6713,6 +6884,7 @@
     "loadingMore": "تحميل المزيد من القوالب...",
     "modelFilter": "مرشح النماذج",
     "modelsSelected": "{count} نماذج",
+    "moreTags": "+{count} أخرى: {tags}",
     "noResults": "لم يتم العثور على قوالب",
     "noResultsAskAgent": "جرّب كلمات أخرى، أو {askAgent}",
     "noResultsHint": "حاول تعديل البحث أو المرشحات",

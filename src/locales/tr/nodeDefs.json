@@ -6910,6 +6910,148 @@
       }
     }
   },
+  "Flux31ImageToVideoNode": {
+    "description": "FLUX 3.1 ile bir görüntüyü canlandırır: görüntü, senkronize sesli bir klibin açılış karesi olur.",
+    "display_name": "Flux 3.1 Görüntüden Videoya",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "Çıktı en-boy oranı. 'auto', isteme ve tüm girdilere göre seçilir."
+      },
+      "control_after_generate": {
+        "name": "oluşturmadan sonra denetle"
+      },
+      "duration": {
+        "name": "Süre",
+        "tooltip": "Klibin saniye cinsinden uzunluğu."
+      },
+      "mode": {
+        "name": "Mod",
+        "tooltip": "'quality', özellikle referanslarla en iyi sonucu verir; 'fast' daha erken sonuç verir ve saniye başına daha az maliyetlidir."
+      },
+      "prompt": {
+        "name": "İstem",
+        "tooltip": "Sahnenin nasıl hareket etmesi ve ses çıkarması gerektiği; istem, oluşturmadan önce yorumlanır ve genişletilir."
+      },
+      "resolution": {
+        "name": "Çözünürlük",
+        "tooltip": "Çıktı çözünürlüğü. Boyutlar 32'nin katlarıdır; bu nedenle 16:9 oranında 720p, 1280x704'tür."
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "Denetim toleransı; 0 en katı düzeydir."
+      },
+      "seed": {
+        "name": "Tohum",
+        "tooltip": "Düğümün yeniden çalıştırılıp çalıştırılmayacağını belirleyen tohum; FLUX kendi tohumunu seçtiği için gerçek sonuçlar bu değerden bağımsız olarak belirleyici değildir."
+      },
+      "start_frame": {
+        "name": "start_frame",
+        "tooltip": "Klibin açılış karesi."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31ReferenceToVideoNode": {
+    "description": "FLUX 3.1 aracılığıyla 1 ila 8 referanstan senkronize sesli bir video oluşturur: görüntüler özneleri ve ortamları taşır, bir klip hareketini aktarır veya yerinde düzenlenir, ses ise müzik ya da seslendirme olur. İstemde bunlara {'@'}Image1, {'@'}Video1 ve {'@'}Audio1 olarak başvurun.",
+    "display_name": "Flux 3.1 Referanstan Videoya",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "Çıktı en-boy oranı. 'auto', isteme ve tüm girdilere göre seçilir."
+      },
+      "audios": {
+        "name": "Sesler",
+        "tooltip": "Her biri en fazla 60 saniye olan ve @Audio1, @Audio2 vb. olarak başvurulan referans sesler."
+      },
+      "control_after_generate": {
+        "name": "oluşturmadan sonra kontrol"
+      },
+      "duration": {
+        "name": "Süre",
+        "tooltip": "Klibin saniye cinsinden uzunluğu."
+      },
+      "images": {
+        "name": "Görüntüler",
+        "tooltip": "İstemde @Image1, @Image2 vb. olarak başvurulan referans görüntüler."
+      },
+      "mode": {
+        "name": "Mod",
+        "tooltip": "'quality', özellikle referanslarla en iyi sonucu verir; 'fast' daha erken sonuç verir ve saniye başına daha az maliyetlidir."
+      },
+      "prompt": {
+        "name": "İstem",
+        "tooltip": "Klibin ne göstermesi ve nasıl ses çıkarması gerektiği ile her referansın ne için olduğu; bunlara @Image1, @Video1 ve @Audio1 olarak başvurun. Bir klibi düzenlemek için onu video olarak bağlayın ve nelerin değişeceğini, nelerin aynı kalacağını belirtin."
+      },
+      "resolution": {
+        "name": "Çözünürlük",
+        "tooltip": "Çıktı çözünürlüğü. Boyutlar 32'nin katlarıdır; bu nedenle 16:9 oranında 720p, 1280x704'tür."
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "Denetim toleransı; 0 en katı düzeydir."
+      },
+      "seed": {
+        "name": "Tohum",
+        "tooltip": "Düğümün yeniden çalıştırılıp çalıştırılmayacağını belirleyen tohum; FLUX kendi tohumunu seçtiğinden, gerçek sonuçlar bu değerden bağımsız olarak deterministik değildir."
+      },
+      "videos": {
+        "name": "Videolar",
+        "tooltip": "@Video1, @Video2 vb. olarak başvurulan referans klipler. Her birinin yalnızca ilk 20 saniyesi kullanılır."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31TextToVideoNode": {
+    "description": "FLUX 3.1 aracılığıyla bir metin isteminden senkronize sesli video oluşturur.",
+    "display_name": "Flux 3.1 Metinden Videoya",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "Çıktı en-boy oranı. 'auto', isteme ve tüm girdilere göre seçilir."
+      },
+      "control_after_generate": {
+        "name": "oluşturmadan sonra kontrol"
+      },
+      "duration": {
+        "name": "süre",
+        "tooltip": "Klibin saniye cinsinden uzunluğu."
+      },
+      "mode": {
+        "name": "mod",
+        "tooltip": "'quality', özellikle referanslarla, en iyi sonucu verir; 'fast' daha hızlı sonuç döndürür ve saniye başına daha az maliyetlidir."
+      },
+      "prompt": {
+        "name": "istem",
+        "tooltip": "İstediğiniz şeyi sade bir dille yazın; istem, oluşturmadan önce yorumlanır ve genişletilir. Katmanlı ses için ortam sesini, müziği ve konuşmayı ayrı ayrı açıklayın."
+      },
+      "resolution": {
+        "name": "çözünürlük",
+        "tooltip": "Çıktı çözünürlüğü. Boyutlar 32'nin katlarıdır; bu nedenle 16:9'da 720p, 1280x704'tür."
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "Moderasyon toleransı; 0 en katı değerdir."
+      },
+      "seed": {
+        "name": "tohum",
+        "tooltip": "Düğümün yeniden çalıştırılıp çalıştırılmayacağını belirleyen tohum; FLUX kendi tohumunu seçtiğinden, gerçek sonuçlar bu değerden bağımsız olarak deterministik değildir."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
   "Flux3ImageNode": {
     "description": "FLUX 3 Image ile bir istemden görüntü oluşturur veya en fazla 10 referans görüntüyü düzenler ve birleştirir. İstemde referanslardan görüntü 1, görüntü 2 vb. olarak söz edin.",
     "display_name": "FLUX 3 Görüntü",
@@ -16384,6 +16526,45 @@
       }
     }
   },
+  "MeshyEditModelNode": {
+    "description": "Tek cümlelik bir istemle dokusuz bir Meshy modelini yeniden şekillendirin. Sonuç, yeni ve dokusuz, yüksek poligonlu bir GLB'dir.",
+    "display_name": "Meshy: Modeli Düzenle",
+    "inputs": {
+      "control_after_generate": {
+        "name": "oluşturmadan sonra kontrol"
+      },
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "Dokusuz bir Meshy modelinin görev kimliği: doku kapalıyken Text to Model, Image to Model veya Multi-Image to Model ya da önceki bir düzenleme. Dokulu, Smart Topology ve düşük poligonlu modeller kabul edilmez. Buna veya model_3d'ye bağlayın."
+      },
+      "model_3d": {
+        "name": "model_3d",
+        "tooltip": "Görev kimliği yerine düzenlenecek dokusuz, su geçirmez bir GLB dosyası; Meshy dokulu dosyaları ve delikli dosyaları kabul etmez. Buna veya meshy_task_id'ye bağlayın."
+      },
+      "prompt": {
+        "name": "istem",
+        "tooltip": "Şekil değişikliğini açıklayan tek bir cümle: bir parçayı ekleyin, kaldırın, büyütün veya yeniden şekillendirin. Modelin tamamı değişebilir. Renk veya malzeme için Texture Model kullanın."
+      },
+      "reference_images": {
+        "name": "reference_images",
+        "tooltip": "Değişikliğin nasıl görünmesi gerektiğini gösteren en fazla 5 görüntü."
+      },
+      "seed": {
+        "name": "tohum",
+        "tooltip": "Meshy'ye gönderilmez. Aynı girdilerle düzenlemeyi yeniden çalıştırmak için değiştirin."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "meshy_task_id",
+        "tooltip": null
+      },
+      "1": {
+        "name": "GLB",
+        "tooltip": "Dokusuz, yüksek poligonlu GLB. Texture Model bunu olduğu gibi alır; rigleme sınırının üzerindedir, bu nedenle Rig Model bunu kabul etmez."
+      }
+    }
+  },
   "MeshyImageToModelNode": {
     "display_name": "Meshy: Görüntüden Modele",
     "inputs": {
@@ -16719,6 +16900,10 @@
     "description": "Standart formatlarda riglenmiş bir karakter sağlar. Otomatik rigleme, şu anda dokusuz meshler, insan olmayan varlıklar veya uzuv ve vücut yapısı belirsiz olan insan benzeri varlıklar için uygun değildir.",
     "display_name": "Meshy: Modeli Rigle",
     "inputs": {
+      "animation_type": {
+        "name": "animation_type",
+        "tooltip": "İnsansı için biped, dört ayaklı hayvan için quadruped. Rigging Check hangisinin uygun olduğunu belirtir."
+      },
       "height_meters": {
         "name": "height_meters",
         "tooltip": "Karakter modelinin yaklaşık yüksekliği (metre cinsinden). Ölçekleme ve rigleme doğruluğu için yardımcı olur."
@@ -16747,6 +16932,34 @@
       "3": {
         "name": "FBX",
         "tooltip": null
+      }
+    }
+  },
+  "MeshyRiggingCheckNode": {
+    "description": "Rig Model'i çalıştırmadan önce, tamamlanmış bir modelin riglenip canlandırılamayacağını ve hangi canlandırma türünün uygun olduğunu Meshy'ye sorun.",
+    "display_name": "Meshy: Rigleme Kontrolü",
+    "inputs": {
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "Tamamlanmış bir Meshy modelinin görev kimliği: Text to Model, Image to Model veya Multi-Image to Model, Texture Model ya da Edit Model çıktısı."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "riggable",
+        "tooltip": null
+      },
+      "1": {
+        "name": "canlandırılabilir",
+        "tooltip": "Riglendikten sonra Animate Model'in modeli canlandırıp canlandıramayacağı."
+      },
+      "2": {
+        "name": "animation_type",
+        "tooltip": "biped, quadruped veya diğer. Belirtildiğinde Rig Model üzerinde animation_type'ı quadruped olarak ayarlayın."
+      },
+      "3": {
+        "name": "nedenler",
+        "tooltip": "Modelin neden riglenemediği veya canlandırılamadığı; satır başına bir neden. Mümkün olduğunda boş olur."
       }
     }
   },

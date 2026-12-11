@@ -927,6 +927,38 @@
     "uploadingModel": "Model içe aktarılıyor...",
     "useDisabledNoProvider": "Bu model türü henüz desteklenmiyor"
   },
+  "assetDetails": {
+    "asNewNode": "Yeni bir {nodeType} düğümü olarak",
+    "assetDetails": "Varlık ayrıntıları",
+    "controls": "Denetimler",
+    "copyFileName": "Dosya adını kopyala",
+    "createdOn": "{date} tarihinde oluşturuldu",
+    "details": "Ayrıntılar",
+    "duration": "Süre",
+    "fileFacts": "Dosya bilgileri",
+    "filmstrip": "Bu listedeki varlıklar",
+    "fit": "Sığdır",
+    "fps": "{fps} fps",
+    "frameRate": "Kare hızı",
+    "frames": "Kareler",
+    "insertIntoWorkflow": "İş akışına ekle",
+    "intoSelectedNode": "Seçili düğüme",
+    "kind": {
+      "audio": "Ses",
+      "file": "Dosya",
+      "image": "Görüntü",
+      "model": "3B model",
+      "text": "Metin",
+      "video": "Video"
+    },
+    "loadMoreLookFurther": "Daha fazla varlık ara",
+    "loadMoreRetry": "Daha fazla varlık yüklenemedi. Yeniden deneyin",
+    "loadingMore": "Daha fazla varlık yükleniyor",
+    "openAsWorkflow": "İş akışı olarak aç",
+    "savedIn": "Kaydedildiği konum",
+    "zoom": "Yakınlaştır",
+    "zoomLevel": "Yakınlaştırma: {level}"
+  },
   "auth": {
     "accountChanged": {
       "detail": "Başka bir sekmede veya Comfy sitesinde {email} olarak oturum açıldığı için bu sayfa sıfırlandı.",
@@ -1616,6 +1648,7 @@
     "Add Group For Selected Nodes": "Seçili Düğümler İçin Grup Ekle",
     "Add Node": "Düğüm Ekle",
     "Add Subgraph to Library": "Alt Grafiği Kütüphaneye Ekle",
+    "Advanced Node Search": "Gelişmiş Düğüm Arama",
     "Align Selected To": "Seçiliyi Hizala",
     "Bottom": "Alt",
     "Bypass": "Atla",
@@ -2329,6 +2362,13 @@
         "toastMessage": "Bu istek içerik denetleme sistemi tarafından engellendi. İstemi veya girdileri değiştirip tekrar deneyin.",
         "toastTitle": "İçerik engellendi"
       },
+      "disk_error": {
+        "itemLabel": "{nodeName}",
+        "message": "Diskiniz dolu. Biraz yer açın, ardından yeniden çalıştırın.",
+        "title": "Disk dolu",
+        "toastMessage": "Diskiniz dolu. Biraz yer açın, ardından yeniden çalıştırın.",
+        "toastTitle": "Disk dolu"
+      },
       "execution_failed": {
         "itemLabel": "{nodeName}",
         "message": "Düğüm çalıştırma sırasında bir hata verdi.",
@@ -2336,12 +2376,26 @@
         "toastMessage": "Bu düğüm çalıştırma sırasında bir hata verdi. Girdilerini kontrol edin veya farklı bir yapılandırmayı deneyin.",
         "toastTitle": "{nodeName} başarısız oldu"
       },
+      "file_not_found": {
+        "itemLabel": "{nodeName}",
+        "message": "Bu çalıştırmanın ihtiyaç duyduğu bir dosya bulunamadı. Dosya yolunu kontrol edin veya dosyayı yeniden seçin.",
+        "title": "Dosya bulunamadı",
+        "toastMessage": "Bu çalıştırmanın ihtiyaç duyduğu bir dosya bulunamadı. Dosya yolunu kontrol edin veya dosyayı yeniden seçin.",
+        "toastTitle": "Dosya bulunamadı"
+      },
       "generation_stalled": {
         "itemLabel": "{nodeName}",
         "message": "Bu iş akışı ilerleme kaydetmeyi durdurdu. Tekrar çalıştırmayı deneyin.",
         "title": "Oluşturma durdu",
         "toastMessage": "Bu iş akışı ilerleme kaydetmeyi durdurdu. Tekrar çalıştırmayı deneyin.",
         "toastTitle": "Oluşturma durdu"
+      },
+      "gpu_error": {
+        "itemLabel": "{nodeName}",
+        "message": "Ekran kartı veya sürücüsü bir hata bildirdi. GPU sürücünüzü güncelleyin, ComfyUI'yi yeniden başlatın ve tekrar çalıştırın.",
+        "title": "GPU hatası",
+        "toastMessage": "Ekran kartı veya sürücüsü bir hata bildirdi. GPU sürücünüzü güncelleyin, ComfyUI'yi yeniden başlatın ve tekrar çalıştırın.",
+        "toastTitle": "GPU hatası"
       },
       "image_not_loaded": {
         "itemLabel": "{nodeName}",
@@ -2371,12 +2425,33 @@
         "toastMessage": "Bu iş akışını çalıştırmadan önce bir istem girin.",
         "toastTitle": "İstem boş"
       },
+      "invalid_vae_input": {
+        "itemLabel": "{nodeName}",
+        "message": "VAE girdisi eksik. Bu checkpoint'te VAE yok: bir VAE yükleyiciyle bir tane yükleyin ve bağlayın.",
+        "title": "Geçersiz VAE girdisi",
+        "toastMessage": "{nodeName} için VAE girdisi eksik.",
+        "toastTitle": "Geçersiz VAE girdisi"
+      },
       "invalid_workflow_request": {
         "itemLabel": "{nodeName}",
         "message": "İş akışı isteği geçersiz. İş akışını kontrol edip tekrar deneyin.",
         "title": "Geçersiz iş akışı isteği",
         "toastMessage": "İş akışı isteği geçersiz. İş akışını kontrol edip tekrar deneyin.",
         "toastTitle": "Geçersiz iş akışı isteği"
+      },
+      "missing_model": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} ihtiyaç duyduğu modeli bulamadı. Modeli doğru models klasörüne indirin, ardından tekrar çalıştırın.",
+        "title": "Model bulunamadı",
+        "toastMessage": "{nodeName} ihtiyaç duyduğu modeli bulamadı. Modeli doğru models klasörüne indirin, ardından tekrar çalıştırın.",
+        "toastTitle": "Model bulunamadı"
+      },
+      "missing_python_package": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName}, yüklü olmayan bir Python paketine ihtiyaç duyuyor. Özel düğüm paketinin gereksinimlerini yükleyin, ardından ComfyUI'yi yeniden başlatın.",
+        "title": "Python paketi eksik",
+        "toastMessage": "{nodeName}, yüklü olmayan bir Python paketine ihtiyaç duyuyor.",
+        "toastTitle": "Python paketi eksik"
       },
       "model_access_error": {
         "itemLabel": "{nodeName}",
@@ -2385,12 +2460,47 @@
         "toastMessage": "Bir veya daha fazla gerekli modele erişilemiyor.",
         "toastTitle": "Model erişimi gerekli"
       },
+      "model_compiler_error": {
+        "itemLabel": "{nodeName}",
+        "message": "ComfyUI'nin model derleyicisi bu çalıştırmada başarısız oldu. ComfyUI'yi --disable-comfy-compiler seçeneğiyle başlatın ve tekrar çalıştırın.",
+        "title": "Model derleyicisi başarısız oldu",
+        "toastMessage": "ComfyUI'nin model derleyicisi bu çalıştırmada başarısız oldu. ComfyUI'yi --disable-comfy-compiler seçeneğiyle başlatın ve tekrar çalıştırın.",
+        "toastTitle": "Model derleyicisi başarısız oldu"
+      },
       "model_download_failed": {
         "itemLabel": "{nodeName}",
         "message": "Bir model indirilemedi. Tekrar deneyin.",
         "title": "Model indirme başarısız",
         "toastMessage": "Bir model indirilemedi. Tekrar deneyin.",
         "toastTitle": "Model indirme başarısız"
+      },
+      "model_file_unreadable": {
+        "itemLabel": "{nodeName}",
+        "message": "Bir model dosyası hasarlı veya yalnızca kısmen indirildi. Silin ve yeniden indirin.",
+        "title": "Model dosyası hasarlı",
+        "toastMessage": "Bir model dosyası hasarlı veya yalnızca kısmen indirildi. Silin ve yeniden indirin.",
+        "toastTitle": "Model dosyası hasarlı"
+      },
+      "model_incompatible": {
+        "itemLabel": "{nodeName}",
+        "message": "Bu model dosyası yüklendi ancak bu düğüm için yanlış türde ya da ComfyUI'nin bu sürümü tarafından desteklenmiyor. Model türünü kontrol edin veya ComfyUI'yi ve düğüm paketini güncelleyin.",
+        "title": "Model desteklenmiyor",
+        "toastMessage": "Bu model dosyası yüklendi ancak bu düğüm için yanlış türde ya da ComfyUI'nin bu sürümü tarafından desteklenmiyor. Model türünü kontrol edin veya ComfyUI'yi ve düğüm paketini güncelleyin.",
+        "toastTitle": "Model desteklenmiyor"
+      },
+      "network_error": {
+        "itemLabel": "{nodeName}",
+        "message": "ComfyUI, ağ üzerinden bir sunucuya ulaşamadı. Bağlantınızı kontrol edin ve yeniden çalıştırın.",
+        "title": "Ağ hatası",
+        "toastMessage": "ComfyUI, ağ üzerinden bir sunucuya ulaşamadı. Bağlantınızı kontrol edin ve yeniden çalıştırın.",
+        "toastTitle": "Ağ hatası"
+      },
+      "node_code_error": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} kendi kodunda bir hatayla karşılaştı. Düğümün özel düğüm paketini güncelleyin veya hatayı yazarına bildirin.",
+        "title": "Düğüm hatası",
+        "toastMessage": "{nodeName} kendi kodunda bir hatayla karşılaştı. Özel düğüm paketini güncelleyin veya hatayı yazarına bildirin.",
+        "toastTitle": "Düğüm hatası"
       },
       "out_of_memory": {
         "itemLabel": "{nodeName}",
@@ -2434,6 +2544,13 @@
         "toastMessage": "İstek, çalıştırma tamamlanmadan önce başarısız oldu. Tekrar deneyin.",
         "toastTitle": "İstek başarısız"
       },
+      "run_cancelled": {
+        "itemLabel": "{nodeName}",
+        "message": "Çalıştırma tamamlanmadan önce iptal edildi.",
+        "title": "Çalıştırma iptal edildi",
+        "toastMessage": "Çalıştırma tamamlanmadan önce iptal edildi.",
+        "toastTitle": "Çalıştırma iptal edildi"
+      },
       "run_ended_unexpectedly": {
         "itemLabel": "{nodeName}",
         "message": "Çalıştırma beklenmedik şekilde sona erdi. Tekrar deneyin.",
@@ -2447,6 +2564,13 @@
         "title": "Çalıştırma başlatılamadı",
         "toastMessage": "Çalıştırma başlatılamadı. Tekrar deneyin.",
         "toastTitle": "Çalıştırma başlatılamadı"
+      },
+      "run_stopped_by_node": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName}, örneğin bir toplu işlem tamamlandığı için, çalıştırmayı kasıtlı olarak durdurdu.",
+        "title": "Çalıştırma bir düğüm tarafından durduruldu",
+        "toastMessage": "{nodeName}, örneğin bir toplu işlem tamamlandığı için, çalıştırmayı kasıtlı olarak durdurdu.",
+        "toastTitle": "Çalıştırma bir düğüm tarafından durduruldu"
       },
       "server_busy": {
         "itemLabel": "{nodeName}",
@@ -2490,6 +2614,13 @@
         "title": "Abonelik yükseltmesi gerekli",
         "toastMessage": "Bu özel modelleri kullanmak için aboneliğinizi yükseltin: {modelNames}.",
         "toastTitle": "Abonelik yükseltmesi gerekli"
+      },
+      "tensor_shape_mismatch": {
+        "itemLabel": "{nodeName}",
+        "message": "Bu iş akışının iki parçası birbiriyle uyumlu değil; bu genellikle farklı bir model ailesinden bir model, LoRA veya metin kodlayıcıdan kaynaklanır. Hepsinin kontrol noktasıyla eşleştiğini kontrol edin.",
+        "title": "Modeller eşleşmiyor",
+        "toastMessage": "Bu iş akışının iki bölümü birbiriyle uyumlu değil; genellikle farklı bir model ailesinden bir model, LoRA veya metin kodlayıcıdır. Hepsinin checkpoint ile eşleştiğini kontrol edin.",
+        "toastTitle": "Modeller eşleşmiyor"
       },
       "timeout": {
         "itemLabel": "{nodeName}",
@@ -4096,6 +4227,7 @@
     "deletionUnsupported": "Varlıklar etkin, ancak sunucu silmeyi desteklemiyor",
     "failedToCreateNode": "Düğüm oluşturulamadı",
     "failedToExportWorkflow": "İş akışı dışa aktarılamadı",
+    "fileSetOnSelectedNode": "Dosya, seçili {nodeType} düğümüne ayarlandı",
     "jobIdToast": {
       "copied": "Kopyalandı",
       "error": "Hata",
@@ -4104,6 +4236,7 @@
     },
     "jobsDeleted": "{n} / {total} iş silindi",
     "noJobIdFound": "Bu varlık için iş ID'si bulunamadı",
+    "noLoaderNodeSelected": "Önce tuvalde bir {nodeType} düğümü seçin",
     "noWorkflowDataFound": "Bu varlıkta iş akışı verisi bulunamadı",
     "nodeAddedToWorkflow": "{nodeType} düğümü iş akışına eklendi",
     "nodeTypeNotFound": "{nodeType} düğüm türü bulunamadı",
@@ -4211,6 +4344,7 @@
     "File": "Dosya",
     "Fit Group To Contents": "Grubu İçeriğe Sığdır",
     "Focus Mode": "Odak Modu",
+    "Focus start screen search": "Başlangıç ekranı aramasına odaklan",
     "Group Selected Nodes": "Seçili Düğümleri Gruplandır",
     "Help": "Yardım",
     "Help Center": "Yardım Merkezi",
@@ -4345,6 +4479,42 @@
       "findAndDownload": "Agent'tan bulmasını ve indirmesini iste",
       "findSimilar": "Agent'tan benzer bir model bulmasını iste"
     }
+  },
+  "newTabStart": {
+    "addNodeHint": "Düğüm eklemek için herhangi bir yere çift tıklayın",
+    "askAgent": "Ajana sor",
+    "askAgentHint": "Oluşturmak istediğiniz şeyi açıklayın",
+    "askTheAgentAbout": "Aracıya “{query}” diye sor",
+    "audioGeneration": "Ses oluşturma",
+    "clearSearch": "Aramayı temizle",
+    "downloadSize": "{size} indirme",
+    "editedAgo": "{time} düzenlendi",
+    "emptyWorkflow": "Boş iş akışı",
+    "finding": "Bulunuyor…",
+    "imageGeneration": "Görüntü oluşturma",
+    "justNow": "az önce",
+    "noMatches": "Eşleşme yok",
+    "noMatchesAskAgent": "Eşleşme yok. Bunun yerine aracıya sorabilirsiniz.",
+    "openFile": "Dosya aç",
+    "openFileHint": "Bir .json, görüntü veya videodan iş akışı yükleyin",
+    "openInTab": "Aç",
+    "partner": "Ortak",
+    "popularTemplates": "Popüler şablonlar",
+    "recent": "Son kullanılanlar",
+    "resultCount": "{count} sonuç | {count} sonuç",
+    "resultCountOrAskAgent": "{count} sonuç veya aracıya sor | {count} sonuç veya aracıya sor",
+    "results": "İş akışları ve şablonlar",
+    "screenLabel": "Başlangıç ekranı",
+    "searchLabel": "İş akışlarını ve şablonları ara",
+    "searchPlaceholder": "İş akışlarını ve şablonları ara",
+    "seeAll": "Tümünü gör",
+    "sizeGigabytes": "{size} GB",
+    "sizeMegabytes": "{size} MB",
+    "startFromScratch": "Sıfırdan başla",
+    "templates": "Şablonlar",
+    "templatesHint": "Hazır iş akışlarına göz atın",
+    "threeDGeneration": "3D oluşturma",
+    "videoGeneration": "Video oluşturma"
   },
   "nightly": {
     "badge": {
@@ -4585,7 +4755,9 @@
     "replaceFailed": "Düğümler değiştirilemedi",
     "replaceNode": "Düğümü Değiştir",
     "replaceSelected": "Seçilenleri Değiştir ({count})",
+    "replaceSelectedWithCoreEquivalents": "Uygun Seçimi Çekirdek Düğümlerle Değiştir",
     "replaceWarning": "Bu işlem iş akışını kalıcı olarak değiştirecek. Emin değilseniz önce bir kopyasını kaydedin.",
+    "replaceWithCoreEquivalent": "Çekirdek Eşdeğeriyle Değiştir",
     "replaceable": "Değiştirilebilir",
     "replaced": "Değiştirildi",
     "replacedAllNodes": "{count} düğüm türü değiştirildi",
@@ -5082,7 +5254,7 @@
       "namePlaceholder": "Adsız",
       "runOn": "Şurada çalıştır",
       "runOnOwn": "Yalnızca kendi makinelerinde",
-      "runOnShared": "Comfy cloud",
+      "runOnShared": "Comfy Cloud",
       "untitledDefault": "Adsız {number}",
       "workspace": "Çalışma alanı"
     },
@@ -5103,10 +5275,9 @@
     "members": {
       "clearSearch": "Aramayı temizle",
       "invite": "Davet et",
-      "inviteRole": "Davet edilen üyeler için rol",
       "noMatches": "Eşleşen üye yok",
       "owner": "Sahip",
-      "ownersSeeOutputs": "Çalışma alanı sahipleri üyelerin çıktılarını görebilir",
+      "ownersSeeOutputs": "Çalışma alanı sahipleri üyelerin çıktılarını görebilir.",
       "remove": "{name} adlı kişiyi kaldır",
       "roleFor": "{name} için rol",
       "roles": {
@@ -6713,6 +6884,7 @@
     "loadingMore": "Daha fazla şablon yükleniyor...",
     "modelFilter": "Model Filtresi",
     "modelsSelected": "{count} Model",
+    "moreTags": "+{count} tane daha: {tags}",
     "noResults": "Şablon bulunamadı",
     "noResultsAskAgent": "Başka sözcükler deneyin veya {askAgent}",
     "noResultsHint": "Aramanızı veya filtrelerinizi ayarlamayı deneyin",

@@ -6910,6 +6910,148 @@
       }
     }
   },
+  "Flux31ImageToVideoNode": {
+    "description": "FLUX 3.1で画像をアニメーション化します。画像は音声と同期したクリップの開始フレームになります。",
+    "display_name": "Flux 3.1 画像から動画",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "出力アスペクト比。'auto' はプロンプトとすべての入力から選択されます。"
+      },
+      "control_after_generate": {
+        "name": "生成後に制御"
+      },
+      "duration": {
+        "name": "duration",
+        "tooltip": "クリップの長さ（秒）。"
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "'quality' は、特に参照を使用する場合に最高の結果を提供します。'fast' はより早く結果を返し、1秒あたりのコストが低くなります。"
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "シーンの動き方と音の内容。プロンプトは生成前に解釈・拡張されます。"
+      },
+      "resolution": {
+        "name": "resolution",
+        "tooltip": "出力解像度。サイズは32の倍数のため、16:9の720pは1280x704になります。"
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "モデレーションの許容度。0が最も厳格です。"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "ノードを再実行するかどうかを決めるシード。FLUXは独自のシードを選択するため、この値に関係なく実際の結果は非決定的です。"
+      },
+      "start_frame": {
+        "name": "start_frame",
+        "tooltip": "クリップの開始フレーム。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31ReferenceToVideoNode": {
+    "description": "FLUX 3.1を介して、1～8個の参照から音声と同期した動画を生成します。画像は被写体や設定を提供し、クリップは動きを提供するかその場で編集され、音声は楽曲または声になります。プロンプト内では {'@'}Image1、{'@'}Video1、{'@'}Audio1 として参照してください。",
+    "display_name": "Flux 3.1 参照から動画",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "出力アスペクト比。'auto' はプロンプトとすべての入力から選択されます。"
+      },
+      "audios": {
+        "name": "audios",
+        "tooltip": "各最大60秒の参照音声。@Audio1、@Audio2 などとして指定します。"
+      },
+      "control_after_generate": {
+        "name": "生成後の制御"
+      },
+      "duration": {
+        "name": "duration",
+        "tooltip": "クリップの長さ（秒）。"
+      },
+      "images": {
+        "name": "images",
+        "tooltip": "参照画像。プロンプト内では @Image1、@Image2 などとして指定します。"
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "'quality' は、特に参照を使用する場合に最高の結果を提供します。'fast' はより早く結果を返し、1秒あたりのコストが低くなります。"
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "クリップに表示する内容と音声、および各参照の用途。@Image1、@Video1、@Audio1 として指定します。クリップを編集するには、動画として接続し、変更する内容と維持する内容を指定してください。"
+      },
+      "resolution": {
+        "name": "resolution",
+        "tooltip": "出力解像度。サイズは32の倍数のため、16:9の720pは1280x704になります。"
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "モデレーションの許容度。0が最も厳格です。"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "ノードを再実行するかどうかを決めるシード。FLUX は独自のシードを選ぶため、この値にかかわらず実際の結果は非決定的です。"
+      },
+      "videos": {
+        "name": "videos",
+        "tooltip": "参照クリップ。@Video1、@Video2 などとして指定します。各クリップの最初の20秒のみが使用されます。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31TextToVideoNode": {
+    "description": "FLUX 3.1 を介して、テキストプロンプトから音声と同期した動画を生成します。",
+    "display_name": "Flux 3.1 テキストから動画",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "アスペクト比",
+        "tooltip": "出力アスペクト比。'auto' はプロンプトおよび入力に基づいて選択されます。"
+      },
+      "control_after_generate": {
+        "name": "生成後の制御"
+      },
+      "duration": {
+        "name": "長さ",
+        "tooltip": "クリップの長さ（秒）。"
+      },
+      "mode": {
+        "name": "モード",
+        "tooltip": "'quality' は、特に参照を使用する場合に最良の結果を提供します。'fast' はより早く返され、1秒あたりのコストも低くなります。"
+      },
+      "prompt": {
+        "name": "プロンプト",
+        "tooltip": "必要な内容を自然な言葉で入力します。プロンプトは生成前に解釈・拡張されます。音声を重ねるには、環境音、音楽、発話を分けて記述してください。"
+      },
+      "resolution": {
+        "name": "解像度",
+        "tooltip": "出力解像度。サイズは32の倍数であるため、16:9 の720pは1280x704です。"
+      },
+      "safety_tolerance": {
+        "name": "安全性の許容度",
+        "tooltip": "モデレーションの許容度。0が最も厳格です。"
+      },
+      "seed": {
+        "name": "シード",
+        "tooltip": "ノードを再実行するかどうかを決めるシード。FLUX は独自のシードを選ぶため、この値にかかわらず実際の結果は非決定的です。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
   "Flux3ImageNode": {
     "description": "FLUX 3 Imageで、プロンプトから画像を生成するか、最大10枚の参照画像を編集・結合します。プロンプト内では参照画像をimage 1、image 2のように指定してください。",
     "display_name": "FLUX 3 Image",
@@ -16384,6 +16526,45 @@
       }
     }
   },
+  "MeshyEditModelNode": {
+    "description": "1文のプロンプトで、テクスチャなしのMeshyモデルを変形します。結果は新しいテクスチャなしの高ポリゴンGLBです。",
+    "display_name": "Meshy: モデルを編集",
+    "inputs": {
+      "control_after_generate": {
+        "name": "生成後の制御"
+      },
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "テクスチャなしのMeshyモデルのタスクID。テクスチャをオフにしたText to Model、Image to Model、Multi-Image to Model、または以前の編集が対象です。テクスチャ付き、Smart Topology、高ポリゴンではないモデルは拒否されます。これまたはmodel_3dのいずれかを接続してください。"
+      },
+      "model_3d": {
+        "name": "model_3d",
+        "tooltip": "タスクIDの代わりに編集する、テクスチャなしで穴のないGLBファイル。Meshyはテクスチャ付きのファイルおよび穴のあるファイルを拒否します。これまたはmeshy_task_idのいずれかを接続してください。"
+      },
+      "prompt": {
+        "name": "プロンプト",
+        "tooltip": "形状の変更を説明する1文です。パーツの追加、削除、拡大、または変形を指定します。モデル全体が変わる場合があります。色やマテリアルにはTexture Modelを使用してください。"
+      },
+      "reference_images": {
+        "name": "reference_images",
+        "tooltip": "変更後の見た目を示す画像を最大5枚指定できます。"
+      },
+      "seed": {
+        "name": "シード",
+        "tooltip": "Meshyには送信されません。同じ入力で編集を再度実行するには、これを変更してください。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "meshy_task_id",
+        "tooltip": null
+      },
+      "1": {
+        "name": "GLB",
+        "tooltip": "テクスチャなしの高ポリゴンGLB。Texture Modelはそのまま受け取りますが、リギングの上限を超えているため、Rig Modelは拒否します。"
+      }
+    }
+  },
   "MeshyImageToModelNode": {
     "display_name": "Meshy：画像からモデルへ",
     "inputs": {
@@ -16719,6 +16900,10 @@
     "description": "標準フォーマットでリギング済みキャラクターを提供します。自動リギングは、テクスチャのないメッシュ、非ヒューマノイドアセット、または手足や体の構造が不明瞭なヒューマノイドアセットには適していません。",
     "display_name": "Meshy：モデルのリギング",
     "inputs": {
+      "animation_type": {
+        "name": "animation_type",
+        "tooltip": "人型には biped、四足動物には quadruped を使用します。Rigging Check がどちらが適しているかを示します。"
+      },
       "height_meters": {
         "name": "height_meters",
         "tooltip": "キャラクターモデルのおおよその高さ（メートル単位）。スケーリングやリギングの精度向上に役立ちます。"
@@ -16747,6 +16932,34 @@
       "3": {
         "name": "FBX",
         "tooltip": null
+      }
+    }
+  },
+  "MeshyRiggingCheckNode": {
+    "description": "Rig Modelを実行する前に、完成したモデルをリギングしてアニメーション化できるか、またどのアニメーションタイプが適しているかをMeshyに確認します。",
+    "display_name": "Meshy: リギング確認",
+    "inputs": {
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "完成したMeshyモデルのタスクID。Text to Model、Image to Model、Multi-Image to Model、Texture Model、またはEdit Modelの出力が対象です。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "リギング可能",
+        "tooltip": null
+      },
+      "1": {
+        "name": "アニメーション可能",
+        "tooltip": "リグ設定後に Animate Model でモデルをアニメーション化できるかどうか。"
+      },
+      "2": {
+        "name": "animation_type",
+        "tooltip": "biped、quadruped、または other。quadruped と表示された場合は、Rig Model の animation_type を quadruped に設定してください。"
+      },
+      "3": {
+        "name": "理由",
+        "tooltip": "モデルをリグ設定またはアニメーション化できない理由。1行に1つずつ表示されます。可能な場合は空です。"
       }
     }
   },

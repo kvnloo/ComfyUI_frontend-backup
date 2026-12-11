@@ -6910,6 +6910,148 @@
       }
     }
   },
+  "Flux31ImageToVideoNode": {
+    "description": "使用 FLUX 3.1 为图像制作动画：图像将成为带有同步音频的视频片段的开场帧。",
+    "display_name": "Flux 3.1 图像转视频",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "输出宽高比。“auto”将根据提示词和任何输入自动选择。"
+      },
+      "control_after_generate": {
+        "name": "生成后控制"
+      },
+      "duration": {
+        "name": "duration",
+        "tooltip": "视频片段长度，单位为秒。"
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "“quality”可提供最佳结果，尤其是在使用参考时；“fast”返回更快，且每秒成本更低。"
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "场景应如何运动和发声；提示词会在生成前被解析和扩展。"
+      },
+      "resolution": {
+        "name": "resolution",
+        "tooltip": "输出分辨率。尺寸为 32 的倍数，因此 16:9 的 720p 为 1280x704。"
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "审核容忍度，0 最严格。"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "用于确定节点是否应重新运行的种子；FLUX 会自行选择种子，因此无论此值为何，实际结果均不具确定性。"
+      },
+      "start_frame": {
+        "name": "start_frame",
+        "tooltip": "视频片段的开场帧。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31ReferenceToVideoNode": {
+    "description": "通过 FLUX 3.1 根据 1 至 8 个参考生成带有同步音频的视频：图像提供主体和场景，视频片段提供其运动或在原处进行编辑，音频则成为配乐或人声。在提示词中将它们称为 {'@'}Image1、{'@'}Video1 和 {'@'}Audio1。",
+    "display_name": "Flux 3.1 参考转视频",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "输出宽高比。“auto”将根据提示词和任何输入自动选择。"
+      },
+      "audios": {
+        "name": "audios",
+        "tooltip": "参考音频，每段最长 60 秒，使用 @Audio1、@Audio2 等进行指代。"
+      },
+      "control_after_generate": {
+        "name": "生成后控制"
+      },
+      "duration": {
+        "name": "duration",
+        "tooltip": "视频片段长度，单位为秒。"
+      },
+      "images": {
+        "name": "images",
+        "tooltip": "参考图像，在提示词中使用 @Image1、@Image2 等进行指代。"
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "“quality”可提供最佳结果，尤其是在使用参考时；“fast”返回更快，且每秒成本更低。"
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "视频片段应呈现的画面和声音，以及每个参考的用途；请使用 @Image1、@Video1 和 @Audio1 指代它们。若要编辑视频片段，请将其作为视频连接，并说明哪些内容需要更改、哪些内容保持不变。"
+      },
+      "resolution": {
+        "name": "resolution",
+        "tooltip": "输出分辨率。尺寸为 32 的倍数，因此 16:9 的 720p 为 1280x704。"
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "审核容忍度，0 最严格。"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "用于确定节点是否应重新运行的种子；FLUX 会自行选择种子，因此无论此值为何，实际结果都不具有确定性。"
+      },
+      "videos": {
+        "name": "videos",
+        "tooltip": "参考视频片段，使用 @Video1、@Video2 等进行指代。每个视频片段仅使用前 20 秒。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31TextToVideoNode": {
+    "description": "通过 FLUX 3.1 根据文本提示词生成带同步音频的视频。",
+    "display_name": "Flux 3.1 文本转视频",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "输出宽高比。“auto”会根据提示词和所有输入自动选择。"
+      },
+      "control_after_generate": {
+        "name": "生成后控制"
+      },
+      "duration": {
+        "name": "时长",
+        "tooltip": "片段时长，单位为秒。"
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "“quality”可获得最佳结果，尤其是在使用参考内容时；“fast”返回更快，且每秒成本更低。"
+      },
+      "prompt": {
+        "name": "提示词",
+        "tooltip": "用自然语言描述你想要的内容；提示词会在生成前被解读和扩展。请分别描述环境音、音乐和语音，以获得分层音频。"
+      },
+      "resolution": {
+        "name": "分辨率",
+        "tooltip": "输出分辨率。尺寸为 32 的倍数，因此 16:9 的 720p 为 1280x704。"
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "审核容忍度，0 最严格。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "用于确定节点是否应重新运行的种子；FLUX 会自行选择种子，因此无论此值为何，实际结果都不具有确定性。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
   "Flux3ImageNode": {
     "description": "使用提示词通过 FLUX 3 Image 生成图像，或编辑和组合最多 10 张参考图像。在提示词中将参考图像称为图像 1、图像 2，依此类推。",
     "display_name": "FLUX 3 图像",
@@ -16384,6 +16526,45 @@
       }
     }
   },
+  "MeshyEditModelNode": {
+    "description": "根据一句提示词重塑无纹理的 Meshy 模型。结果是一个新的无纹理高面数 GLB。",
+    "display_name": "Meshy：编辑模型",
+    "inputs": {
+      "control_after_generate": {
+        "name": "生成后控制"
+      },
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "无纹理 Meshy 模型的任务 ID：关闭纹理的文本转模型、图像转模型或多图转模型，或先前的编辑结果。带纹理、智能拓扑和低面数模型将被拒绝。请连接此项或 model_3d 之一。"
+      },
+      "model_3d": {
+        "name": "model_3d",
+        "tooltip": "用于编辑的无纹理、封闭 GLB 文件，可替代任务 ID；Meshy 会拒绝带纹理的文件和有孔洞的文件。请连接此项或 meshy_task_id 之一。"
+      },
+      "prompt": {
+        "name": "提示词",
+        "tooltip": "用一句话描述形状改动：添加、移除、放大或重塑某个部分。整个模型都可能发生变化。如需修改颜色或材质，请使用纹理模型。"
+      },
+      "reference_images": {
+        "name": "reference_images",
+        "tooltip": "最多 5 张图像，展示改动后应呈现的效果。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "不会发送至 Meshy。更改此值可使用相同输入再次运行编辑。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "meshy_task_id",
+        "tooltip": null
+      },
+      "1": {
+        "name": "GLB",
+        "tooltip": "无纹理高面数 GLB。纹理模型可直接使用它；其超出绑定限制，因此绑定模型会拒绝它。"
+      }
+    }
+  },
   "MeshyImageToModelNode": {
     "display_name": "Meshy：图像转模型",
     "inputs": {
@@ -16719,6 +16900,10 @@
     "description": "以标准格式提供带骨骼的角色模型。自动骨骼绑定目前不适用于无贴图网格、非类人资产或肢体结构不清晰的类人资产。",
     "display_name": "Meshy：骨骼绑定模型",
     "inputs": {
+      "animation_type": {
+        "name": "动画类型",
+        "tooltip": "人形使用双足，四足动物使用四足。Rigging Check 会说明适合哪一种。"
+      },
       "height_meters": {
         "name": "height_meters",
         "tooltip": "角色模型的大致高度（米），有助于缩放和骨骼绑定的准确性。"
@@ -16747,6 +16932,34 @@
       "3": {
         "name": "FBX",
         "tooltip": null
+      }
+    }
+  },
+  "MeshyRiggingCheckNode": {
+    "description": "在运行绑定模型之前，询问 Meshy 已完成的模型能否进行绑定和动画制作，以及适合哪种动画类型。",
+    "display_name": "Meshy：绑定检查",
+    "inputs": {
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "已完成 Meshy 模型的任务 ID：文本转模型、图像转模型、多图转模型、纹理模型或编辑模型的输出。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "riggable",
+        "tooltip": null
+      },
+      "1": {
+        "name": "可动画化",
+        "tooltip": "模型绑定骨骼后，Animate Model 是否能够为其制作动画。"
+      },
+      "2": {
+        "name": "动画类型",
+        "tooltip": "双足、四足或其他。当其指示为四足时，请将 Rig Model 上的 animation_type 设为四足。"
+      },
+      "3": {
+        "name": "原因",
+        "tooltip": "模型无法绑定骨骼或制作动画的原因，每行一个原因。可行时为空。"
       }
     }
   },

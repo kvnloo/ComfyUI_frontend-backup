@@ -927,6 +927,38 @@
     "uploadingModel": "מייבא מודל...",
     "useDisabledNoProvider": "סוג מודל זה עדיין אינו נתמך"
   },
+  "assetDetails": {
+    "asNewNode": "כצומת {nodeType} חדש",
+    "assetDetails": "פרטי נכס",
+    "controls": "פקדים",
+    "copyFileName": "העתקת שם הקובץ",
+    "createdOn": "נוצר ב-{date}",
+    "details": "פרטים",
+    "duration": "משך",
+    "fileFacts": "פרטי קובץ",
+    "filmstrip": "נכסים ברשימה זו",
+    "fit": "התאם",
+    "fps": "{fps} fps",
+    "frameRate": "קצב פריימים",
+    "frames": "פריימים",
+    "insertIntoWorkflow": "הוספה לתהליך העבודה",
+    "intoSelectedNode": "אל הצומת הנבחר",
+    "kind": {
+      "audio": "שמע",
+      "file": "קובץ",
+      "image": "תמונה",
+      "model": "מודל תלת־ממדי",
+      "text": "טקסט",
+      "video": "וידאו"
+    },
+    "loadMoreLookFurther": "חיפוש נכסים נוספים",
+    "loadMoreRetry": "לא ניתן היה לטעון נכסים נוספים. נסו שוב",
+    "loadingMore": "טעינת נכסים נוספים",
+    "openAsWorkflow": "פתיחה כתהליך עבודה",
+    "savedIn": "נשמר ב-",
+    "zoom": "שינוי מרחק תצוגה",
+    "zoomLevel": "מרחק תצוגה: {level}"
+  },
   "auth": {
     "accountChanged": {
       "detail": "כרטיסייה אחרת או אתר Comfy התחברו כ־{email}, ולכן דף זה אופס.",
@@ -1616,6 +1648,7 @@
     "Add Group For Selected Nodes": "הוספת קבוצה עבור הצמתים הנבחרים",
     "Add Node": "הוספת צומת",
     "Add Subgraph to Library": "הוספת תת-גרף לספרייה",
+    "Advanced Node Search": "חיפוש צמתים מתקדם",
     "Align Selected To": "יישור הנבחרים אל",
     "Bottom": "למטה",
     "Bypass": "עקיפה",
@@ -2329,6 +2362,13 @@
         "toastMessage": "בקשה זו נחסמה על-ידי מערכת ניהול התוכן. נסה לשנות את הפרומפט או הקלטים.",
         "toastTitle": "התוכן נחסם"
       },
+      "disk_error": {
+        "itemLabel": "{nodeName}",
+        "message": "הדיסק שלכם מלא. פנו מעט מקום ולאחר מכן הריצו שוב.",
+        "title": "הדיסק מלא",
+        "toastMessage": "הדיסק שלכם מלא. פנו מעט מקום ולאחר מכן הריצו שוב.",
+        "toastTitle": "הדיסק מלא"
+      },
       "execution_failed": {
         "itemLabel": "{nodeName}",
         "message": "הצומת הקפיץ שגיאה במהלך ההרצה.",
@@ -2336,12 +2376,26 @@
         "toastMessage": "צומת זה הקפיץ שגיאה במהלך ההרצה. בדוק את הקלטים שלו או נסה תצורה אחרת.",
         "toastTitle": "{nodeName} נכשל"
       },
+      "file_not_found": {
+        "itemLabel": "{nodeName}",
+        "message": "קובץ הנדרש להרצה זו לא נמצא. בדוק את נתיב הקובץ, או בחר את הקובץ שוב.",
+        "title": "הקובץ לא נמצא",
+        "toastMessage": "קובץ הנחוץ להרצה זו לא נמצא. בדקו את נתיב הקובץ, או בחרו את הקובץ שוב.",
+        "toastTitle": "הקובץ לא נמצא"
+      },
       "generation_stalled": {
         "itemLabel": "{nodeName}",
         "message": "תהליך עבודה זה הפסיק להתקדם. נסה להריץ אותו שוב.",
         "title": "היצירה נתקעה",
         "toastMessage": "תהליך עבודה זה הפסיק להתקדם. נסה להריץ אותו שוב.",
         "toastTitle": "היצירה נתקעה"
+      },
+      "gpu_error": {
+        "itemLabel": "{nodeName}",
+        "message": "כרטיס המסך או מנהל ההתקן שלו דיווחו על שגיאה. עדכן את מנהל ההתקן של ה-GPU, הפעל מחדש את ComfyUI והרץ שוב.",
+        "title": "שגיאת GPU",
+        "toastMessage": "כרטיס המסך או מנהל ההתקן שלו דיווחו על שגיאה. עדכן את מנהל ההתקן של ה-GPU, הפעל מחדש את ComfyUI והרץ שוב.",
+        "toastTitle": "שגיאת GPU"
       },
       "image_not_loaded": {
         "itemLabel": "{nodeName}",
@@ -2371,12 +2425,33 @@
         "toastMessage": "הזן פרומפט לפני הרצת תהליך עבודה זה.",
         "toastTitle": "הפרומפט ריק"
       },
+      "invalid_vae_input": {
+        "itemLabel": "{nodeName}",
+        "message": "קלט ה-VAE חסר. ל-checkpoint זה אין VAE: טען אחד באמצעות טוען VAE וחבר אותו.",
+        "title": "קלט VAE לא תקין",
+        "toastMessage": "{nodeName} כולל קלט VAE חסר.",
+        "toastTitle": "קלט VAE לא תקין"
+      },
       "invalid_workflow_request": {
         "itemLabel": "{nodeName}",
         "message": "בקשת תהליך העבודה אינה תקינה. בדוק את תהליך העבודה ונסה שוב.",
         "title": "בקשת תהליך עבודה לא תקינה",
         "toastMessage": "בקשת תהליך העבודה אינה תקינה. בדוק את תהליך העבודה ונסה שוב.",
         "toastTitle": "בקשת תהליך עבודה לא תקינה"
+      },
+      "missing_model": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} לא מצא את המודל הדרוש לו. הורד את המודל לתיקיית המודלים הנכונה, ולאחר מכן הרץ שוב.",
+        "title": "המודל לא נמצא",
+        "toastMessage": "{nodeName} לא מצא את המודל הדרוש לו. הורד את המודל לתיקיית המודלים הנכונה, ולאחר מכן הרץ שוב.",
+        "toastTitle": "המודל לא נמצא"
+      },
+      "missing_python_package": {
+        "itemLabel": "{nodeName}",
+        "message": "הצומת {nodeName} זקוק לחבילת Python שאינה מותקנת. התקינו את הדרישות של חבילת הצמתים המותאמת אישית, ולאחר מכן הפעילו מחדש את ComfyUI.",
+        "title": "חבילת Python חסרה",
+        "toastMessage": "הצומת {nodeName} זקוק לחבילת Python שאינה מותקנת.",
+        "toastTitle": "חבילת Python חסרה"
       },
       "model_access_error": {
         "itemLabel": "{nodeName}",
@@ -2385,12 +2460,47 @@
         "toastMessage": "לא ניתן היה לגשת למודל אחד או יותר מהמודלים הנדרשים.",
         "toastTitle": "נדרשת גישה למודל"
       },
+      "model_compiler_error": {
+        "itemLabel": "{nodeName}",
+        "message": "מהדר המודל של ComfyUI נכשל בהרצה זו. הפעל את ComfyUI עם האפשרות --disable-comfy-compiler והרץ שוב.",
+        "title": "מהדר המודל נכשל",
+        "toastMessage": "מהדר המודל של ComfyUI נכשל בהרצה זו. הפעל את ComfyUI עם האפשרות --disable-comfy-compiler והרץ שוב.",
+        "toastTitle": "מהדר המודל נכשל"
+      },
       "model_download_failed": {
         "itemLabel": "{nodeName}",
         "message": "לא ניתן היה להוריד מודל. נסה שוב.",
         "title": "הורדת המודל נכשלה",
         "toastMessage": "לא ניתן היה להוריד מודל. נסה שוב.",
         "toastTitle": "הורדת המודל נכשלה"
+      },
+      "model_file_unreadable": {
+        "itemLabel": "{nodeName}",
+        "message": "קובץ מודל פגום או שהורד רק חלקית. מחק אותו והורד אותו שוב.",
+        "title": "קובץ המודל פגום",
+        "toastMessage": "קובץ מודל פגום או שהורד רק חלקית. מחק אותו והורד אותו שוב.",
+        "toastTitle": "קובץ המודל פגום"
+      },
+      "model_incompatible": {
+        "itemLabel": "{nodeName}",
+        "message": "קובץ המודל נטען, אך הוא מסוג שגוי עבור צומת זה, או שגרסה זו של ComfyUI אינה תומכת בו. בדוק את סוג המודל, או עדכן את ComfyUI ואת חבילת הצמתים.",
+        "title": "המודל אינו נתמך",
+        "toastMessage": "קובץ המודל נטען, אך הוא מסוג שגוי עבור צומת זה, או שגרסה זו של ComfyUI אינה תומכת בו. בדוק את סוג המודל, או עדכן את ComfyUI ואת חבילת הצמתים.",
+        "toastTitle": "המודל אינו נתמך"
+      },
+      "network_error": {
+        "itemLabel": "{nodeName}",
+        "message": "ל-ComfyUI לא הייתה אפשרות להגיע לשרת דרך הרשת. בדקו את החיבור שלכם והריצו שוב.",
+        "title": "שגיאת רשת",
+        "toastMessage": "ל-ComfyUI לא הייתה אפשרות להגיע לשרת דרך הרשת. בדקו את החיבור שלכם והריצו שוב.",
+        "toastTitle": "שגיאת רשת"
+      },
+      "node_code_error": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} נתקל בבאג בקוד שלו. עדכן את חבילת הצמתים המותאמת אישית של הצומת, או דווח על השגיאה למחבר שלה.",
+        "title": "שגיאת צומת",
+        "toastMessage": "{nodeName} נתקל בבאג בקוד שלו. עדכן את חבילת הצמתים המותאמת אישית שלו או דווח על השגיאה למחבר שלה.",
+        "toastTitle": "שגיאת צומת"
       },
       "out_of_memory": {
         "itemLabel": "{nodeName}",
@@ -2434,6 +2544,13 @@
         "toastMessage": "הבקשה נכשלה לפני שההרצה הספיקה להסתיים. נסה שוב.",
         "toastTitle": "הבקשה נכשלה"
       },
+      "run_cancelled": {
+        "itemLabel": "{nodeName}",
+        "message": "ההרצה בוטלה לפני שהסתיימה.",
+        "title": "ההרצה בוטלה",
+        "toastMessage": "ההרצה בוטלה לפני שהסתיימה.",
+        "toastTitle": "ההרצה בוטלה"
+      },
       "run_ended_unexpectedly": {
         "itemLabel": "{nodeName}",
         "message": "ההרצה הסתיימה באופן בלתי צפוי. נסה שוב.",
@@ -2447,6 +2564,13 @@
         "title": "ההרצה לא הצליחה להתחיל",
         "toastMessage": "לא ניתן היה להתחיל את ההרצה. נסה שוב.",
         "toastTitle": "ההרצה לא הצליחה להתחיל"
+      },
+      "run_stopped_by_node": {
+        "itemLabel": "{nodeName}",
+        "message": "הצומת {nodeName} עצר את ההרצה בכוונה, למשל משום שאצווה הושלמה.",
+        "title": "ההרצה נעצרה על ידי צומת",
+        "toastMessage": "הצומת {nodeName} עצר את ההרצה בכוונה, למשל משום שאצווה הושלמה.",
+        "toastTitle": "ההרצה נעצרה על ידי צומת"
       },
       "server_busy": {
         "itemLabel": "{nodeName}",
@@ -2490,6 +2614,13 @@
         "title": "נדרש שדרוג מנוי",
         "toastMessage": "שדרג את המנוי שלך כדי להשתמש במודלים פרטיים אלו: {modelNames}.",
         "toastTitle": "נדרש שדרוג מנוי"
+      },
+      "tensor_shape_mismatch": {
+        "itemLabel": "{nodeName}",
+        "message": "שני חלקים בתהליך העבודה הזה אינם מתאימים זה לזה, בדרך כלל מודל, LoRA או מקודד טקסט ממשפחת מודלים אחרת. בדקו שכולם תואמים לנקודת הביקורת.",
+        "title": "המודלים אינם תואמים",
+        "toastMessage": "שני חלקים בתהליך העבודה הזה אינם מתאימים זה לזה, בדרך כלל מודל, LoRA או מקודד טקסט ממשפחת מודלים אחרת. ודא שכולם תואמים ל-checkpoint.",
+        "toastTitle": "המודלים אינם תואמים"
       },
       "timeout": {
         "itemLabel": "{nodeName}",
@@ -4096,6 +4227,7 @@
     "deletionUnsupported": "הנכסים מופעלים, אך השרת אינו תומך במחיקה",
     "failedToCreateNode": "יצירת הצומת נכשלה",
     "failedToExportWorkflow": "ייצוא תהליך העבודה נכשל",
+    "fileSetOnSelectedNode": "הקובץ הוגדר בצומת {nodeType} הנבחר",
     "jobIdToast": {
       "copied": "הועתק",
       "error": "שגיאה",
@@ -4104,6 +4236,7 @@
     },
     "jobsDeleted": "{n} / {total} משימות נמחקו",
     "noJobIdFound": "לא נמצא מזהה משימה עבור נכס זה",
+    "noLoaderNodeSelected": "בחרו תחילה צומת {nodeType} אחד בקנבס",
     "noWorkflowDataFound": "לא נמצאו נתוני תהליך עבודה בנכס זה",
     "nodeAddedToWorkflow": "צומת {nodeType} נוסף לתהליך העבודה",
     "nodeTypeNotFound": "סוג הצומת {nodeType} לא נמצא",
@@ -4211,6 +4344,7 @@
     "File": "קובץ",
     "Fit Group To Contents": "התאמת הקבוצה לתוכן",
     "Focus Mode": "מצב מיקוד",
+    "Focus start screen search": "מיקוד בחיפוש במסך הפתיחה",
     "Group Selected Nodes": "קיבוץ הצמתים הנבחרים",
     "Help": "עזרה",
     "Help Center": "מרכז העזרה",
@@ -4345,6 +4479,42 @@
       "findAndDownload": "בקש מהסוכן למצוא ולהוריד אותו",
       "findSimilar": "בקש מהסוכן למצוא מודל דומה"
     }
+  },
+  "newTabStart": {
+    "addNodeHint": "לחצו לחיצה כפולה בכל מקום כדי להוסיף צומת",
+    "askAgent": "שאלו את הסוכן",
+    "askAgentHint": "תארו מה ברצונכם ליצור",
+    "askTheAgentAbout": "שאל את הסוכן „{query}“",
+    "audioGeneration": "יצירת שמע",
+    "clearSearch": "ניקוי החיפוש",
+    "downloadSize": "הורדה בגודל {size}",
+    "editedAgo": "נערך {time}",
+    "emptyWorkflow": "תהליך עבודה ריק",
+    "finding": "מחפש…",
+    "imageGeneration": "יצירת תמונות",
+    "justNow": "זה עתה",
+    "noMatches": "לא נמצאו התאמות",
+    "noMatchesAskAgent": "לא נמצאו התאמות. באפשרותך לשאול את הסוכן במקום זאת.",
+    "openFile": "פתיחת קובץ",
+    "openFileHint": "טעינת תהליך עבודה מקובץ .json, תמונה או וידאו",
+    "openInTab": "פתח",
+    "partner": "שותף",
+    "popularTemplates": "תבניות פופולריות",
+    "recent": "אחרונים",
+    "resultCount": "תוצאה אחת {count} | {count} תוצאות",
+    "resultCountOrAskAgent": "תוצאה אחת {count}, או שאל את הסוכן | {count} תוצאות, או שאל את הסוכן",
+    "results": "תהליכי עבודה ותבניות",
+    "screenLabel": "מסך פתיחה",
+    "searchLabel": "חיפוש תהליכי עבודה ותבניות",
+    "searchPlaceholder": "חיפוש תהליכי עבודה ותבניות",
+    "seeAll": "הצג הכול",
+    "sizeGigabytes": "{size} GB",
+    "sizeMegabytes": "{size} MB",
+    "startFromScratch": "התחלה מאפס",
+    "templates": "תבניות",
+    "templatesHint": "עיון בתהליכי עבודה מוכנים",
+    "threeDGeneration": "יצירת תלת־ממד",
+    "videoGeneration": "יצירת וידאו"
   },
   "nightly": {
     "badge": {
@@ -4585,7 +4755,9 @@
     "replaceFailed": "החלפת הצמתים נכשלה",
     "replaceNode": "החלפת הצומת",
     "replaceSelected": "החלפת הנבחרים ({count})",
+    "replaceSelectedWithCoreEquivalents": "החלפת הבחירה המתאימה בצמתי ליבה",
     "replaceWarning": "פעולה זו תשנה לצמיתות את תהליך העבודה. שמור עותק תחילה אם אינך בטוח.",
+    "replaceWithCoreEquivalent": "החלפה במקבילה מהליבה",
     "replaceable": "ניתן להחלפה",
     "replaced": "הוחלף",
     "replacedAllNodes": "הוחלפו {count} סוגי צמתים",
@@ -5082,7 +5254,7 @@
       "namePlaceholder": "ללא כותרת",
       "runOn": "הפעלה ב־",
       "runOnOwn": "מחשבים בבעלותך בלבד",
-      "runOnShared": "ענן Comfy",
+      "runOnShared": "Comfy Cloud",
       "untitledDefault": "ללא כותרת {number}",
       "workspace": "סביבת עבודה"
     },
@@ -5103,10 +5275,9 @@
     "members": {
       "clearSearch": "ניקוי החיפוש",
       "invite": "הזמנה",
-      "inviteRole": "תפקיד עבור חברים מוזמנים",
       "noMatches": "לא נמצאו חברים תואמים",
       "owner": "בעלים",
-      "ownersSeeOutputs": "בעלי סביבת העבודה יכולים לראות את הפלטים של החברים",
+      "ownersSeeOutputs": "בעלי סביבת העבודה יכולים לראות את הפלטים של החברים.",
       "remove": "הסרת {name}",
       "roleFor": "תפקיד עבור {name}",
       "roles": {
@@ -6713,6 +6884,7 @@
     "loadingMore": "טוען תבניות נוספות...",
     "modelFilter": "סינון מודלים",
     "modelsSelected": "{count} מודלים",
+    "moreTags": "+{count} נוספים: {tags}",
     "noResults": "לא נמצאו תבניות",
     "noResultsAskAgent": "נסו מילות חיפוש אחרות, או {askAgent}",
     "noResultsHint": "נסה לשנות את החיפוש או המסננים",

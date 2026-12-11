@@ -927,6 +927,38 @@
     "uploadingModel": "Импорт модели...",
     "useDisabledNoProvider": "Этот тип модели пока не поддерживается"
   },
+  "assetDetails": {
+    "asNewNode": "Как новый узел {nodeType}",
+    "assetDetails": "Сведения об ассете",
+    "controls": "Элементы управления",
+    "copyFileName": "Копировать имя файла",
+    "createdOn": "Создано: {date}",
+    "details": "Сведения",
+    "duration": "Длительность",
+    "fileFacts": "Сведения о файле",
+    "filmstrip": "Ассеты в этом списке",
+    "fit": "Вписать",
+    "fps": "{fps} кадр./с",
+    "frameRate": "Частота кадров",
+    "frames": "Кадры",
+    "insertIntoWorkflow": "Вставить в рабочий процесс",
+    "intoSelectedNode": "В выбранный узел",
+    "kind": {
+      "audio": "Аудио",
+      "file": "Файл",
+      "image": "Изображение",
+      "model": "3D-модель",
+      "text": "Текст",
+      "video": "Видео"
+    },
+    "loadMoreLookFurther": "Найти больше ассетов",
+    "loadMoreRetry": "Не удалось загрузить дополнительные ассеты. Попробуйте ещё раз",
+    "loadingMore": "Загрузка дополнительных ассетов",
+    "openAsWorkflow": "Открыть как рабочий процесс",
+    "savedIn": "Сохранено в",
+    "zoom": "Масштаб",
+    "zoomLevel": "Масштаб: {level}"
+  },
   "auth": {
     "accountChanged": {
       "detail": "В другой вкладке или на сайте Comfy выполнен вход как {email}, поэтому эта страница была сброшена.",
@@ -1616,6 +1648,7 @@
     "Add Group For Selected Nodes": "Добавить группу для выбранных узлов",
     "Add Node": "Добавить узел",
     "Add Subgraph to Library": "Добавить подграф в библиотеку",
+    "Advanced Node Search": "Расширенный поиск узлов",
     "Align Selected To": "Выровнять выделенные по",
     "Bottom": "Низ",
     "Bypass": "Обход",
@@ -2329,6 +2362,13 @@
         "toastMessage": "Этот запрос был заблокирован системой модерации контента. Попробуйте изменить промпт или входные данные.",
         "toastTitle": "Контент заблокирован"
       },
+      "disk_error": {
+        "itemLabel": "{nodeName}",
+        "message": "Ваш диск заполнен. Освободите место и повторите запуск.",
+        "title": "Диск заполнен",
+        "toastMessage": "Ваш диск заполнен. Освободите место и повторите запуск.",
+        "toastTitle": "Диск заполнен"
+      },
       "execution_failed": {
         "itemLabel": "{nodeName}",
         "message": "Узел вызвал ошибку во время выполнения.",
@@ -2336,12 +2376,26 @@
         "toastMessage": "Этот узел вызвал ошибку во время выполнения. Проверьте его входные данные или попробуйте другую конфигурацию.",
         "toastTitle": "{nodeName} завершился с ошибкой"
       },
+      "file_not_found": {
+        "itemLabel": "{nodeName}",
+        "message": "Не найден файл, необходимый для этого запуска. Проверьте путь к файлу или выберите файл снова.",
+        "title": "Файл не найден",
+        "toastMessage": "Не найден файл, необходимый для этого запуска. Проверьте путь к файлу или выберите файл снова.",
+        "toastTitle": "Файл не найден"
+      },
       "generation_stalled": {
         "itemLabel": "{nodeName}",
         "message": "Этот workflow перестал продвигаться. Попробуйте запустить его снова.",
         "title": "Генерация остановилась",
         "toastMessage": "Этот workflow перестал продвигаться. Попробуйте запустить его снова.",
         "toastTitle": "Генерация остановилась"
+      },
+      "gpu_error": {
+        "itemLabel": "{nodeName}",
+        "message": "Видеокарта или её драйвер сообщили об ошибке. Обновите драйвер GPU, перезапустите ComfyUI и запустите снова.",
+        "title": "Ошибка GPU",
+        "toastMessage": "Видеокарта или её драйвер сообщили об ошибке. Обновите драйвер GPU, перезапустите ComfyUI и запустите снова.",
+        "toastTitle": "Ошибка GPU"
       },
       "image_not_loaded": {
         "itemLabel": "{nodeName}",
@@ -2371,12 +2425,33 @@
         "toastMessage": "Введите промпт перед запуском этого workflow.",
         "toastTitle": "Пустой промпт"
       },
+      "invalid_vae_input": {
+        "itemLabel": "{nodeName}",
+        "message": "Отсутствует вход VAE. В этом checkpoint нет VAE: загрузите его с помощью загрузчика VAE и подключите.",
+        "title": "Недопустимый вход VAE",
+        "toastMessage": "У {nodeName} отсутствует вход VAE.",
+        "toastTitle": "Недопустимый вход VAE"
+      },
       "invalid_workflow_request": {
         "itemLabel": "{nodeName}",
         "message": "Запрос workflow недействителен. Проверьте workflow и попробуйте снова.",
         "title": "Недопустимый запрос workflow",
         "toastMessage": "Запрос workflow недействителен. Проверьте workflow и попробуйте снова.",
         "toastTitle": "Недопустимый запрос workflow"
+      },
+      "missing_model": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} не удалось найти необходимую модель. Скачайте модель в нужную папку models, затем запустите снова.",
+        "title": "Модель не найдена",
+        "toastMessage": "{nodeName} не удалось найти необходимую модель. Скачайте модель в нужную папку models, затем запустите снова.",
+        "toastTitle": "Модель не найдена"
+      },
+      "missing_python_package": {
+        "itemLabel": "{nodeName}",
+        "message": "Для {nodeName} требуется неустановленный пакет Python. Установите зависимости пакета пользовательских узлов, затем перезапустите ComfyUI.",
+        "title": "Отсутствует пакет Python",
+        "toastMessage": "Для {nodeName} требуется неустановленный пакет Python.",
+        "toastTitle": "Отсутствует пакет Python"
       },
       "model_access_error": {
         "itemLabel": "{nodeName}",
@@ -2385,12 +2460,47 @@
         "toastMessage": "Одна или несколько необходимых моделей недоступны.",
         "toastTitle": "Требуется доступ к модели"
       },
+      "model_compiler_error": {
+        "itemLabel": "{nodeName}",
+        "message": "Компилятор моделей ComfyUI завершил работу с ошибкой. Запустите ComfyUI с параметром --disable-comfy-compiler и выполните запуск снова.",
+        "title": "Ошибка компилятора модели",
+        "toastMessage": "Компилятор моделей ComfyUI завершил работу с ошибкой. Запустите ComfyUI с параметром --disable-comfy-compiler и выполните запуск снова.",
+        "toastTitle": "Ошибка компилятора модели"
+      },
       "model_download_failed": {
         "itemLabel": "{nodeName}",
         "message": "Не удалось загрузить модель. Попробуйте снова.",
         "title": "Ошибка загрузки модели",
         "toastMessage": "Не удалось загрузить модель. Попробуйте снова.",
         "toastTitle": "Ошибка загрузки модели"
+      },
+      "model_file_unreadable": {
+        "itemLabel": "{nodeName}",
+        "message": "Файл модели повреждён или загружен не полностью. Удалите его и скачайте заново.",
+        "title": "Файл модели повреждён",
+        "toastMessage": "Файл модели повреждён или загружен не полностью. Удалите его и скачайте заново.",
+        "toastTitle": "Файл модели повреждён"
+      },
+      "model_incompatible": {
+        "itemLabel": "{nodeName}",
+        "message": "Этот файл модели был загружен, но имеет неверный тип для этого узла, либо эта версия ComfyUI его не поддерживает. Проверьте тип модели или обновите ComfyUI и пакет узлов.",
+        "title": "Модель не поддерживается",
+        "toastMessage": "Этот файл модели был загружен, но имеет неверный тип для этого узла, либо эта версия ComfyUI его не поддерживает. Проверьте тип модели или обновите ComfyUI и пакет узлов.",
+        "toastTitle": "Модель не поддерживается"
+      },
+      "network_error": {
+        "itemLabel": "{nodeName}",
+        "message": "ComfyUI не удалось подключиться к серверу по сети. Проверьте подключение и повторите запуск.",
+        "title": "Ошибка сети",
+        "toastMessage": "ComfyUI не удалось подключиться к серверу по сети. Проверьте подключение и повторите запуск.",
+        "toastTitle": "Ошибка сети"
+      },
+      "node_code_error": {
+        "itemLabel": "{nodeName}",
+        "message": "В коде узла {nodeName} произошла ошибка. Обновите пакет пользовательских узлов или сообщите об ошибке его автору.",
+        "title": "Ошибка узла",
+        "toastMessage": "В коде узла {nodeName} произошла ошибка. Обновите его пакет пользовательских узлов или сообщите об ошибке его автору.",
+        "toastTitle": "Ошибка узла"
       },
       "out_of_memory": {
         "itemLabel": "{nodeName}",
@@ -2434,6 +2544,13 @@
         "toastMessage": "Запрос завершился с ошибкой до завершения выполнения. Попробуйте снова.",
         "toastTitle": "Ошибка запроса"
       },
+      "run_cancelled": {
+        "itemLabel": "{nodeName}",
+        "message": "Запуск был отменён до завершения.",
+        "title": "Запуск отменён",
+        "toastMessage": "Запуск был отменён до завершения.",
+        "toastTitle": "Запуск отменён"
+      },
       "run_ended_unexpectedly": {
         "itemLabel": "{nodeName}",
         "message": "Выполнение завершилось неожиданно. Попробуйте снова.",
@@ -2447,6 +2564,13 @@
         "title": "Не удалось запустить выполнение",
         "toastMessage": "Не удалось запустить выполнение. Попробуйте снова.",
         "toastTitle": "Не удалось запустить выполнение"
+      },
+      "run_stopped_by_node": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} намеренно остановил запуск, например потому, что пакетная обработка завершена.",
+        "title": "Запуск остановлен узлом",
+        "toastMessage": "{nodeName} намеренно остановил запуск, например потому, что пакетная обработка завершена.",
+        "toastTitle": "Запуск остановлен узлом"
       },
       "server_busy": {
         "itemLabel": "{nodeName}",
@@ -2490,6 +2614,13 @@
         "title": "Требуется обновление подписки",
         "toastMessage": "Обновите подписку, чтобы использовать эти приватные модели: {modelNames}.",
         "toastTitle": "Требуется обновление подписки"
+      },
+      "tensor_shape_mismatch": {
+        "itemLabel": "{nodeName}",
+        "message": "Две части этого рабочего процесса не подходят друг к другу — обычно это модель, LoRA или текстовый кодировщик из другого семейства моделей. Проверьте, что все они соответствуют checkpoint.",
+        "title": "Модели не совпадают",
+        "toastMessage": "Две части этого workflow не подходят друг к другу — обычно это модель, LoRA или текстовый энкодер из другого семейства моделей. Убедитесь, что все они соответствуют checkpoint.",
+        "toastTitle": "Модели не совпадают"
       },
       "timeout": {
         "itemLabel": "{nodeName}",
@@ -4096,6 +4227,7 @@
     "deletionUnsupported": "Ресурсы включены, но сервер не поддерживает удаление",
     "failedToCreateNode": "Не удалось создать узел",
     "failedToExportWorkflow": "Не удалось экспортировать рабочий процесс",
+    "fileSetOnSelectedNode": "Файл задан для выбранного узла {nodeType}",
     "jobIdToast": {
       "copied": "Скопировано",
       "error": "Ошибка",
@@ -4104,6 +4236,7 @@
     },
     "jobsDeleted": "Удалено заданий: {n} / {total}",
     "noJobIdFound": "ID задания для этого ресурса не найден",
+    "noLoaderNodeSelected": "Сначала выберите на холсте один узел {nodeType}",
     "noWorkflowDataFound": "В этом ресурсе не найдено данных рабочего процесса",
     "nodeAddedToWorkflow": "Узел {nodeType} добавлен в рабочий процесс",
     "nodeTypeNotFound": "Тип узла {nodeType} не найден",
@@ -4211,6 +4344,7 @@
     "File": "Файл",
     "Fit Group To Contents": "Подогнать группу под содержимое",
     "Focus Mode": "Режим фокуса",
+    "Focus start screen search": "Перевести фокус на поиск на стартовом экране",
     "Group Selected Nodes": "Сгруппировать выбранные ноды",
     "Help": "Помощь",
     "Help Center": "Центр помощи",
@@ -4345,6 +4479,42 @@
       "findAndDownload": "Попросить агента найти и скачать её",
       "findSimilar": "Попросить агента найти похожую модель"
     }
+  },
+  "newTabStart": {
+    "addNodeHint": "Дважды щёлкните в любом месте, чтобы добавить узел",
+    "askAgent": "Спросить агента",
+    "askAgentHint": "Опишите, что вы хотите создать",
+    "askTheAgentAbout": "Спросить агента: «{query}»",
+    "audioGeneration": "Генерация аудио",
+    "clearSearch": "Очистить поиск",
+    "downloadSize": "Загрузка: {size}",
+    "editedAgo": "Изменено {time}",
+    "emptyWorkflow": "Пустой рабочий процесс",
+    "finding": "Поиск…",
+    "imageGeneration": "Генерация изображений",
+    "justNow": "только что",
+    "noMatches": "Нет совпадений",
+    "noMatchesAskAgent": "Нет совпадений. Вместо этого вы можете спросить агента.",
+    "openFile": "Открыть файл",
+    "openFileHint": "Загрузите рабочий процесс из файла .json, изображения или видео",
+    "openInTab": "Открыть",
+    "partner": "Партнёр",
+    "popularTemplates": "Популярные шаблоны",
+    "recent": "Недавние",
+    "resultCount": "{count} результат | {count} результатов",
+    "resultCountOrAskAgent": "{count} результат или спросить агента | {count} результатов или спросить агента",
+    "results": "Рабочие процессы и шаблоны",
+    "screenLabel": "Начальный экран",
+    "searchLabel": "Поиск рабочих процессов и шаблонов",
+    "searchPlaceholder": "Поиск рабочих процессов и шаблонов",
+    "seeAll": "Показать все",
+    "sizeGigabytes": "{size} ГБ",
+    "sizeMegabytes": "{size} МБ",
+    "startFromScratch": "Начать с нуля",
+    "templates": "Шаблоны",
+    "templatesHint": "Просмотрите готовые рабочие процессы",
+    "threeDGeneration": "Генерация 3D",
+    "videoGeneration": "Генерация видео"
   },
   "nightly": {
     "badge": {
@@ -4585,7 +4755,9 @@
     "replaceFailed": "Не удалось заменить узлы",
     "replaceNode": "Заменить узел",
     "replaceSelected": "Заменить выбранные ({count})",
+    "replaceSelectedWithCoreEquivalents": "Заменить подходящие выбранные узлы на узлы Core",
     "replaceWarning": "Это действие навсегда изменит рабочий процесс. Сохраните копию, если не уверены.",
+    "replaceWithCoreEquivalent": "Заменить на эквивалент из Core",
     "replaceable": "Можно заменить",
     "replaced": "Заменено",
     "replacedAllNodes": "Заменено {count} типов(а) узлов",
@@ -5082,7 +5254,7 @@
       "namePlaceholder": "Без названия",
       "runOn": "Запускать на",
       "runOnOwn": "Только на собственных машинах",
-      "runOnShared": "Облако Comfy",
+      "runOnShared": "Comfy Cloud",
       "untitledDefault": "Без названия {number}",
       "workspace": "Рабочее пространство"
     },
@@ -5103,10 +5275,9 @@
     "members": {
       "clearSearch": "Очистить поиск",
       "invite": "Пригласить",
-      "inviteRole": "Роль для приглашённых участников",
       "noMatches": "Нет подходящих участников",
       "owner": "Владелец",
-      "ownersSeeOutputs": "Владельцы рабочего пространства могут просматривать результаты участников",
+      "ownersSeeOutputs": "Владельцы рабочего пространства могут видеть результаты участников.",
       "remove": "Удалить {name}",
       "roleFor": "Роль для {name}",
       "roles": {
@@ -6713,6 +6884,7 @@
     "loadingMore": "Загрузка дополнительных шаблонов...",
     "modelFilter": "Фильтр моделей",
     "modelsSelected": "{count} моделей",
+    "moreTags": "ещё {count}: {tags}",
     "noResults": "Шаблоны не найдены",
     "noResultsAskAgent": "Попробуйте другие слова или {askAgent}",
     "noResultsHint": "Попробуйте изменить параметры поиска или фильтры",

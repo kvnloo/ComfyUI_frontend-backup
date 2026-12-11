@@ -927,6 +927,38 @@
     "uploadingModel": "Modell wird importiert...",
     "useDisabledNoProvider": "Dieser Modelltyp wird noch nicht unterstützt"
   },
+  "assetDetails": {
+    "asNewNode": "Als neuer {nodeType}-Node",
+    "assetDetails": "Asset-Details",
+    "controls": "Steuerelemente",
+    "copyFileName": "Dateinamen kopieren",
+    "createdOn": "Erstellt am {date}",
+    "details": "Details",
+    "duration": "Dauer",
+    "fileFacts": "Dateiinformationen",
+    "filmstrip": "Assets in dieser Liste",
+    "fit": "Einpassen",
+    "fps": "{fps} fps",
+    "frameRate": "Bildrate",
+    "frames": "Frames",
+    "insertIntoWorkflow": "In Workflow einfügen",
+    "intoSelectedNode": "In den ausgewählten Node",
+    "kind": {
+      "audio": "Audio",
+      "file": "Datei",
+      "image": "Bild",
+      "model": "3D-Modell",
+      "text": "Text",
+      "video": "Video"
+    },
+    "loadMoreLookFurther": "Nach weiteren Assets suchen",
+    "loadMoreRetry": "Weitere Assets konnten nicht geladen werden. Versuchen Sie es erneut",
+    "loadingMore": "Weitere Assets werden geladen",
+    "openAsWorkflow": "Als Workflow öffnen",
+    "savedIn": "Gespeichert in",
+    "zoom": "Zoom",
+    "zoomLevel": "Zoom: {level}"
+  },
   "auth": {
     "accountChanged": {
       "detail": "In einem anderen Tab oder auf einer Comfy-Website wurde {email} angemeldet, daher wurde diese Seite zurückgesetzt.",
@@ -1616,6 +1648,7 @@
     "Add Group For Selected Nodes": "Gruppe für ausgewählte Nodes hinzufügen",
     "Add Node": "Node hinzufügen",
     "Add Subgraph to Library": "Subgraph zur Bibliothek hinzufügen",
+    "Advanced Node Search": "Erweiterte Node-Suche",
     "Align Selected To": "Auswahl ausrichten an",
     "Bottom": "Unten",
     "Bypass": "Umgehen",
@@ -2329,6 +2362,13 @@
         "toastMessage": "Diese Anfrage wurde vom Inhaltsmoderationssystem blockiert. Versuchen Sie, den Prompt oder die Eingaben zu ändern.",
         "toastTitle": "Inhalt blockiert"
       },
+      "disk_error": {
+        "itemLabel": "{nodeName}",
+        "message": "Ihr Datenträger ist voll. Geben Sie Speicherplatz frei und führen Sie den Workflow dann erneut aus.",
+        "title": "Datenträger voll",
+        "toastMessage": "Ihr Datenträger ist voll. Geben Sie Speicherplatz frei und führen Sie den Workflow dann erneut aus.",
+        "toastTitle": "Datenträger voll"
+      },
       "execution_failed": {
         "itemLabel": "{nodeName}",
         "message": "Der Node hat während der Ausführung einen Fehler verursacht.",
@@ -2336,12 +2376,26 @@
         "toastMessage": "Dieser Node hat während der Ausführung einen Fehler verursacht. Prüfen Sie seine Eingaben oder versuchen Sie eine andere Konfiguration.",
         "toastTitle": "{nodeName} fehlgeschlagen"
       },
+      "file_not_found": {
+        "itemLabel": "{nodeName}",
+        "message": "Eine für diesen Durchlauf benötigte Datei wurde nicht gefunden. Prüfen Sie den Dateipfad oder wählen Sie die Datei erneut aus.",
+        "title": "Datei nicht gefunden",
+        "toastMessage": "Eine für diesen Durchlauf benötigte Datei wurde nicht gefunden. Überprüfen Sie den Dateipfad oder wählen Sie die Datei erneut aus.",
+        "toastTitle": "Datei nicht gefunden"
+      },
       "generation_stalled": {
         "itemLabel": "{nodeName}",
         "message": "Dieser Workflow macht keine Fortschritte mehr. Versuchen Sie, ihn erneut auszuführen.",
         "title": "Generierung angehalten",
         "toastMessage": "Dieser Workflow macht keine Fortschritte mehr. Versuchen Sie, ihn erneut auszuführen.",
         "toastTitle": "Generierung angehalten"
+      },
+      "gpu_error": {
+        "itemLabel": "{nodeName}",
+        "message": "Die Grafikkarte oder ihr Treiber hat einen Fehler gemeldet. Aktualisieren Sie Ihren GPU-Treiber, starten Sie ComfyUI neu und führen Sie den Workflow erneut aus.",
+        "title": "GPU-Fehler",
+        "toastMessage": "Die Grafikkarte oder ihr Treiber hat einen Fehler gemeldet. Aktualisieren Sie Ihren GPU-Treiber, starten Sie ComfyUI neu und führen Sie den Workflow erneut aus.",
+        "toastTitle": "GPU-Fehler"
       },
       "image_not_loaded": {
         "itemLabel": "{nodeName}",
@@ -2371,12 +2425,33 @@
         "toastMessage": "Geben Sie einen Prompt ein, bevor Sie diesen Workflow ausführen.",
         "toastTitle": "Prompt ist leer"
       },
+      "invalid_vae_input": {
+        "itemLabel": "{nodeName}",
+        "message": "Die VAE-Eingabe fehlt. Dieser Checkpoint hat keine VAE: Laden Sie eine mit einem VAE-Loader und verbinden Sie sie.",
+        "title": "Ungültige VAE-Eingabe",
+        "toastMessage": "Bei {nodeName} fehlt die VAE-Eingabe.",
+        "toastTitle": "Ungültige VAE-Eingabe"
+      },
       "invalid_workflow_request": {
         "itemLabel": "{nodeName}",
         "message": "Die Workflow-Anfrage ist ungültig. Überprüfen Sie den Workflow und versuchen Sie es erneut.",
         "title": "Ungültige Workflow-Anfrage",
         "toastMessage": "Die Workflow-Anfrage ist ungültig. Überprüfen Sie den Workflow und versuchen Sie es erneut.",
         "toastTitle": "Ungültige Workflow-Anfrage"
+      },
+      "missing_model": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} konnte das benötigte Modell nicht finden. Laden Sie das Modell in den richtigen models-Ordner herunter und führen Sie den Workflow erneut aus.",
+        "title": "Modell nicht gefunden",
+        "toastMessage": "{nodeName} konnte das benötigte Modell nicht finden. Laden Sie das Modell in den richtigen models-Ordner herunter und führen Sie den Workflow erneut aus.",
+        "toastTitle": "Modell nicht gefunden"
+      },
+      "missing_python_package": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} benötigt ein nicht installiertes Python-Paket. Installieren Sie die Abhängigkeiten des Custom-Node-Pakets und starten Sie ComfyUI anschließend neu.",
+        "title": "Python-Paket fehlt",
+        "toastMessage": "{nodeName} benötigt ein nicht installiertes Python-Paket.",
+        "toastTitle": "Python-Paket fehlt"
       },
       "model_access_error": {
         "itemLabel": "{nodeName}",
@@ -2385,12 +2460,47 @@
         "toastMessage": "Auf ein oder mehrere erforderliche Modelle konnte nicht zugegriffen werden.",
         "toastTitle": "Modellzugriff erforderlich"
       },
+      "model_compiler_error": {
+        "itemLabel": "{nodeName}",
+        "message": "Der Modellcompiler von ComfyUI ist bei diesem Durchlauf fehlgeschlagen. Starten Sie ComfyUI mit der Option --disable-comfy-compiler und führen Sie den Workflow erneut aus.",
+        "title": "Modellcompiler fehlgeschlagen",
+        "toastMessage": "Der Modellcompiler von ComfyUI ist bei diesem Durchlauf fehlgeschlagen. Starten Sie ComfyUI mit der Option --disable-comfy-compiler und führen Sie den Workflow erneut aus.",
+        "toastTitle": "Modellcompiler fehlgeschlagen"
+      },
       "model_download_failed": {
         "itemLabel": "{nodeName}",
         "message": "Ein Modell konnte nicht heruntergeladen werden. Versuchen Sie es erneut.",
         "title": "Modelldownload fehlgeschlagen",
         "toastMessage": "Ein Modell konnte nicht heruntergeladen werden. Versuchen Sie es erneut.",
         "toastTitle": "Modelldownload fehlgeschlagen"
+      },
+      "model_file_unreadable": {
+        "itemLabel": "{nodeName}",
+        "message": "Eine Modelldatei ist beschädigt oder wurde nur teilweise heruntergeladen. Löschen Sie sie und laden Sie sie erneut herunter.",
+        "title": "Modelldatei beschädigt",
+        "toastMessage": "Eine Modelldatei ist beschädigt oder wurde nur teilweise heruntergeladen. Löschen Sie sie und laden Sie sie erneut herunter.",
+        "toastTitle": "Modelldatei beschädigt"
+      },
+      "model_incompatible": {
+        "itemLabel": "{nodeName}",
+        "message": "Diese Modelldatei wurde geladen, hat aber den falschen Typ für diesen Node, oder diese Version von ComfyUI unterstützt sie nicht. Prüfen Sie den Modelltyp oder aktualisieren Sie ComfyUI und das Node-Paket.",
+        "title": "Modell wird nicht unterstützt",
+        "toastMessage": "Diese Modelldatei wurde geladen, hat aber den falschen Typ für diesen Node, oder diese Version von ComfyUI unterstützt sie nicht. Prüfen Sie den Modelltyp oder aktualisieren Sie ComfyUI und das Node-Paket.",
+        "toastTitle": "Modell wird nicht unterstützt"
+      },
+      "network_error": {
+        "itemLabel": "{nodeName}",
+        "message": "ComfyUI konnte einen Server über das Netzwerk nicht erreichen. Überprüfen Sie Ihre Verbindung und führen Sie den Workflow erneut aus.",
+        "title": "Netzwerkfehler",
+        "toastMessage": "ComfyUI konnte einen Server über das Netzwerk nicht erreichen. Überprüfen Sie Ihre Verbindung und führen Sie den Workflow erneut aus.",
+        "toastTitle": "Netzwerkfehler"
+      },
+      "node_code_error": {
+        "itemLabel": "{nodeName}",
+        "message": "In {nodeName} ist ein Fehler im eigenen Code aufgetreten. Aktualisieren Sie das Custom-Node-Paket des Nodes oder melden Sie den Fehler dem Autor.",
+        "title": "Node-Fehler",
+        "toastMessage": "In {nodeName} ist ein Fehler im eigenen Code aufgetreten. Aktualisieren Sie dessen Custom-Node-Paket oder melden Sie den Fehler dem Autor.",
+        "toastTitle": "Node-Fehler"
       },
       "out_of_memory": {
         "itemLabel": "{nodeName}",
@@ -2434,6 +2544,13 @@
         "toastMessage": "Die Anfrage ist fehlgeschlagen, bevor der Durchlauf abgeschlossen werden konnte. Versuchen Sie es erneut.",
         "toastTitle": "Anfrage fehlgeschlagen"
       },
+      "run_cancelled": {
+        "itemLabel": "{nodeName}",
+        "message": "Der Durchlauf wurde abgebrochen, bevor er abgeschlossen war.",
+        "title": "Durchlauf abgebrochen",
+        "toastMessage": "Der Durchlauf wurde abgebrochen, bevor er abgeschlossen war.",
+        "toastTitle": "Durchlauf abgebrochen"
+      },
       "run_ended_unexpectedly": {
         "itemLabel": "{nodeName}",
         "message": "Der Durchlauf wurde unerwartet beendet. Versuchen Sie es erneut.",
@@ -2447,6 +2564,13 @@
         "title": "Durchlauf konnte nicht gestartet werden",
         "toastMessage": "Der Durchlauf konnte nicht gestartet werden. Versuchen Sie es erneut.",
         "toastTitle": "Durchlauf konnte nicht gestartet werden"
+      },
+      "run_stopped_by_node": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} hat den Durchlauf absichtlich beendet, beispielsweise weil ein Batch abgeschlossen ist.",
+        "title": "Durchlauf durch einen Node beendet",
+        "toastMessage": "{nodeName} hat den Durchlauf absichtlich beendet, beispielsweise weil ein Batch abgeschlossen ist.",
+        "toastTitle": "Durchlauf durch einen Node beendet"
       },
       "server_busy": {
         "itemLabel": "{nodeName}",
@@ -2490,6 +2614,13 @@
         "title": "Abonnement-Upgrade erforderlich",
         "toastMessage": "Führen Sie ein Upgrade Ihres Abonnements durch, um diese privaten Modelle zu verwenden: {modelNames}.",
         "toastTitle": "Abonnement-Upgrade erforderlich"
+      },
+      "tensor_shape_mismatch": {
+        "itemLabel": "{nodeName}",
+        "message": "Zwei Teile dieses Workflows passen nicht zusammen, üblicherweise ein Modell, LoRA oder Text-Encoder aus einer anderen Modellfamilie. Prüfen Sie, ob alle zum Checkpoint passen.",
+        "title": "Modelle passen nicht zusammen",
+        "toastMessage": "Zwei Teile dieses Workflows passen nicht zusammen, meist ein Modell, LoRA oder Textencoder aus einer anderen Modellfamilie. Prüfen Sie, ob alle zum Checkpoint passen.",
+        "toastTitle": "Modelle stimmen nicht überein"
       },
       "timeout": {
         "itemLabel": "{nodeName}",
@@ -4096,6 +4227,7 @@
     "deletionUnsupported": "Assets sind aktiviert, aber der Server unterstützt das Löschen nicht",
     "failedToCreateNode": "Node konnte nicht erstellt werden",
     "failedToExportWorkflow": "Workflow konnte nicht exportiert werden",
+    "fileSetOnSelectedNode": "Datei im ausgewählten {nodeType}-Node gesetzt",
     "jobIdToast": {
       "copied": "Kopiert",
       "error": "Fehler",
@@ -4104,6 +4236,7 @@
     },
     "jobsDeleted": "{n} / {total} Jobs wurden gelöscht",
     "noJobIdFound": "Keine Job-ID für dieses Asset gefunden",
+    "noLoaderNodeSelected": "Wählen Sie zuerst einen {nodeType}-Node auf dem Canvas aus",
     "noWorkflowDataFound": "Keine Workflow-Daten in diesem Asset gefunden",
     "nodeAddedToWorkflow": "{nodeType}-Node zum Workflow hinzugefügt",
     "nodeTypeNotFound": "Node-Typ {nodeType} nicht gefunden",
@@ -4211,6 +4344,7 @@
     "File": "Datei",
     "Fit Group To Contents": "Gruppe an Inhalt anpassen",
     "Focus Mode": "Fokusmodus",
+    "Focus start screen search": "Suche auf dem Startbildschirm fokussieren",
     "Group Selected Nodes": "Ausgewählte Nodes gruppieren",
     "Help": "Hilfe",
     "Help Center": "Hilfe-Center",
@@ -4345,6 +4479,42 @@
       "findAndDownload": "Agent bitten, es zu finden und herunterzuladen",
       "findSimilar": "Agent bitten, ein ähnliches Modell zu finden"
     }
+  },
+  "newTabStart": {
+    "addNodeHint": "Doppelklicken Sie irgendwo, um einen Node hinzuzufügen",
+    "askAgent": "Agent fragen",
+    "askAgentHint": "Beschreiben Sie, was Sie erstellen möchten",
+    "askTheAgentAbout": "Agenten nach „{query}“ fragen",
+    "audioGeneration": "Audiogenerierung",
+    "clearSearch": "Suche löschen",
+    "downloadSize": "{size} Download",
+    "editedAgo": "Bearbeitet {time}",
+    "emptyWorkflow": "Leerer Workflow",
+    "finding": "Suche läuft…",
+    "imageGeneration": "Bildgenerierung",
+    "justNow": "gerade eben",
+    "noMatches": "Keine Treffer",
+    "noMatchesAskAgent": "Keine Treffer. Sie können stattdessen den Agenten fragen.",
+    "openFile": "Datei öffnen",
+    "openFileHint": "Einen Workflow aus einer .json-Datei, einem Bild oder Video laden",
+    "openInTab": "Öffnen",
+    "partner": "Partner",
+    "popularTemplates": "Beliebte Vorlagen",
+    "recent": "Zuletzt verwendet",
+    "resultCount": "{count} Ergebnis | {count} Ergebnisse",
+    "resultCountOrAskAgent": "{count} Ergebnis oder Agenten fragen | {count} Ergebnisse oder Agenten fragen",
+    "results": "Workflows und Vorlagen",
+    "screenLabel": "Startbildschirm",
+    "searchLabel": "Workflows und Vorlagen suchen",
+    "searchPlaceholder": "Workflows und Vorlagen suchen",
+    "seeAll": "Alle anzeigen",
+    "sizeGigabytes": "{size} GB",
+    "sizeMegabytes": "{size} MB",
+    "startFromScratch": "Von Grund auf beginnen",
+    "templates": "Vorlagen",
+    "templatesHint": "Fertige Workflows durchsuchen",
+    "threeDGeneration": "3D-Generierung",
+    "videoGeneration": "Videogenerierung"
   },
   "nightly": {
     "badge": {
@@ -4585,7 +4755,9 @@
     "replaceFailed": "Nodes konnten nicht ersetzt werden",
     "replaceNode": "Node ersetzen",
     "replaceSelected": "Ausgewählte ersetzen ({count})",
+    "replaceSelectedWithCoreEquivalents": "Geeignete Auswahl durch Core-Nodes ersetzen",
     "replaceWarning": "Dadurch wird der Workflow dauerhaft geändert. Speichern Sie im Zweifel zuerst eine Kopie.",
+    "replaceWithCoreEquivalent": "Durch Core-Äquivalent ersetzen",
     "replaceable": "Ersetzbar",
     "replaced": "Ersetzt",
     "replacedAllNodes": "{count} Node-Typ(en) ersetzt",
@@ -5082,7 +5254,7 @@
       "namePlaceholder": "Ohne Titel",
       "runOn": "Ausführen auf",
       "runOnOwn": "Nur auf eigenen Rechnern",
-      "runOnShared": "Comfy cloud",
+      "runOnShared": "Comfy Cloud",
       "untitledDefault": "Ohne Titel {number}",
       "workspace": "Workspace"
     },
@@ -5103,10 +5275,9 @@
     "members": {
       "clearSearch": "Suche löschen",
       "invite": "Einladen",
-      "inviteRole": "Rolle für eingeladene Mitglieder",
       "noMatches": "Keine passenden Mitglieder",
       "owner": "Inhaber",
-      "ownersSeeOutputs": "Workspace-Inhaber können die Ausgaben der Mitglieder sehen",
+      "ownersSeeOutputs": "Workspace-Besitzer können die Ausgaben der Mitglieder sehen.",
       "remove": "{name} entfernen",
       "roleFor": "Rolle für {name}",
       "roles": {
@@ -6713,6 +6884,7 @@
     "loadingMore": "Weitere Vorlagen werden geladen...",
     "modelFilter": "Modellfilter",
     "modelsSelected": "{count} Modelle",
+    "moreTags": "+{count} weitere: {tags}",
     "noResults": "Keine Vorlagen gefunden",
     "noResultsAskAgent": "Versuchen Sie andere Begriffe oder {askAgent}",
     "noResultsHint": "Passen Sie Ihre Suche oder Filter an",

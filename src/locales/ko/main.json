@@ -927,6 +927,38 @@
     "uploadingModel": "모델 가져오는 중...",
     "useDisabledNoProvider": "이 모델 유형은 아직 지원되지 않습니다"
   },
+  "assetDetails": {
+    "asNewNode": "새 {nodeType} 노드로",
+    "assetDetails": "에셋 세부 정보",
+    "controls": "컨트롤",
+    "copyFileName": "파일 이름 복사",
+    "createdOn": "{date}에 생성됨",
+    "details": "세부 정보",
+    "duration": "재생 시간",
+    "fileFacts": "파일 정보",
+    "filmstrip": "이 목록의 에셋",
+    "fit": "맞춤",
+    "fps": "{fps} fps",
+    "frameRate": "프레임 레이트",
+    "frames": "프레임",
+    "insertIntoWorkflow": "워크플로에 삽입",
+    "intoSelectedNode": "선택한 노드에",
+    "kind": {
+      "audio": "오디오",
+      "file": "파일",
+      "image": "이미지",
+      "model": "3D 모델",
+      "text": "텍스트",
+      "video": "비디오"
+    },
+    "loadMoreLookFurther": "에셋 더 찾기",
+    "loadMoreRetry": "에셋을 더 불러올 수 없습니다. 다시 시도하세요",
+    "loadingMore": "에셋 더 불러오는 중",
+    "openAsWorkflow": "워크플로로 열기",
+    "savedIn": "저장 위치",
+    "zoom": "확대/축소",
+    "zoomLevel": "확대/축소: {level}"
+  },
   "auth": {
     "accountChanged": {
       "detail": "다른 탭 또는 Comfy 사이트에서 {email} 계정으로 로그인하여 이 페이지가 재설정되었습니다.",
@@ -1616,6 +1648,7 @@
     "Add Group For Selected Nodes": "선택한 노드 그룹 추가",
     "Add Node": "노드 추가",
     "Add Subgraph to Library": "서브그래프를 라이브러리에 추가",
+    "Advanced Node Search": "고급 노드 검색",
     "Align Selected To": "선택 항목 정렬",
     "Bottom": "아래",
     "Bypass": "실행 건너뛰기",
@@ -2329,6 +2362,13 @@
         "toastMessage": "이 요청은 콘텐츠 검열 시스템에 의해 차단되었습니다. 프롬프트나 입력값을 변경해보세요.",
         "toastTitle": "콘텐츠 차단됨"
       },
+      "disk_error": {
+        "itemLabel": "{nodeName}",
+        "message": "디스크 공간이 부족합니다. 공간을 확보한 후 다시 실행하세요.",
+        "title": "디스크 공간 부족",
+        "toastMessage": "디스크 공간이 부족합니다. 공간을 확보한 후 다시 실행하세요.",
+        "toastTitle": "디스크 공간 부족"
+      },
       "execution_failed": {
         "itemLabel": "{nodeName}",
         "message": "노드가 실행 중 오류를 발생시켰습니다.",
@@ -2336,12 +2376,26 @@
         "toastMessage": "이 노드는 실행 중 오류를 발생시켰습니다. 입력값을 확인하거나 다른 설정으로 시도해보세요.",
         "toastTitle": "{nodeName} 실패"
       },
+      "file_not_found": {
+        "itemLabel": "{nodeName}",
+        "message": "이번 실행에 필요한 파일을 찾을 수 없습니다. 파일 경로를 확인하거나 파일을 다시 선택하세요.",
+        "title": "파일을 찾을 수 없음",
+        "toastMessage": "이번 실행에 필요한 파일을 찾을 수 없습니다. 파일 경로를 확인하거나 파일을 다시 선택하세요.",
+        "toastTitle": "파일을 찾을 수 없음"
+      },
       "generation_stalled": {
         "itemLabel": "{nodeName}",
         "message": "이 워크플로우가 더 이상 진행되지 않습니다. 다시 실행해보세요.",
         "title": "생성 중단됨",
         "toastMessage": "이 워크플로우가 더 이상 진행되지 않습니다. 다시 실행해보세요.",
         "toastTitle": "생성 중단됨"
+      },
+      "gpu_error": {
+        "itemLabel": "{nodeName}",
+        "message": "그래픽 카드 또는 해당 드라이버에서 오류를 보고했습니다. GPU 드라이버를 업데이트하고 ComfyUI를 다시 시작한 후 다시 실행하세요.",
+        "title": "GPU 오류",
+        "toastMessage": "그래픽 카드 또는 해당 드라이버에서 오류를 보고했습니다. GPU 드라이버를 업데이트하고 ComfyUI를 다시 시작한 후 다시 실행하세요.",
+        "toastTitle": "GPU 오류"
       },
       "image_not_loaded": {
         "itemLabel": "{nodeName}",
@@ -2371,12 +2425,33 @@
         "toastMessage": "워크플로우 실행 전에 프롬프트를 입력하세요.",
         "toastTitle": "프롬프트가 비어 있음"
       },
+      "invalid_vae_input": {
+        "itemLabel": "{nodeName}",
+        "message": "VAE 입력이 없습니다. 이 체크포인트에는 VAE가 없습니다. VAE 로더로 VAE를 로드하고 연결하세요.",
+        "title": "잘못된 VAE 입력",
+        "toastMessage": "{nodeName}에 VAE 입력이 없습니다.",
+        "toastTitle": "잘못된 VAE 입력"
+      },
       "invalid_workflow_request": {
         "itemLabel": "{nodeName}",
         "message": "워크플로우 요청이 잘못되었습니다. 워크플로우를 확인하고 다시 시도하세요.",
         "title": "잘못된 워크플로우 요청",
         "toastMessage": "워크플로우 요청이 잘못되었습니다. 워크플로우를 확인하고 다시 시도하세요.",
         "toastTitle": "잘못된 워크플로우 요청"
+      },
+      "missing_model": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName}에서 필요한 모델을 찾을 수 없습니다. 올바른 models 폴더에 모델을 다운로드한 후 다시 실행하세요.",
+        "title": "모델을 찾을 수 없음",
+        "toastMessage": "{nodeName}에서 필요한 모델을 찾을 수 없습니다. 올바른 models 폴더에 모델을 다운로드한 후 다시 실행하세요.",
+        "toastTitle": "모델을 찾을 수 없음"
+      },
+      "missing_python_package": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName}에 설치되지 않은 Python 패키지가 필요합니다. 커스텀 노드 팩의 요구 사항을 설치한 후 ComfyUI를 다시 시작하세요.",
+        "title": "Python 패키지 누락",
+        "toastMessage": "{nodeName}에 설치되지 않은 Python 패키지가 필요합니다.",
+        "toastTitle": "Python 패키지 누락"
       },
       "model_access_error": {
         "itemLabel": "{nodeName}",
@@ -2385,12 +2460,47 @@
         "toastMessage": "하나 이상의 필수 모델에 접근할 수 없습니다.",
         "toastTitle": "모델 접근 필요"
       },
+      "model_compiler_error": {
+        "itemLabel": "{nodeName}",
+        "message": "이번 실행에서 ComfyUI의 모델 컴파일러가 실패했습니다. --disable-comfy-compiler 옵션으로 ComfyUI를 시작한 후 다시 실행하세요.",
+        "title": "모델 컴파일러 실패",
+        "toastMessage": "이번 실행에서 ComfyUI의 모델 컴파일러가 실패했습니다. --disable-comfy-compiler 옵션으로 ComfyUI를 시작한 후 다시 실행하세요.",
+        "toastTitle": "모델 컴파일러 실패"
+      },
       "model_download_failed": {
         "itemLabel": "{nodeName}",
         "message": "모델을 다운로드할 수 없습니다. 다시 시도하세요.",
         "title": "모델 다운로드 실패",
         "toastMessage": "모델을 다운로드할 수 없습니다. 다시 시도하세요.",
         "toastTitle": "모델 다운로드 실패"
+      },
+      "model_file_unreadable": {
+        "itemLabel": "{nodeName}",
+        "message": "모델 파일이 손상되었거나 일부만 다운로드되었습니다. 삭제한 후 다시 다운로드하세요.",
+        "title": "모델 파일 손상",
+        "toastMessage": "모델 파일이 손상되었거나 일부만 다운로드되었습니다. 삭제한 후 다시 다운로드하세요.",
+        "toastTitle": "모델 파일 손상"
+      },
+      "model_incompatible": {
+        "itemLabel": "{nodeName}",
+        "message": "이 모델 파일은 로드되었지만 이 노드에 맞지 않는 유형이거나, 이 버전의 ComfyUI에서 지원되지 않습니다. 모델 유형을 확인하거나 ComfyUI 및 노드 팩을 업데이트하세요.",
+        "title": "지원되지 않는 모델",
+        "toastMessage": "이 모델 파일은 로드되었지만 이 노드에 맞지 않는 유형이거나, 이 버전의 ComfyUI에서 지원되지 않습니다. 모델 유형을 확인하거나 ComfyUI 및 노드 팩을 업데이트하세요.",
+        "toastTitle": "지원되지 않는 모델"
+      },
+      "network_error": {
+        "itemLabel": "{nodeName}",
+        "message": "ComfyUI가 네트워크를 통해 서버에 연결하지 못했습니다. 연결을 확인한 후 다시 실행하세요.",
+        "title": "네트워크 오류",
+        "toastMessage": "ComfyUI가 네트워크를 통해 서버에 연결하지 못했습니다. 연결을 확인한 후 다시 실행하세요.",
+        "toastTitle": "네트워크 오류"
+      },
+      "node_code_error": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName}의 자체 코드에서 버그가 발생했습니다. 노드의 커스텀 노드 팩을 업데이트하거나 작성자에게 오류를 보고하세요.",
+        "title": "노드 오류",
+        "toastMessage": "{nodeName}의 자체 코드에서 버그가 발생했습니다. 커스텀 노드 팩을 업데이트하거나 작성자에게 오류를 보고하세요.",
+        "toastTitle": "노드 오류"
       },
       "out_of_memory": {
         "itemLabel": "{nodeName}",
@@ -2434,6 +2544,13 @@
         "toastMessage": "실행이 완료되기 전에 요청이 실패했습니다. 다시 시도하세요.",
         "toastTitle": "요청 실패"
       },
+      "run_cancelled": {
+        "itemLabel": "{nodeName}",
+        "message": "실행이 완료되기 전에 취소되었습니다.",
+        "title": "실행 취소됨",
+        "toastMessage": "실행이 완료되기 전에 취소되었습니다.",
+        "toastTitle": "실행 취소됨"
+      },
       "run_ended_unexpectedly": {
         "itemLabel": "{nodeName}",
         "message": "실행이 예기치 않게 종료되었습니다. 다시 시도하세요.",
@@ -2447,6 +2564,13 @@
         "title": "실행 시작 실패",
         "toastMessage": "실행을 시작할 수 없습니다. 다시 시도하세요.",
         "toastTitle": "실행 시작 실패"
+      },
+      "run_stopped_by_node": {
+        "itemLabel": "{nodeName}",
+        "message": "예를 들어 배치가 완료된 경우처럼, {nodeName}이(가) 의도적으로 실행을 중지했습니다.",
+        "title": "노드에 의해 실행 중지됨",
+        "toastMessage": "예를 들어 배치가 완료된 경우처럼, {nodeName}이(가) 의도적으로 실행을 중지했습니다.",
+        "toastTitle": "노드에 의해 실행 중지됨"
       },
       "server_busy": {
         "itemLabel": "{nodeName}",
@@ -2490,6 +2614,13 @@
         "title": "구독 업그레이드 필요",
         "toastMessage": "이 프라이빗 모델을 사용하려면 구독을 업그레이드하세요: {modelNames}.",
         "toastTitle": "구독 업그레이드 필요"
+      },
+      "tensor_shape_mismatch": {
+        "itemLabel": "{nodeName}",
+        "message": "이 워크플로의 두 부분이 서로 맞지 않습니다. 보통 다른 모델 계열의 모델, LoRA 또는 텍스트 인코더를 함께 사용한 경우입니다. 모두 체크포인트와 일치하는지 확인하세요.",
+        "title": "모델이 일치하지 않습니다",
+        "toastMessage": "이 워크플로의 두 부분이 서로 맞지 않습니다. 일반적으로 서로 다른 모델 계열의 모델, LoRA 또는 텍스트 인코더가 원인입니다. 모두 체크포인트와 일치하는지 확인하세요.",
+        "toastTitle": "모델이 일치하지 않음"
       },
       "timeout": {
         "itemLabel": "{nodeName}",
@@ -4096,6 +4227,7 @@
     "deletionUnsupported": "에셋이 활성화되어 있지만 서버가 삭제를 지원하지 않습니다",
     "failedToCreateNode": "노드 생성에 실패했습니다",
     "failedToExportWorkflow": "워크플로우 내보내기에 실패했습니다",
+    "fileSetOnSelectedNode": "선택한 {nodeType} 노드에 파일이 설정됨",
     "jobIdToast": {
       "copied": "복사됨",
       "error": "오류",
@@ -4104,6 +4236,7 @@
     },
     "jobsDeleted": "작업 {n} / {total}개가 삭제되었습니다",
     "noJobIdFound": "이 에셋에 대한 작업 ID를 찾을 수 없습니다",
+    "noLoaderNodeSelected": "먼저 캔버스에서 {nodeType} 노드 하나를 선택하세요",
     "noWorkflowDataFound": "이 에셋에서 워크플로우 데이터를 찾을 수 없습니다",
     "nodeAddedToWorkflow": "{nodeType} 노드가 워크플로우에 추가되었습니다",
     "nodeTypeNotFound": "{nodeType} 노드 유형을 찾을 수 없습니다",
@@ -4211,6 +4344,7 @@
     "File": "파일",
     "Fit Group To Contents": "그룹을 내용에 맞게 조정",
     "Focus Mode": "집중 모드",
+    "Focus start screen search": "시작 화면 검색에 포커스",
     "Group Selected Nodes": "선택한 노드 그룹화",
     "Help": "도움말",
     "Help Center": "도움말 센터",
@@ -4345,6 +4479,42 @@
       "findAndDownload": "Agent에게 찾아서 다운로드해 달라고 요청",
       "findSimilar": "Agent에게 유사한 모델을 찾아 달라고 요청"
     }
+  },
+  "newTabStart": {
+    "addNodeHint": "아무 곳이나 더블 클릭하여 노드 추가",
+    "askAgent": "에이전트에게 물어보기",
+    "askAgentHint": "만들고 싶은 것을 설명하세요",
+    "askTheAgentAbout": "에이전트에게 “{query}” 질문하기",
+    "audioGeneration": "오디오 생성",
+    "clearSearch": "검색 지우기",
+    "downloadSize": "{size} 다운로드",
+    "editedAgo": "{time}에 편집됨",
+    "emptyWorkflow": "빈 워크플로",
+    "finding": "찾는 중…",
+    "imageGeneration": "이미지 생성",
+    "justNow": "방금 전",
+    "noMatches": "일치하는 항목 없음",
+    "noMatchesAskAgent": "일치하는 항목이 없습니다. 대신 에이전트에게 질문할 수 있습니다.",
+    "openFile": "파일 열기",
+    "openFileHint": ".json, 이미지 또는 동영상에서 워크플로 불러오기",
+    "openInTab": "열기",
+    "partner": "파트너",
+    "popularTemplates": "인기 템플릿",
+    "recent": "최근 항목",
+    "resultCount": "결과 {count}개 | 결과 {count}개",
+    "resultCountOrAskAgent": "결과 {count}개 또는 에이전트에게 질문하기 | 결과 {count}개 또는 에이전트에게 질문하기",
+    "results": "워크플로 및 템플릿",
+    "screenLabel": "시작 화면",
+    "searchLabel": "워크플로 및 템플릿 검색",
+    "searchPlaceholder": "워크플로 및 템플릿 검색",
+    "seeAll": "모두 보기",
+    "sizeGigabytes": "{size} GB",
+    "sizeMegabytes": "{size} MB",
+    "startFromScratch": "새로 시작",
+    "templates": "템플릿",
+    "templatesHint": "미리 만들어진 워크플로 찾아보기",
+    "threeDGeneration": "3D 생성",
+    "videoGeneration": "비디오 생성"
   },
   "nightly": {
     "badge": {
@@ -4585,7 +4755,9 @@
     "replaceFailed": "노드 교체 실패",
     "replaceNode": "노드 교체",
     "replaceSelected": "선택한 항목 교체 ({count})",
+    "replaceSelectedWithCoreEquivalents": "교체 가능한 선택 항목을 코어 노드로 교체",
     "replaceWarning": "이 작업은 워크플로를 영구적으로 수정합니다. 확실하지 않으면 먼저 복사본을 저장하세요.",
+    "replaceWithCoreEquivalent": "코어 동등 노드로 교체",
     "replaceable": "교체 가능",
     "replaced": "교체됨",
     "replacedAllNodes": "{count}개 노드 유형 교체됨",
@@ -5082,7 +5254,7 @@
       "namePlaceholder": "제목 없음",
       "runOn": "실행 위치",
       "runOnOwn": "내 컴퓨터에서만",
-      "runOnShared": "Comfy 클라우드",
+      "runOnShared": "Comfy Cloud",
       "untitledDefault": "제목 없음 {number}",
       "workspace": "워크스페이스"
     },
@@ -5103,10 +5275,9 @@
     "members": {
       "clearSearch": "검색 지우기",
       "invite": "초대",
-      "inviteRole": "초대된 멤버의 역할",
       "noMatches": "일치하는 멤버 없음",
       "owner": "소유자",
-      "ownersSeeOutputs": "워크스페이스 소유자는 멤버의 출력을 볼 수 있습니다",
+      "ownersSeeOutputs": "워크스페이스 소유자는 멤버의 출력 결과를 볼 수 있습니다.",
       "remove": "{name} 제거",
       "roleFor": "{name}의 역할",
       "roles": {
@@ -6713,6 +6884,7 @@
     "loadingMore": "템플릿 더 불러오는 중...",
     "modelFilter": "모델 필터",
     "modelsSelected": "{count}개 모델",
+    "moreTags": "+{count}개 더: {tags}",
     "noResults": "템플릿을 찾을 수 없습니다",
     "noResultsAskAgent": "다른 단어를 사용하거나 {askAgent}",
     "noResultsHint": "검색 또는 필터를 조정해 보세요",

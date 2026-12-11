@@ -6910,6 +6910,148 @@
       }
     }
   },
+  "Flux31ImageToVideoNode": {
+    "description": "Anime une image avec FLUX 3.1 : elle devient l'image d'ouverture d'un clip avec audio synchronisé.",
+    "display_name": "Flux 3.1 Image vers vidéo",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "Rapport d'aspect de sortie. « auto » est choisi à partir du prompt et des éventuelles entrées."
+      },
+      "control_after_generate": {
+        "name": "contrôle après la génération"
+      },
+      "duration": {
+        "name": "duration",
+        "tooltip": "Durée du clip en secondes."
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "« quality » donne le meilleur résultat, en particulier avec des références ; « fast » renvoie le résultat plus rapidement et coûte moins par seconde."
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "La manière dont la scène doit se déplacer et sonner ; le prompt est interprété et développé avant la génération."
+      },
+      "resolution": {
+        "name": "resolution",
+        "tooltip": "Résolution de sortie. Les dimensions sont des multiples de 32 ; ainsi, le 720p en 16:9 correspond à 1280x704."
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "Tolérance de modération ; 0 est le niveau le plus strict."
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Graine déterminant si le nœud doit être réexécuté ; FLUX choisit sa propre graine, donc les résultats réels sont non déterministes, quelle que soit cette valeur."
+      },
+      "start_frame": {
+        "name": "start_frame",
+        "tooltip": "L'image d'ouverture du clip."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31ReferenceToVideoNode": {
+    "description": "Génère une vidéo avec audio synchronisé à partir de 1 à 8 références via FLUX 3.1 : les images apportent les sujets et les décors, un clip apporte son mouvement ou est modifié sur place, et l'audio devient la bande-son ou la voix. Faites-y référence dans le prompt sous les noms {'@'}Image1, {'@'}Video1 et {'@'}Audio1.",
+    "display_name": "Flux 3.1 Référence vers vidéo",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "Rapport d'aspect de sortie. « auto » est choisi à partir du prompt et des éventuelles entrées."
+      },
+      "audios": {
+        "name": "audios",
+        "tooltip": "Audio de référence d'une durée maximale de 60 secondes chacun, désigné par @Audio1, @Audio2, etc."
+      },
+      "control_after_generate": {
+        "name": "contrôle après la génération"
+      },
+      "duration": {
+        "name": "duration",
+        "tooltip": "Durée du clip en secondes."
+      },
+      "images": {
+        "name": "images",
+        "tooltip": "Images de référence, désignées dans le prompt par @Image1, @Image2, etc."
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "« quality » donne le meilleur résultat, en particulier avec des références ; « fast » renvoie le résultat plus rapidement et coûte moins par seconde."
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "Ce que le clip doit montrer et la manière dont il doit sonner, ainsi que le rôle de chaque référence ; désignez-les par @Image1, @Video1 et @Audio1. Pour modifier un clip, connectez-le comme vidéo et indiquez ce qui change et ce qui reste."
+      },
+      "resolution": {
+        "name": "resolution",
+        "tooltip": "Résolution de sortie. Les dimensions sont des multiples de 32 ; ainsi, le 720p en 16:9 correspond à 1280x704."
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "Tolérance de modération ; 0 est le niveau le plus strict."
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Graine permettant de déterminer si le nœud doit être réexécuté ; FLUX choisit sa propre graine, les résultats réels sont donc non déterministes quelle que soit cette valeur."
+      },
+      "videos": {
+        "name": "vidéos",
+        "tooltip": "Clips de référence, désignés par @Video1, @Video2, etc. Seules les 20 premières secondes de chacun sont utilisées."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31TextToVideoNode": {
+    "description": "Génère une vidéo avec audio synchronisé à partir d’une invite textuelle via FLUX 3.1.",
+    "display_name": "Flux 3.1 Texte en vidéo",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "Format d’image de sortie. « auto » est choisi à partir de l’invite et des éventuelles entrées."
+      },
+      "control_after_generate": {
+        "name": "contrôle après la génération"
+      },
+      "duration": {
+        "name": "durée",
+        "tooltip": "Durée du clip en secondes."
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "« quality » donne le meilleur résultat, en particulier avec des références ; « fast » renvoie un résultat plus tôt et coûte moins cher par seconde."
+      },
+      "prompt": {
+        "name": "invite",
+        "tooltip": "Ce que vous voulez, en langage naturel ; l’invite est interprétée et développée avant la génération. Décrivez séparément le son ambiant, la musique et les paroles pour obtenir un audio en couches."
+      },
+      "resolution": {
+        "name": "résolution",
+        "tooltip": "Résolution de sortie. Les dimensions sont des multiples de 32 ; ainsi, le 720p au format 16:9 est de 1280x704."
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "Tolérance de modération ; 0 est le niveau le plus strict."
+      },
+      "seed": {
+        "name": "graine",
+        "tooltip": "Graine permettant de déterminer si le nœud doit être réexécuté ; FLUX choisit sa propre graine, les résultats réels sont donc non déterministes quelle que soit cette valeur."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
   "Flux3ImageNode": {
     "description": "Génère une image avec FLUX 3 Image à partir d’un prompt, ou modifie et combine jusqu’à 10 images de référence. Référez-vous aux références dans le prompt comme image 1, image 2, et ainsi de suite.",
     "display_name": "FLUX 3 Image",
@@ -16384,6 +16526,45 @@
       }
     }
   },
+  "MeshyEditModelNode": {
+    "description": "Remodèle un modèle Meshy non texturé à partir d’une invite d’une phrase. Le résultat est un nouveau GLB haute densité non texturé.",
+    "display_name": "Meshy : Modifier le modèle",
+    "inputs": {
+      "control_after_generate": {
+        "name": "contrôle après la génération"
+      },
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "ID de tâche d’un modèle Meshy non texturé : Text to Model, Image to Model ou Multi-Image to Model avec la texture désactivée, ou une modification antérieure. Les modèles texturés, Smart Topology et basse densité sont refusés. Connectez soit cette entrée, soit model_3d."
+      },
+      "model_3d": {
+        "name": "model_3d",
+        "tooltip": "Un fichier GLB non texturé et étanche à modifier à la place d’un ID de tâche ; Meshy refuse les fichiers texturés et ceux comportant des trous. Connectez soit cette entrée, soit meshy_task_id."
+      },
+      "prompt": {
+        "name": "invite",
+        "tooltip": "Une phrase décrivant un changement de forme : ajoutez, supprimez, agrandissez ou remodelez une partie. L’ensemble du modèle peut changer. Pour la couleur ou le matériau, utilisez Texture Model."
+      },
+      "reference_images": {
+        "name": "reference_images",
+        "tooltip": "Jusqu’à 5 images montrant l’apparence que devrait avoir la modification."
+      },
+      "seed": {
+        "name": "graine",
+        "tooltip": "Non envoyé à Meshy. Modifiez-la pour relancer la modification avec les mêmes entrées."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "meshy_task_id",
+        "tooltip": null
+      },
+      "1": {
+        "name": "GLB",
+        "tooltip": "GLB haute densité non texturé. Texture Model l’accepte tel quel ; il dépasse la limite de rigging, donc Rig Model le refuse."
+      }
+    }
+  },
   "MeshyImageToModelNode": {
     "display_name": "Meshy : Image vers modèle",
     "inputs": {
@@ -16719,6 +16900,10 @@
     "description": "Fournit un personnage riggé dans des formats standards. L’auto-rigging n’est actuellement pas adapté aux maillages non texturés, aux assets non humanoïdes ou aux assets humanoïdes avec une structure de membres et de corps peu claire.",
     "display_name": "Meshy : Rig du modèle",
     "inputs": {
+      "animation_type": {
+        "name": "animation_type",
+        "tooltip": "biped pour un humanoïde, quadruped pour un animal à quatre pattes. Rigging Check indique lequel convient."
+      },
       "height_meters": {
         "name": "hauteur_mètres",
         "tooltip": "La hauteur approximative du modèle de personnage en mètres. Cela aide à l’échelle et à la précision du rigging."
@@ -16747,6 +16932,34 @@
       "3": {
         "name": "FBX",
         "tooltip": null
+      }
+    }
+  },
+  "MeshyRiggingCheckNode": {
+    "description": "Demande à Meshy si un modèle finalisé peut être riggé et animé, et quel type d’animation convient, avant d’exécuter Rig Model.",
+    "display_name": "Meshy : Vérification du rigging",
+    "inputs": {
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "ID de tâche d’un modèle Meshy finalisé : sortie de Text to Model, Image to Model, Multi-Image to Model, Texture Model ou Edit Model."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "riggable",
+        "tooltip": null
+      },
+      "1": {
+        "name": "animable",
+        "tooltip": "Indique si Animate Model peut animer le modèle une fois qu’il a été riggé."
+      },
+      "2": {
+        "name": "animation_type",
+        "tooltip": "biped, quadruped ou autre. Définissez animation_type sur quadruped dans Rig Model lorsqu’il l’indique."
+      },
+      "3": {
+        "name": "raisons",
+        "tooltip": "Pourquoi le modèle ne peut pas être riggé ou animé, une raison par ligne. Vide lorsqu’il le peut."
       }
     }
   },

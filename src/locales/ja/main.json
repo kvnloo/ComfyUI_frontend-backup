@@ -927,6 +927,38 @@
     "uploadingModel": "モデルをインポート中...",
     "useDisabledNoProvider": "このモデルタイプはまだサポートされていません"
   },
+  "assetDetails": {
+    "asNewNode": "新しい{nodeType}ノードとして",
+    "assetDetails": "アセットの詳細",
+    "controls": "コントロール",
+    "copyFileName": "ファイル名をコピー",
+    "createdOn": "作成日: {date}",
+    "details": "詳細",
+    "duration": "長さ",
+    "fileFacts": "ファイル情報",
+    "filmstrip": "このリスト内のアセット",
+    "fit": "フィット",
+    "fps": "{fps} fps",
+    "frameRate": "フレームレート",
+    "frames": "フレーム",
+    "insertIntoWorkflow": "ワークフローに挿入",
+    "intoSelectedNode": "選択したノードに",
+    "kind": {
+      "audio": "オーディオ",
+      "file": "ファイル",
+      "image": "画像",
+      "model": "3Dモデル",
+      "text": "テキスト",
+      "video": "動画"
+    },
+    "loadMoreLookFurther": "さらにアセットを探す",
+    "loadMoreRetry": "追加のアセットを読み込めませんでした。もう一度お試しください",
+    "loadingMore": "さらにアセットを読み込み中",
+    "openAsWorkflow": "ワークフローとして開く",
+    "savedIn": "保存先",
+    "zoom": "ズーム",
+    "zoomLevel": "ズーム: {level}"
+  },
   "auth": {
     "accountChanged": {
       "detail": "別のタブまたはComfyサイトで{email}としてサインインしたため、このページはリセットされました。",
@@ -1616,6 +1648,7 @@
     "Add Group For Selected Nodes": "選択したノードのグループを追加",
     "Add Node": "ノードを追加",
     "Add Subgraph to Library": "サブグラフをライブラリに追加",
+    "Advanced Node Search": "高度なノード検索",
     "Align Selected To": "選択項目を揃える",
     "Bottom": "下",
     "Bypass": "バイパス",
@@ -2329,6 +2362,13 @@
         "toastMessage": "このリクエストはコンテンツモデレーションシステムによってブロックされました。プロンプトや入力内容を変更してお試しください。",
         "toastTitle": "コンテンツがブロックされました"
       },
+      "disk_error": {
+        "itemLabel": "{nodeName}",
+        "message": "ディスク容量が不足しています。空き容量を確保してから、もう一度実行してください。",
+        "title": "ディスク容量が不足しています",
+        "toastMessage": "ディスク容量が不足しています。空き容量を確保してから、もう一度実行してください。",
+        "toastTitle": "ディスク容量が不足しています"
+      },
       "execution_failed": {
         "itemLabel": "{nodeName}",
         "message": "ノードの実行中にエラーが発生しました。",
@@ -2336,12 +2376,26 @@
         "toastMessage": "このノードの実行中にエラーが発生しました。入力内容を確認するか、別の設定をお試しください。",
         "toastTitle": "{nodeName} の実行に失敗しました"
       },
+      "file_not_found": {
+        "itemLabel": "{nodeName}",
+        "message": "今回の実行に必要なファイルが見つかりませんでした。ファイルパスを確認するか、ファイルを再度選択してください。",
+        "title": "ファイルが見つかりません",
+        "toastMessage": "この実行に必要なファイルが見つかりません。ファイルパスを確認するか、もう一度ファイルを選択してください。",
+        "toastTitle": "ファイルが見つかりません"
+      },
       "generation_stalled": {
         "itemLabel": "{nodeName}",
         "message": "このワークフローの進行が止まりました。再度実行してください。",
         "title": "生成が停止しました",
         "toastMessage": "このワークフローの進行が止まりました。再度実行してください。",
         "toastTitle": "生成が停止しました"
+      },
+      "gpu_error": {
+        "itemLabel": "{nodeName}",
+        "message": "グラフィックカードまたはそのドライバーからエラーが報告されました。GPUドライバーを更新し、ComfyUIを再起動してから再度実行してください。",
+        "title": "GPUエラー",
+        "toastMessage": "グラフィックカードまたはそのドライバーからエラーが報告されました。GPUドライバーを更新し、ComfyUIを再起動してから再度実行してください。",
+        "toastTitle": "GPUエラー"
       },
       "image_not_loaded": {
         "itemLabel": "{nodeName}",
@@ -2371,12 +2425,33 @@
         "toastMessage": "このワークフローを実行する前にプロンプトを入力してください。",
         "toastTitle": "プロンプトが空です"
       },
+      "invalid_vae_input": {
+        "itemLabel": "{nodeName}",
+        "message": "VAE入力がありません。このチェックポイントにはVAEがありません。VAEローダーで読み込み、接続してください。",
+        "title": "無効なVAE入力",
+        "toastMessage": "{nodeName} のVAE入力がありません。",
+        "toastTitle": "無効なVAE入力"
+      },
       "invalid_workflow_request": {
         "itemLabel": "{nodeName}",
         "message": "ワークフローリクエストが無効です。ワークフローを確認して再度お試しください。",
         "title": "無効なワークフローリクエスト",
         "toastMessage": "ワークフローリクエストが無効です。ワークフローを確認して再度お試しください。",
         "toastTitle": "無効なワークフローリクエスト"
+      },
+      "missing_model": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} が必要なモデルを見つけられませんでした。正しいmodelsフォルダーにモデルをダウンロードしてから、再度実行してください。",
+        "title": "モデルが見つかりません",
+        "toastMessage": "{nodeName} が必要なモデルを見つけられませんでした。正しいmodelsフォルダーにモデルをダウンロードしてから、再度実行してください。",
+        "toastTitle": "モデルが見つかりません"
+      },
+      "missing_python_package": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} には、インストールされていない Python パッケージが必要です。カスタムノードパックの要件をインストールしてから、ComfyUI を再起動してください。",
+        "title": "Python パッケージが見つかりません",
+        "toastMessage": "{nodeName} には、インストールされていない Python パッケージが必要です。",
+        "toastTitle": "Python パッケージが見つかりません"
       },
       "model_access_error": {
         "itemLabel": "{nodeName}",
@@ -2385,12 +2460,47 @@
         "toastMessage": "必要なモデルの一部にアクセスできませんでした。",
         "toastTitle": "モデルへのアクセスが必要です"
       },
+      "model_compiler_error": {
+        "itemLabel": "{nodeName}",
+        "message": "今回の実行でComfyUIのモデルコンパイラが失敗しました。--disable-comfy-compiler オプションを付けてComfyUIを起動し、再度実行してください。",
+        "title": "モデルコンパイラが失敗しました",
+        "toastMessage": "今回の実行でComfyUIのモデルコンパイラが失敗しました。--disable-comfy-compiler オプションを付けてComfyUIを起動し、再度実行してください。",
+        "toastTitle": "モデルコンパイラが失敗しました"
+      },
       "model_download_failed": {
         "itemLabel": "{nodeName}",
         "message": "モデルをダウンロードできませんでした。再度お試しください。",
         "title": "モデルのダウンロードに失敗しました",
         "toastMessage": "モデルをダウンロードできませんでした。再度お試しください。",
         "toastTitle": "モデルのダウンロードに失敗しました"
+      },
+      "model_file_unreadable": {
+        "itemLabel": "{nodeName}",
+        "message": "モデルファイルが破損しているか、ダウンロードが完了していません。削除して、もう一度ダウンロードしてください。",
+        "title": "モデルファイルが破損しています",
+        "toastMessage": "モデルファイルが破損しているか、ダウンロードが完了していません。削除して、もう一度ダウンロードしてください。",
+        "toastTitle": "モデルファイルが破損しています"
+      },
+      "model_incompatible": {
+        "itemLabel": "{nodeName}",
+        "message": "このモデルファイルは読み込まれましたが、このノードには種類が適していないか、このバージョンのComfyUIではサポートされていません。モデルの種類を確認するか、ComfyUIとノードパックを更新してください。",
+        "title": "モデルはサポートされていません",
+        "toastMessage": "このモデルファイルは読み込まれましたが、このノードには種類が適していないか、このバージョンのComfyUIではサポートされていません。モデルの種類を確認するか、ComfyUIとノードパックを更新してください。",
+        "toastTitle": "モデルはサポートされていません"
+      },
+      "network_error": {
+        "itemLabel": "{nodeName}",
+        "message": "ComfyUI はネットワーク経由でサーバーに接続できませんでした。接続を確認してから、もう一度実行してください。",
+        "title": "ネットワークエラー",
+        "toastMessage": "ComfyUI はネットワーク経由でサーバーに接続できませんでした。接続を確認してから、もう一度実行してください。",
+        "toastTitle": "ネットワークエラー"
+      },
+      "node_code_error": {
+        "itemLabel": "{nodeName}",
+        "message": "{nodeName} のコード内でバグが発生しました。ノードのカスタムノードパックを更新するか、作成者にエラーを報告してください。",
+        "title": "ノードエラー",
+        "toastMessage": "{nodeName} のコード内でバグが発生しました。カスタムノードパックを更新するか、作成者にエラーを報告してください。",
+        "toastTitle": "ノードエラー"
       },
       "out_of_memory": {
         "itemLabel": "{nodeName}",
@@ -2434,6 +2544,13 @@
         "toastMessage": "実行が完了する前にリクエストが失敗しました。再度お試しください。",
         "toastTitle": "リクエストに失敗しました"
       },
+      "run_cancelled": {
+        "itemLabel": "{nodeName}",
+        "message": "完了する前に実行がキャンセルされました。",
+        "title": "実行がキャンセルされました",
+        "toastMessage": "完了する前に実行がキャンセルされました。",
+        "toastTitle": "実行がキャンセルされました"
+      },
       "run_ended_unexpectedly": {
         "itemLabel": "{nodeName}",
         "message": "実行が予期せず終了しました。再度お試しください。",
@@ -2447,6 +2564,13 @@
         "title": "実行を開始できませんでした",
         "toastMessage": "実行を開始できませんでした。再度お試しください。",
         "toastTitle": "実行を開始できませんでした"
+      },
+      "run_stopped_by_node": {
+        "itemLabel": "{nodeName}",
+        "message": "たとえばバッチが完了したため、{nodeName} が意図的に実行を停止しました。",
+        "title": "ノードによって実行が停止されました",
+        "toastMessage": "たとえばバッチが完了したため、{nodeName} が意図的に実行を停止しました。",
+        "toastTitle": "ノードによって実行が停止されました"
       },
       "server_busy": {
         "itemLabel": "{nodeName}",
@@ -2490,6 +2614,13 @@
         "title": "サブスクリプションのアップグレードが必要です",
         "toastMessage": "これらのプライベートモデルを使用するにはサブスクリプションのアップグレードが必要です: {modelNames}。",
         "toastTitle": "サブスクリプションのアップグレードが必要です"
+      },
+      "tensor_shape_mismatch": {
+        "itemLabel": "{nodeName}",
+        "message": "このワークフローの2つの部分に互換性がありません。通常は、異なるモデルファミリーのモデル、LoRA、またはテキストエンコーダーが原因です。すべてがチェックポイントと一致していることを確認してください。",
+        "title": "モデルが一致しません",
+        "toastMessage": "このワークフローの2つの部分に互換性がありません。通常は、異なるモデルファミリーのモデル、LoRA、またはテキストエンコーダーが原因です。すべてがチェックポイントと一致していることを確認してください。",
+        "toastTitle": "モデルが一致しません"
       },
       "timeout": {
         "itemLabel": "{nodeName}",
@@ -4096,6 +4227,7 @@
     "deletionUnsupported": "アセットは有効ですが、サーバーは削除をサポートしていません",
     "failedToCreateNode": "ノードの作成に失敗しました",
     "failedToExportWorkflow": "ワークフローのエクスポートに失敗しました",
+    "fileSetOnSelectedNode": "選択した{nodeType}ノードにファイルを設定しました",
     "jobIdToast": {
       "copied": "コピーしました",
       "error": "エラー",
@@ -4104,6 +4236,7 @@
     },
     "jobsDeleted": "{n} / {total} 件のジョブを削除しました",
     "noJobIdFound": "このアセットにジョブIDが見つかりません",
+    "noLoaderNodeSelected": "まずキャンバス上で{nodeType}ノードを1つ選択してください",
     "noWorkflowDataFound": "このアセットにワークフローデータが見つかりません",
     "nodeAddedToWorkflow": "{nodeType}ノードがワークフローに追加されました",
     "nodeTypeNotFound": "ノードタイプ {nodeType} が見つかりません",
@@ -4211,6 +4344,7 @@
     "File": "ファイル",
     "Fit Group To Contents": "グループを内容に合わせる",
     "Focus Mode": "フォーカスモード",
+    "Focus start screen search": "スタート画面の検索にフォーカス",
     "Group Selected Nodes": "選択したノードをグループ化",
     "Help": "ヘルプ",
     "Help Center": "ヘルプセンター",
@@ -4345,6 +4479,42 @@
       "findAndDownload": "エージェントに検索してダウンロードを依頼",
       "findSimilar": "エージェントに類似のモデルを探すよう依頼"
     }
+  },
+  "newTabStart": {
+    "addNodeHint": "任意の場所をダブルクリックしてノードを追加",
+    "askAgent": "エージェントに質問",
+    "askAgentHint": "作成したいものを説明してください",
+    "askTheAgentAbout": "エージェントに「{query}」について尋ねる",
+    "audioGeneration": "音声生成",
+    "clearSearch": "検索をクリア",
+    "downloadSize": "{size} のダウンロード",
+    "editedAgo": "{time}に編集",
+    "emptyWorkflow": "空のワークフロー",
+    "finding": "検索中…",
+    "imageGeneration": "画像生成",
+    "justNow": "たった今",
+    "noMatches": "一致するものはありません",
+    "noMatchesAskAgent": "一致するものはありません。代わりにエージェントに質問できます。",
+    "openFile": "ファイルを開く",
+    "openFileHint": ".json、画像、または動画からワークフローを読み込む",
+    "openInTab": "開く",
+    "partner": "パートナー",
+    "popularTemplates": "人気のテンプレート",
+    "recent": "最近使用した項目",
+    "resultCount": "{count} 件の結果 | {count} 件の結果",
+    "resultCountOrAskAgent": "{count} 件の結果、またはエージェントに質問 | {count} 件の結果、またはエージェントに質問",
+    "results": "ワークフローとテンプレート",
+    "screenLabel": "スタート画面",
+    "searchLabel": "ワークフローとテンプレートを検索",
+    "searchPlaceholder": "ワークフローとテンプレートを検索",
+    "seeAll": "すべて表示",
+    "sizeGigabytes": "{size} GB",
+    "sizeMegabytes": "{size} MB",
+    "startFromScratch": "ゼロから始める",
+    "templates": "テンプレート",
+    "templatesHint": "既製のワークフローを閲覧",
+    "threeDGeneration": "3D生成",
+    "videoGeneration": "動画生成"
   },
   "nightly": {
     "badge": {
@@ -4585,7 +4755,9 @@
     "replaceFailed": "ノードの置き換えに失敗しました",
     "replaceNode": "ノードを置き換える",
     "replaceSelected": "選択したものを置き換え ({count})",
+    "replaceSelectedWithCoreEquivalents": "対象の選択項目をコアノードに置換",
     "replaceWarning": "この操作はワークフローを永久に変更します。心配な場合は、先にコピーを保存してください。",
+    "replaceWithCoreEquivalent": "コア相当ノードに置換",
     "replaceable": "置き換え可能",
     "replaced": "置き換え済み",
     "replacedAllNodes": "{count} 種類のノードを置き換えました",
@@ -5082,7 +5254,7 @@
       "namePlaceholder": "無題",
       "runOn": "実行環境",
       "runOnOwn": "自分のマシンのみ",
-      "runOnShared": "Comfy cloud",
+      "runOnShared": "Comfy Cloud",
       "untitledDefault": "無題 {number}",
       "workspace": "ワークスペース"
     },
@@ -5103,10 +5275,9 @@
     "members": {
       "clearSearch": "検索をクリア",
       "invite": "招待",
-      "inviteRole": "招待するメンバーの役割",
       "noMatches": "一致するメンバーはいません",
       "owner": "オーナー",
-      "ownersSeeOutputs": "ワークスペースオーナーはメンバーの出力を閲覧できます",
+      "ownersSeeOutputs": "ワークスペースの所有者はメンバーの出力を閲覧できます。",
       "remove": "{name}を削除",
       "roleFor": "{name}の役割",
       "roles": {
@@ -6713,6 +6884,7 @@
     "loadingMore": "さらにテンプレートを読み込み中...",
     "modelFilter": "モデルフィルター",
     "modelsSelected": "{count}件のモデル",
+    "moreTags": "+{count} 件: {tags}",
     "noResults": "テンプレートが見つかりません",
     "noResultsAskAgent": "別の語句を試すか、{askAgent}",
     "noResultsHint": "検索条件やフィルターを調整してみてください",
