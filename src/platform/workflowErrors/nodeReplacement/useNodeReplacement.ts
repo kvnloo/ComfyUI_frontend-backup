@@ -263,7 +263,9 @@ function generateDefaultMapping(
     }
   }
 
-  const oldWidgetIds = (newNode.widgets ?? []).map((w) => w.name)
+  const oldWidgetIds = (newNode.widgets ?? [])
+    .filter((w) => w.serialize !== false)
+    .map((w) => w.name)
   for (const widget of newNode.widgets ?? []) {
     if (!oldInputNames.has(widget.name)) {
       inputMapping.push({ old_id: widget.name, new_id: widget.name })

@@ -1136,6 +1136,44 @@ describe('useNodeReplacement', () => {
       }
     )
 
+    it('keeps positional values aligned past a widget that is not serialized', () => {
+      const placeholder = createPlaceholderNode(1, 'OldPreview')
+      Object.assign(placeholder.last_serialization ?? {}, {
+        widgets_values: [1.5, 42]
+      })
+      const graph = createMockGraph([placeholder])
+      placeholder.graph = graph
+      Object.assign(app, { rootGraph: graph })
+      vi.mocked(collectAllNodes).mockReturnValue([placeholder])
+      const newNode = createNewNode(
+        [],
+        [],
+        [
+          { name: 'preview', value: 'fresh' },
+          { name: 'scale', value: 1 },
+          { name: 'seed', value: 0 }
+        ]
+      )
+      Object.assign(newNode.widgets?.[0] ?? {}, { serialize: false })
+      vi.mocked(LiteGraph.createNode).mockReturnValue(newNode)
+
+      useNodeReplacement().replaceNodesInPlace([
+        makeMissingNodeType('OldPreview', {
+          new_node_id: 'NewPreview',
+          old_node_id: 'OldPreview',
+          old_widget_ids: null,
+          input_mapping: null,
+          output_mapping: null
+        })
+      ])
+
+      expect(newNode.widgets?.map((widget) => widget.value)).toEqual([
+        'fresh',
+        1.5,
+        42
+      ])
+    })
+
     it('lets the later mapping win when two mappings target one widget', () => {
       const placeholder = createPlaceholderNode(1, 'OldScaler')
       placeholder.last_serialization!.widgets_values = ['saved']
