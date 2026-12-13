@@ -58,6 +58,81 @@
       }
     }
   },
+  "AceMusicFlashGenerateABC": {
+    "description": "生成 ABC 樂譜及 YAML 計畫。兩者皆可編輯，或連接至「生成音樂」。",
+    "display_name": "ACE Music Flash 生成 ABC",
+    "inputs": {
+      "abc_penalty_window": {
+        "name": "abc_penalty_window",
+        "tooltip": "檢查重複的最近權杖數量。設為零可停用懲罰。"
+      },
+      "abc_repetition_penalty": {
+        "name": "abc_repetition_penalty"
+      },
+      "abc_temperature": {
+        "name": "abc_temperature"
+      },
+      "abc_top_k": {
+        "name": "abc_top_k"
+      },
+      "abc_top_p": {
+        "name": "abc_top_p"
+      },
+      "caption": {
+        "name": "說明文字"
+      },
+      "clip": {
+        "name": "clip"
+      },
+      "control_after_generate": {
+        "name": "生成後控制"
+      },
+      "duration": {
+        "name": "持續時間"
+      },
+      "loop_depth": {
+        "name": "loop_depth",
+        "tooltip": "每個生成權杖通過語言模型共享層的次數。"
+      },
+      "lyrics": {
+        "name": "歌詞"
+      },
+      "max_abc_tokens": {
+        "name": "max_abc_tokens"
+      },
+      "plan_mode": {
+        "name": "plan_mode"
+      },
+      "plan_mode_plan_penalty_window": {
+        "name": "plan_penalty_window"
+      },
+      "plan_mode_plan_repetition_penalty": {
+        "name": "plan_repetition_penalty"
+      },
+      "plan_mode_plan_temperature": {
+        "name": "plan_temperature"
+      },
+      "plan_mode_plan_top_k": {
+        "name": "plan_top_k"
+      },
+      "plan_mode_plan_top_p": {
+        "name": "plan_top_p"
+      },
+      "seed": {
+        "name": "種子"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "ABC",
+        "tooltip": null
+      },
+      "1": {
+        "name": "計畫",
+        "tooltip": null
+      }
+    }
+  },
   "AddLayer": {
     "display_name": "新增圖層",
     "inputs": {
@@ -6029,6 +6104,22 @@
       }
     }
   },
+  "EmptyAceMusicFlashLatentAudio": {
+    "display_name": "空白 ACE Music Flash 潛空間音訊",
+    "inputs": {
+      "batch_size": {
+        "name": "batch_size"
+      },
+      "seconds": {
+        "name": "秒數"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
   "EmptyAceStep1_5LatentAudio": {
     "display_name": "Empty Ace Step 1.5 Latent Audio",
     "inputs": {
@@ -6902,6 +6993,148 @@
       "seed": {
         "name": "種子",
         "tooltip": "種子可控制節點是否應重新執行；無論種子為何，結果皆不具決定性。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31ImageToVideoNode": {
+    "description": "使用 FLUX 3.1 讓圖像動起來：它會成為帶有同步音訊之片段的開場影格。",
+    "display_name": "Flux 3.1 圖像轉影片",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "輸出長寬比。'auto' 會依提示詞及任何輸入自動選擇。"
+      },
+      "control_after_generate": {
+        "name": "生成後控制"
+      },
+      "duration": {
+        "name": "持續時間",
+        "tooltip": "片段長度（秒）。"
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "'quality' 可提供最佳結果，尤其是在使用參考資料時；'fast' 會更快完成，且每秒成本較低。"
+      },
+      "prompt": {
+        "name": "提示詞",
+        "tooltip": "場景應如何移動與發出聲音；提示詞會在生成前經過解讀與擴充。"
+      },
+      "resolution": {
+        "name": "解析度",
+        "tooltip": "輸出解析度。尺寸為 32 的倍數，因此 16:9 的 720p 為 1280x704。"
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "審核容忍度，0 為最嚴格。"
+      },
+      "seed": {
+        "name": "種子",
+        "tooltip": "用於判斷節點是否應重新執行的種子；FLUX 會自行選擇種子，因此無論此值為何，實際結果皆不具決定性。"
+      },
+      "start_frame": {
+        "name": "start_frame",
+        "tooltip": "片段的開場影格。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31ReferenceToVideoNode": {
+    "description": "透過 FLUX 3.1，根據 1 至 8 個參考資料生成具有同步音訊的影片：圖片提供主體與場景，影片片段提供其動態或可直接在原片上編輯，音訊則成為配樂或人聲。在提示詞中將它們稱為 {'@'}Image1、{'@'}Video1 和 {'@'}Audio1。",
+    "display_name": "Flux 3.1 參考轉影片",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "輸出長寬比。「auto」會根據提示詞及任何輸入內容選擇。"
+      },
+      "audios": {
+        "name": "音訊",
+        "tooltip": "每段最長 60 秒的參考音訊，以 @Audio1、@Audio2 等方式指定。"
+      },
+      "control_after_generate": {
+        "name": "生成後控制"
+      },
+      "duration": {
+        "name": "持續時間",
+        "tooltip": "影片片段長度，以秒為單位。"
+      },
+      "images": {
+        "name": "圖片",
+        "tooltip": "參考圖片，在提示詞中以 @Image1、@Image2 等方式指定。"
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "「quality」可提供最佳結果，尤其是使用參考資料時；「fast」可更快返回結果，且每秒成本較低。"
+      },
+      "prompt": {
+        "name": "提示詞",
+        "tooltip": "影片片段應呈現的畫面與聲音，以及各參考資料的用途；請以 @Image1、@Video1 和 @Audio1 指定它們。若要編輯影片片段，請將其作為影片連接，並說明要變更與保留的內容。"
+      },
+      "resolution": {
+        "name": "解析度",
+        "tooltip": "輸出解析度。尺寸為 32 的倍數，因此 16:9 的 720p 為 1280x704。"
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "審核容忍度，0 為最嚴格。"
+      },
+      "seed": {
+        "name": "種子",
+        "tooltip": "用於判斷節點是否應重新執行的種子；FLUX 會自行選擇種子，因此無論此值為何，實際結果皆不具決定性。"
+      },
+      "videos": {
+        "name": "影片",
+        "tooltip": "參考影片片段，以 @Video1、@Video2 等方式指定。每個片段僅使用前 20 秒。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "Flux31TextToVideoNode": {
+    "description": "透過 FLUX 3.1 根據文字提示詞生成具有同步音訊的影片。",
+    "display_name": "Flux 3.1 文字轉影片",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "aspect_ratio",
+        "tooltip": "輸出長寬比。「auto」會根據提示詞及任何輸入內容選擇。"
+      },
+      "control_after_generate": {
+        "name": "生成後控制"
+      },
+      "duration": {
+        "name": "持續時間",
+        "tooltip": "影片片段長度，以秒為單位。"
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "「quality」可提供最佳結果，尤其是使用參考資料時；「fast」可更快返回結果，且每秒成本較低。"
+      },
+      "prompt": {
+        "name": "提示詞",
+        "tooltip": "以自然語言描述您想要的內容；提示詞會在生成前經過解讀與擴充。請分別描述環境音、音樂與語音，以建立分層音訊。"
+      },
+      "resolution": {
+        "name": "解析度",
+        "tooltip": "輸出解析度。尺寸為 32 的倍數，因此 16:9 的 720p 為 1280x704。"
+      },
+      "safety_tolerance": {
+        "name": "safety_tolerance",
+        "tooltip": "審核容許度，0 為最嚴格。"
+      },
+      "seed": {
+        "name": "種子",
+        "tooltip": "用於判斷節點是否應重新執行的種子；FLUX 會自行選擇種子，因此無論此值為何，實際結果皆不具決定性。"
       }
     },
     "outputs": {
@@ -16358,12 +16591,16 @@
     }
   },
   "MeshyAnimateModelNode": {
-    "description": "將特定動畫動作應用於先前已綁定骨架的角色。",
+    "description": "將動畫庫動畫或影片轉動作片段套用至先前已綁定骨架的角色。",
     "display_name": "Meshy：動畫模型",
     "inputs": {
       "action_id": {
         "name": "action_id",
         "tooltip": "請造訪 https://docs.meshy.ai/en/api/animation-library 以取得可用值列表。"
+      },
+      "motion_task_id": {
+        "name": "motion_task_id",
+        "tooltip": "用來取代 action_id 播放的影片轉動作片段。骨架必須為雙足。"
       },
       "rig_task_id": {
         "name": "rig_task_id"
@@ -16384,6 +16621,45 @@
       }
     }
   },
+  "MeshyEditModelNode": {
+    "description": "根據單句提示詞重新塑形未貼圖的 Meshy 模型。結果為新的未貼圖高面數 GLB。",
+    "display_name": "Meshy：編輯模型",
+    "inputs": {
+      "control_after_generate": {
+        "name": "生成後控制"
+      },
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "未貼圖 Meshy 模型的任務 ID：文字轉模型、圖片轉模型或多圖片轉模型（已關閉貼圖），或先前的編輯結果。已貼圖、智慧拓撲及低面數模型會被拒絕。請連接此輸入或 model_3d 其中之一。"
+      },
+      "model_3d": {
+        "name": "model_3d",
+        "tooltip": "用於編輯、取代任務 ID 的未貼圖封閉無孔 GLB 檔案；Meshy 會拒絕已貼圖檔案及有孔洞的檔案。請連接此輸入或 meshy_task_id 其中之一。"
+      },
+      "prompt": {
+        "name": "提示詞",
+        "tooltip": "以一句話描述形狀變更：新增、移除、放大或重新塑形某個部分。整個模型可能都會變更。如需變更顏色或材質，請使用紋理模型。"
+      },
+      "reference_images": {
+        "name": "reference_images",
+        "tooltip": "最多 5 張顯示變更結果應有外觀的圖片。"
+      },
+      "seed": {
+        "name": "種子",
+        "tooltip": "不會傳送至 Meshy。變更此值可用相同輸入再次執行編輯。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "meshy_task_id",
+        "tooltip": null
+      },
+      "1": {
+        "name": "GLB",
+        "tooltip": "未貼圖高面數 GLB。紋理模型可直接使用；其超出骨架綁定上限，因此骨架模型會拒絕它。"
+      }
+    }
+  },
   "MeshyImageToModelNode": {
     "display_name": "Meshy：圖片轉模型",
     "inputs": {
@@ -16394,7 +16670,8 @@
         "name": "image"
       },
       "model": {
-        "name": "model"
+        "name": "model",
+        "tooltip": "meshy-7 在 meshy-7.1 上執行。"
       },
       "pose_mode": {
         "name": "pose_mode",
@@ -16428,7 +16705,8 @@
         "name": "紋理解析度"
       },
       "symmetry_mode": {
-        "name": "symmetry_mode"
+        "name": "symmetry_mode",
+        "tooltip": "不會傳送至 Meshy。"
       },
       "ultra_mode": {
         "name": "超高模式",
@@ -16605,7 +16883,8 @@
         "name": "images"
       },
       "model": {
-        "name": "model"
+        "name": "model",
+        "tooltip": "meshy-7 在 meshy-7.1 上執行。"
       },
       "pose_mode": {
         "name": "pose_mode",
@@ -16639,7 +16918,8 @@
         "name": "紋理解析度"
       },
       "symmetry_mode": {
-        "name": "symmetry_mode"
+        "name": "symmetry_mode",
+        "tooltip": "不會傳送至 Meshy。"
       },
       "ultra_mode": {
         "name": "ultra_mode",
@@ -16681,7 +16961,8 @@
         "name": "meshy_task_id"
       },
       "model": {
-        "name": "model"
+        "name": "model",
+        "tooltip": "meshy-7 在 meshy-7.1 上執行。"
       },
       "texture_image": {
         "name": "texture_image",
@@ -16719,6 +17000,10 @@
     "description": "提供標準格式的骨架綁定角色。目前自動綁定不適用於無材質網格、非人形資產，或肢體結構不明確的人形資產。",
     "display_name": "Meshy：骨架綁定模型",
     "inputs": {
+      "animation_type": {
+        "name": "animation_type",
+        "tooltip": "人形使用 biped，四足動物使用 quadruped。骨架綁定檢查會告訴您適用哪一種。"
+      },
       "height_meters": {
         "name": "height_meters",
         "tooltip": "角色模型的約略高度（公尺）。有助於縮放與骨架綁定精度。"
@@ -16728,7 +17013,7 @@
       },
       "texture_image": {
         "name": "texture_image",
-        "tooltip": "模型 UV 展開後的基礎色彩貼圖。"
+        "tooltip": "不會傳送至 Meshy。"
       }
     },
     "outputs": {
@@ -16750,6 +17035,34 @@
       }
     }
   },
+  "MeshyRiggingCheckNode": {
+    "description": "在執行骨架模型前，詢問 Meshy 已完成的模型是否可綁定骨架並製作動畫，以及適合哪種動畫類型。",
+    "display_name": "Meshy：骨架綁定檢查",
+    "inputs": {
+      "meshy_task_id": {
+        "name": "meshy_task_id",
+        "tooltip": "已完成 Meshy 模型的任務 ID：文字轉模型、圖片轉模型、多圖片轉模型、紋理模型或編輯模型的輸出。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "可綁定骨架",
+        "tooltip": null
+      },
+      "1": {
+        "name": "可製作動畫",
+        "tooltip": "模型綁定骨架後，動畫模型是否能讓其製作動畫。"
+      },
+      "2": {
+        "name": "animation_type",
+        "tooltip": "biped、quadruped 或 other。若顯示為 quadruped，請將骨架模型上的 animation_type 設為 quadruped。"
+      },
+      "3": {
+        "name": "理由",
+        "tooltip": "模型無法進行骨架綁定或製作動畫的原因，每行一個理由。可以時為空白。"
+      }
+    }
+  },
   "MeshyTextToModelNode": {
     "display_name": "Meshy：文字生成模型",
     "inputs": {
@@ -16757,7 +17070,8 @@
         "name": "control after generate"
       },
       "model": {
-        "name": "model"
+        "name": "model",
+        "tooltip": "meshy-7 在 meshy-7.1 上執行。"
       },
       "pose_mode": {
         "name": "pose_mode",
@@ -16952,7 +17266,8 @@
         "name": "meshy_task_id"
       },
       "model": {
-        "name": "模型"
+        "name": "模型",
+        "tooltip": "所有選項皆使用 meshy-7 進行貼圖。"
       },
       "pbr": {
         "name": "PBR"
@@ -16981,6 +17296,25 @@
       },
       "3": {
         "name": "FBX",
+        "tooltip": null
+      }
+    }
+  },
+  "MeshyVideoToMotionNode": {
+    "description": "將一人的影片轉換為可供 Animate Model 使用的動作片段。拍攝一人且全身都位於畫面中，長度為 2 至 60 秒。",
+    "display_name": "Meshy：影片轉動作",
+    "inputs": {
+      "video": {
+        "name": "影片"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "motion_task_id",
+        "tooltip": null
+      },
+      "1": {
+        "name": "GLB",
         "tooltip": null
       }
     }
@@ -26152,6 +26486,34 @@
       }
     }
   },
+  "SampleAceMusicFlash": {
+    "display_name": "ACE Music Flash 採樣器",
+    "inputs": {
+      "conditioning": {
+        "name": "條件設定"
+      },
+      "control_after_generate": {
+        "name": "生成後控制"
+      },
+      "model": {
+        "name": "模型"
+      },
+      "sampler": {
+        "name": "採樣器"
+      },
+      "seed": {
+        "name": "種子"
+      },
+      "steps": {
+        "name": "步數"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
   "SamplerARVideo": {
     "display_name": "Sampler AR 視訊",
     "inputs": {
@@ -29039,6 +29401,102 @@
       },
       "3": {
         "name": "texture_image",
+        "tooltip": null
+      }
+    }
+  },
+  "TextEncodeAceMusicFlash": {
+    "description": "使用 ACE Music v1 Flash (https://acemusic.ai) 產生音樂權杖與條件設定。將秒數連接至空白 ACE Music Flash 潛在音訊。",
+    "display_name": "ACE Music Flash 產生音樂",
+    "inputs": {
+      "abc": {
+        "name": "abc",
+        "tooltip": "連接「產生 ABC」、貼上樂譜，或留空以產生不含樂譜的音樂。"
+      },
+      "abc_penalty_window": {
+        "name": "abc_懲罰視窗",
+        "tooltip": "檢查重複情況的最近權杖數量。設為零可停用懲罰。"
+      },
+      "abc_repetition_penalty": {
+        "name": "abc_重複懲罰"
+      },
+      "abc_temperature": {
+        "name": "abc_temperature"
+      },
+      "abc_top_k": {
+        "name": "abc_top_k"
+      },
+      "abc_top_p": {
+        "name": "abc_top_p"
+      },
+      "caption": {
+        "name": "描述文字"
+      },
+      "clip": {
+        "name": "clip"
+      },
+      "control_after_generate": {
+        "name": "生成後控制"
+      },
+      "duration": {
+        "name": "持續時間",
+        "tooltip": "最長持續時間（秒）。歌曲可能會更早結束。"
+      },
+      "loop_depth": {
+        "name": "迴圈深度",
+        "tooltip": "每個生成權杖通過語言模型共用層的次數。"
+      },
+      "lyrics": {
+        "name": "歌詞"
+      },
+      "music_penalty_window": {
+        "name": "music_penalty_window",
+        "tooltip": "檢查重複內容的最近權杖數量。零會停用懲罰。"
+      },
+      "music_repetition_penalty": {
+        "name": "music_repetition_penalty"
+      },
+      "music_temperature": {
+        "name": "music_temperature"
+      },
+      "music_top_k": {
+        "name": "music_top_k"
+      },
+      "music_top_p": {
+        "name": "music_top_p"
+      },
+      "plan_mode": {
+        "name": "plan_mode"
+      },
+      "plan_mode_plan_penalty_window": {
+        "name": "計畫_懲罰視窗"
+      },
+      "plan_mode_plan_repetition_penalty": {
+        "name": "計畫_重複懲罰"
+      },
+      "plan_mode_plan_temperature": {
+        "name": "計畫_溫度"
+      },
+      "plan_mode_plan_top_k": {
+        "name": "計畫_top_k"
+      },
+      "plan_mode_plan_top_p": {
+        "name": "計畫_top_p"
+      },
+      "seed": {
+        "name": "種子"
+      },
+      "use_abc": {
+        "name": "use_abc",
+        "tooltip": "若 ABC 輸入為空白，則在此產生樂譜。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      },
+      "1": {
+        "name": "秒",
         "tooltip": null
       }
     }

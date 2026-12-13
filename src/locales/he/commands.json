@@ -245,6 +245,9 @@
   "Comfy_NewBlankWorkflow": {
     "label": "תהליך עבודה ריק חדש"
   },
+  "Comfy_NewTabStart_FocusSearch": {
+    "label": "מקד את חיפוש מסך הפתיחה"
+  },
   "Comfy_Onboarding_Replay": {
     "label": "הפעל מחדש את תהליך ההיכרות"
   },
