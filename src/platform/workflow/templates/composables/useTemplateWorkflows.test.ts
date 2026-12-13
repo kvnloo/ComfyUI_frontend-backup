@@ -676,7 +676,7 @@ describe('useTemplateWorkflows', () => {
       true,
       true,
       'template1',
-      { openSource: 'template', initiator: 'user' },
+      { openSource: 'template', templateName: 'template1', initiator: 'user' },
     )
     expect(reportError).toHaveBeenCalledWith(expect.any(Error), {
       surface: 'graph',
@@ -1188,7 +1188,7 @@ describe('useTemplateWorkflows', () => {
         true,
         true,
         'video',
-        { openSource: 'template', initiator: 'user' },
+        { openSource: 'template', templateName: 'video', initiator: 'user' },
       )
     },
   )
@@ -1357,6 +1357,7 @@ describe('useTemplateWorkflows', () => {
     expect(api.fetchApi).not.toHaveBeenCalled()
     expect(app.loadGraphData).toHaveBeenCalledWith(graph, true, true, 'video', {
       openSource: 'template',
+      templateName: 'video',
       initiator: 'user',
     })
     await vi.waitFor(() =>
@@ -1407,7 +1408,7 @@ describe('useTemplateWorkflows', () => {
         true,
         true,
         expect.any(String),
-        { openSource: 'template', initiator: 'user' },
+        { openSource: 'template', templateName: 'video', initiator: 'user' },
       )
     },
   )
@@ -1451,7 +1452,7 @@ describe('useTemplateWorkflows', () => {
       true,
       true,
       expect.any(String),
-      { openSource: 'template', initiator: 'user' },
+      { openSource: 'template', templateName: 'video', initiator: 'user' },
     )
   })
 
@@ -1519,7 +1520,7 @@ describe('useTemplateWorkflows', () => {
         true,
         true,
         expect.any(String),
-        { openSource: 'template', initiator: 'user' },
+        { openSource: 'template', templateName: 'video', initiator: 'user' },
       )
       expect(fetch).toHaveBeenCalledTimes(1)
       expect(useToast().toasts).toEqual([])
@@ -1563,7 +1564,7 @@ describe('useTemplateWorkflows', () => {
         true,
         true,
         expect.any(String),
-        { openSource: 'template', initiator: 'user' },
+        { openSource: 'template', templateName: 'video', initiator: 'user' },
       )
       expect(fetch).toHaveBeenCalledTimes(1)
       expect(api.fetchApi).not.toHaveBeenCalled()
@@ -1617,7 +1618,7 @@ describe('useTemplateWorkflows', () => {
         true,
         true,
         expect.any(String),
-        { openSource: 'template', initiator: 'user' },
+        { openSource: 'template', templateName: 'video', initiator: 'user' },
       )
       expect(app.reloadNodeDefs).not.toHaveBeenCalled()
       expect(useDialogStore().closeDialog).toHaveBeenCalled()
@@ -1652,7 +1653,7 @@ describe('useTemplateWorkflows', () => {
       true,
       true,
       expect.any(String),
-      { openSource: 'template', initiator: 'user' },
+      { openSource: 'template', templateName: 'video', initiator: 'user' },
     )
     expect(fetch).toHaveBeenCalledTimes(1)
     expect(api.fetchApi).not.toHaveBeenCalled()
@@ -1690,7 +1691,7 @@ describe('useTemplateWorkflows', () => {
       true,
       true,
       expect.any(String),
-      { openSource: 'template', initiator: 'user' },
+      { openSource: 'template', templateName: 'video', initiator: 'user' },
     )
   })
 
