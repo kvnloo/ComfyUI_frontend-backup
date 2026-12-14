@@ -14,14 +14,19 @@ to click through a frontend change without running anything locally.
 Agreed by Luke, December 10, 2026. Where the earlier design report differs,
 these win.
 
-| Decision                             | Choice                                                                                                     |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| Who gets a preview                   | Same-repo PRs opened by anyone in the Comfy-Org org. Fork PRs never get one, staff forks included.         |
-| Draft PRs                            | Get previews.                                                                                              |
-| The full-environment `preview` label | Kept as is; not renamed (yet).                                                                             |
-| Preview domain                       | `fe.engcomfy.com`, hosts `pr-<N>.fe.engcomfy.com` (FRONT-5207, Dec 10, 2026). One variable per repository. |
-| Build                                | Static, test leg only, uploaded to `gs://comfy-cloud-frontend-assets-test/versions/preview-<PR>-<sha>/`.   |
-| Serving                              | testcloud nginx wildcard vhost `pr-<N>.fe.engcomfy.com`, behind Cloudflare Access.                         |
+| Decision                             | Choice                                                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Who gets a preview                   | Same-repo PRs by Comfy-Org members, once the gate App is set; until then, by anyone with write access. Never forks. |
+| Draft PRs                            | Get previews.                                                                                                       |
+| The full-environment `preview` label | Kept as is; not renamed (yet).                                                                                      |
+| Preview domain                       | `fe.engcomfy.com`, hosts `pr-<N>.fe.engcomfy.com` (FRONT-5207, Dec 10, 2026). One variable per repository.          |
+| Build                                | Static, test leg only, uploaded to `gs://comfy-cloud-frontend-assets-test/versions/preview-<PR>-<sha>/`.            |
+| Serving                              | testcloud nginx wildcard vhost `pr-<N>.fe.engcomfy.com`, behind Cloudflare Access.                                  |
+
+The gate admits Comfy-Org members only once its membership App is configured
+(`PREVIEW_GATE_APP_ID` and `PREVIEW_GATE_APP_PRIVATE_KEY`). Until then it
+admits anyone with write access to this repository. Bots pass only when listed
+in `PREVIEW_GATE_BOT_ALLOWLIST`, and Dependabot PRs never get a preview.
 
 The gate never uses `author_association`, `pull_request_target` or
 `workflow_run`. Most org members have private membership, so
@@ -38,6 +43,7 @@ A PR gets a preview when all of these hold:
 - its author and the person who pushed are both allowed by the gate:
   Comfy-Org members when the membership App is configured, otherwise people
   with write access, plus any bots in the allowlist;
+- neither the author nor the pusher is Dependabot;
 - previews are switched on (`PR_STATIC_PREVIEW_ENABLED`).
 
 To get a preview for work in a fork, push the branch to the main repository
@@ -66,6 +72,9 @@ and the badge tells you which one.
 ### When it goes away
 
 - **Close or merge the PR.** The preview's files are deleted within minutes.
+  A PR closed by a GitHub Actions workflow using `GITHUB_TOKEN` (such as the
+  retired-branch closers) sends no close event, so its preview waits for the
+  reconcile job.
 - **The reconcile job** (every 6 hours) deletes previews of PRs that are
   already closed, in case the close-time teardown was missed.
 - **The bucket lifecycle rule** deletes every preview build about 14 days
@@ -142,7 +151,7 @@ buckets.
 | ComfyUI_frontend | `PR_STATIC_PREVIEW_STATUS_SENDER`                     | variable                            | The only login whose `preview/static` status is trusted, `cloud-code-bot[bot]`.         |
 | ComfyUI_frontend | `PREVIEW_GATE_APP_ID`, `PREVIEW_GATE_APP_PRIVATE_KEY` | variable, secret                    | Optional org-membership check (`members:read`). Setting only one fails the gate closed. |
 | ComfyUI_frontend | `PREVIEW_GATE_BOT_ALLOWLIST`                          | variable                            | Bot logins that may get previews. Unset means none.                                     |
-| ComfyUI_frontend | `CLOUD_DISPATCH_TOKEN`                                | secret, `pr-preview` environment    | Sends the dispatches to cloud.                                                          |
+| ComfyUI_frontend | `CLOUD_DISPATCH_TOKEN`                                | secret, repository                  | Sends the build and both cleanup dispatches to cloud.                                   |
 | cloud            | `PREVIEW_DOMAIN`                                      | variable                            | `fe.engcomfy.com`, for the status.                                                      |
 | cloud            | `PREVIEW_UPLOAD_SA`, `PREVIEW_WIF_PROVIDER`           | variables, `pr-preview` environment | The upload service account and its provider.                                            |
 
@@ -165,7 +174,8 @@ The first enable and its full verification checklist are in the cloud runbook
 Work down the chain and stop at the first step that is wrong.
 
 1. **Was the PR eligible?** In the PR's checks, open the
-   `PR: Static Preview Dispatch` run. A skipped `gate` job means a fork. A gate summary of
+   `PR: Static Preview Dispatch` run. A skipped `gate` job means a fork, or a
+   Dependabot author or pusher. A gate summary of
    `denied` names the reason (author, pusher or bot). A skipped `dispatch` with
    an allowed gate means `PR_STATIC_PREVIEW_ENABLED` is not `true`.
 2. **Did cloud build it?**
