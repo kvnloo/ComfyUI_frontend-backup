@@ -41,6 +41,7 @@ export type UnpackedTargetInput =
       kind: 'subgraph'
       id: UUID
     }
+  | { kind: 'name'; name: string }
   | { kind: 'unresolved' }
 
 function inputSlotMarker(
@@ -219,29 +220,29 @@ function configuredInputSlots(
   return configuredSlots
 }
 
-function holdsCentreOf(container: Bounds, box: Bounds): boolean {
-  const centreX = box.x + box.width / 2
-  const centreY = box.y + box.height / 2
+function holdsCenterOf(container: Bounds, box: Bounds): boolean {
+  const centerX = box.x + box.width / 2
+  const centerY = box.y + box.height / 2
   return (
-    centreX >= container.x &&
-    centreX < container.x + container.width &&
-    centreY >= container.y &&
-    centreY < container.y + container.height
+    centerX >= container.x &&
+    centerX < container.x + container.width &&
+    centerY >= container.y &&
+    centerY < container.y + container.height
   )
 }
 
-/** The groups holding the subgraph node's centre; its unpacked contents may stay inside them. */
+/** The groups holding the subgraph node's center; its unpacked contents may stay inside them. */
 export function groupsFraming(
   graph: LGraph,
   subgraphNode: SubgraphNode
 ): LGraphGroup[] {
   const host = nodeBox(subgraphNode)
   return graph.groups.filter((group) =>
-    holdsCentreOf(positionableBox(group), host)
+    holdsCenterOf(positionableBox(group), host)
   )
 }
 
-/** The translation that centres the subgraph's contents on its node. */
+/** The translation that centers the subgraph's contents on its node. */
 export function unpackedContentOffset(subgraphNode: SubgraphNode): Point {
   const { nodes, reroutes, groups } = subgraphNode.subgraph
   const hull = createBounds(
@@ -409,7 +410,10 @@ export function captureUnpackedTargetInput(
     ? targetNode.inputs[targetSlotIndex]?._subgraphSlot?.id
     : undefined
   if (input) return { kind: 'input', input, subgraphInputId: id }
-  return id ? { kind: 'subgraph', id } : { kind: 'unresolved' }
+  if (id) return { kind: 'subgraph', id }
+  const { name } = targetSlot
+  const sameName = targetNode.inputs.filter((slot) => slot.name === name)
+  return sameName.length === 1 ? { kind: 'name', name } : { kind: 'unresolved' }
 }
 
 export function resolveUnpackedTargetInput(
@@ -419,6 +423,11 @@ export function resolveUnpackedTargetInput(
 ) {
   if (!targetInput) return fallbackSlot
   if (targetInput.kind === 'unresolved') return -1
+  if (targetInput.kind === 'name') {
+    return targetNode.inputs.findIndex(
+      (input) => input.name === targetInput.name
+    )
+  }
   if (targetInput.kind === 'input') {
     const index = targetNode.inputs.indexOf(targetInput.input)
     if (index !== -1) return index

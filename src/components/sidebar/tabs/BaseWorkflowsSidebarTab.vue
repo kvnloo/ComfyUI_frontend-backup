@@ -157,7 +157,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { createTermMatcher } from '@/base/common/termSearch'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import NoResultsPlaceholder from '@comfyorg/design-system/common/NoResultsPlaceholder'
@@ -185,6 +186,7 @@ import {
 import { currentProjectId } from '@/platform/remote/ingest/selectedProject'
 import { useProjectDialogs } from '@/platform/workspace/projects/useProjectDialogs'
 import { useProjectsStore } from '@/platform/workspace/projects/projectsStore'
+import { useProjectPermissions } from '@/platform/workspace/projects/useProjectPermissions'
 import { getProjectWorkflowMeta } from '@/platform/workspace/projects/projectWorkflowRegistry'
 import { formatProjectWorkflowError } from '@/platform/workspace/projects/projectWorkflowsApi'
 import { mirrorNameOf } from '@/platform/workspace/projects/workflowCopyApi'
@@ -221,12 +223,12 @@ const workflowTabsPosition = computed(() =>
 const searchBoxRef = ref()
 
 const searchQuery = ref('')
-const isSearching = computed(() => searchQuery.value.length > 0)
+const isSearching = computed(() => searchQuery.value.trim().length > 0)
 const filteredWorkflows = computed(() => {
-  if (searchQuery.value.length === 0) return []
-  const lowerQuery = searchQuery.value.toLocaleLowerCase()
+  const matches = createTermMatcher(searchQuery.value)
+  if (!matches) return []
   return applyFilter(workflowStore.workflows).filter((workflow) =>
-    workflow.path.toLocaleLowerCase().includes(lowerQuery)
+    matches([workflow.path])
   )
 })
 useSearchQueryTracking('apps', searchQuery, filteredWorkflows)
@@ -234,10 +236,7 @@ const filteredRoot = computed<TreeNode<ComfyWorkflow>>(() => {
   return buildWorkflowTree(filteredWorkflows.value)
 })
 const handleSearch = async (query: string) => {
-  if (query.length === 0) {
-    expandedKeys.value = {}
-    return
-  }
+  if (query.trim().length === 0) return
   await nextTick()
   expandNode(filteredRoot.value)
 }
@@ -248,6 +247,9 @@ const workspaceStore = useWorkspaceStore()
 const { toastErrorHandler } = useErrorHandling()
 const expandedKeys = ref<Record<string, boolean>>({})
 const { expandNode, toggleNodeOnEvent } = useTreeExpansion(expandedKeys)
+watch(isSearching, (searching) => {
+  if (!searching) expandedKeys.value = {}
+})
 const dummyExpandedKeys = ref<Record<string, boolean>>({})
 
 const handleCloseWorkflow = async (workflow?: ComfyWorkflow) => {
@@ -313,6 +315,7 @@ function workflowContextMenuItems(workflow: ComfyWorkflow): MenuItem[] {
   const duplicate: MenuItem = {
     label: t('g.duplicate'),
     icon: 'icon-[lucide--file-output]',
+    visible: () => canDuplicateWorkflow(workflow),
     command: () =>
       workflowService.duplicateWorkflow(workflow, { initiator: 'user' })
   }
@@ -330,6 +333,7 @@ function workflowContextMenuItems(workflow: ComfyWorkflow): MenuItem[] {
 }
 
 const projectsStore = useProjectsStore()
+const { canWriteWorkflow, canDuplicateWorkflow } = useProjectPermissions()
 const { showCopyToProjectDialog } = useProjectDialogs()
 
 function copyToProjectItem(workflow: ComfyWorkflow): MenuItem | undefined {
@@ -359,17 +363,19 @@ function workflowLeafActions(
 ): Partial<TreeExplorerNode<ComfyWorkflow>> {
   const actions: Partial<TreeExplorerNode<ComfyWorkflow>> = {
     contextMenuItems: () => workflowContextMenuItems(workflow),
-    draggable: true,
-    handleRename: async (newName: string) => {
+    draggable: true
+  }
+  if (canWriteWorkflow(workflow)) {
+    actions.handleRename = async (newName: string) => {
       await workflowService.renameWorkflow(
         workflow,
         renamedWorkflowPath(workflow, type, newName)
       )
     }
-  }
-  if (!workflow.isTemporary) {
-    actions.handleDelete = async () => {
-      await workflowService.deleteWorkflow(workflow)
+    if (!workflow.isTemporary) {
+      actions.handleDelete = async () => {
+        await workflowService.deleteWorkflow(workflow)
+      }
     }
   }
   return actions
