@@ -23,6 +23,7 @@ import { useProjectSelectionEffects } from '@/platform/workspace/projects/usePro
 import { useTeamWorkspaceStore } from '@/platform/workspace/stores/teamWorkspaceStore'
 import { api } from '@/scripts/api'
 import { useExecutionStore } from '@/stores/executionStore'
+import { useJobPreviewStore } from '@/stores/jobPreviewStore'
 
 vi.mock(import('@/composables/useFeatureFlags'))
 
@@ -60,6 +61,18 @@ describe('useProjectSelectionEffects', () => {
     expect(useWorkflowStore().syncWorkflows).toHaveBeenCalledOnce()
     expect(useAssetsStore().invalidateAll).toHaveBeenCalledOnce()
     expect(useQueueStore().update).toHaveBeenCalledOnce()
+  })
+
+  it('clears a preview-only job when the socket switches projects', async () => {
+    const previews = useJobPreviewStore()
+    previews.setPreviewUrl('preview-only', 'blob:previous-project')
+    expect(previews.previewScope('preview-only')).toBeDefined()
+
+    useProjectsStore().select('proj-studio')
+    await nextTick()
+
+    expect(previews.previewsByPromptId).toEqual({})
+    expect(previews.previewScope('preview-only')).toBeUndefined()
   })
 
   it("drops the previous project's run progress on switch and follows the new project's run", async () => {

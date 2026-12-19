@@ -6,14 +6,14 @@ import type {
 } from '@/platform/workflow/management/stores/comfyWorkflow'
 import { fromPartial } from '@total-typescript/shoehorn'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { nextTick } from 'vue'
+import { markRaw, nextTick } from 'vue'
 
 import { useAppMode } from '@/composables/useAppMode'
 import { useTelemetry } from '@comfyorg/telemetry'
 import { reportError } from '@comfyorg/telemetry/reportError'
 import { app } from '@/scripts/app'
 import { api } from '@/scripts/api'
-import '@/scripts/changeTracker'
+import { ChangeTracker } from '@/scripts/changeTracker'
 import { defaultGraph } from '@/scripts/defaultGraph'
 import { MAX_PROGRESS_JOBS, useExecutionStore } from '@/stores/executionStore'
 import { useExecutionErrorStore } from '@/stores/executionErrorStore'
@@ -1000,6 +1000,7 @@ describe('useExecutionStore - background workflow error routing', () => {
     ({
       path,
       filename: path.split('/').pop(),
+      instanceId: crypto.randomUUID(),
       graph: graph ?? null,
       ...(activeId && { activeState: { id: activeId } }),
       ...(initialId && { initialState: { id: initialId } })
@@ -1266,6 +1267,76 @@ describe('useExecutionStore - background workflow error routing', () => {
     expect(executionErrorOf(graphAId)).toBeNull()
     expect(executionErrorOf(graphBId)?.prompt_id).toBe('job-b')
   })
+
+  it('attributes a late failure after the queue mapping has been retired', () => {
+    store.registerJobWorkflowIdMapping('job-b', graphBId)
+    store.pruneInactiveJobWorkflowIds(new Set())
+    expect(store.registeredWorkflowId('job-b')).toBeUndefined()
+
+    api.dispatchCustomEvent('execution_start', {
+      prompt_id: 'job-b',
+      workflow_id: graphBId,
+      timestamp: 0
+    })
+    fireExecutionError('job-b')
+
+    expect(executionErrorOf(graphAId)).toBeNull()
+    expect(executionErrorOf(graphBId)?.prompt_id).toBe('job-b')
+  })
+
+  it('does not reassign a closed retired owner when a delayed queue snapshot restores its mapping', () => {
+    store.registerJobWorkflowIdMapping('job-b', graphBId)
+    store.pruneInactiveJobWorkflowIds(new Set())
+    const duplicate = makeWorkflow('/workflows/duplicate.json', graphBId)
+    Object.assign(useWorkflowStore(), {
+      openWorkflows: [workflowA, duplicate]
+    })
+    store.registerJobWorkflowIdMapping('job-b', graphBId)
+    fireExecutionError('job-b')
+
+    expect(executionErrorOf(graphAId)).toBeNull()
+    expect(executionErrorOf(graphBId)).toBeNull()
+  })
+
+  it('does not retain an owner for a different re-registered graph', () => {
+    store.registerJobWorkflowIdMapping('job-b', graphBId)
+    store.pruneInactiveJobWorkflowIds(new Set())
+    store.registerJobWorkflowIdMapping('job-b', graphAId)
+    fireExecutionError('job-b')
+
+    expect(executionErrorOf(graphAId)?.prompt_id).toBe('job-b')
+    expect(executionErrorOf(graphBId)).toBeNull()
+  })
+
+  it('attributes a WebSocket-only failure to a uniquely matching workflow', () => {
+    api.dispatchCustomEvent('execution_start', {
+      prompt_id: 'stamp-only',
+      workflow_id: graphAId,
+      timestamp: 0
+    })
+    fireExecutionError('stamp-only')
+    expect(executionErrorOf(graphAId)?.prompt_id).toBe('stamp-only')
+  })
+
+  it.for([false, true])(
+    'does not turn a retired ambiguous mapping into a new error owner (restored: %s)',
+    (restored) => {
+      const duplicate = makeWorkflow('/workflows/duplicate.json', graphBId)
+      Object.assign(useWorkflowStore(), {
+        openWorkflows: [workflowA, workflowB, duplicate]
+      })
+      store.registerJobWorkflowIdMapping('job-b', graphBId)
+      store.pruneInactiveJobWorkflowIds(new Set())
+      Object.assign(useWorkflowStore(), {
+        openWorkflows: [workflowA, duplicate]
+      })
+      if (restored) store.registerJobWorkflowIdMapping('job-b', graphBId)
+
+      fireExecutionError('job-b')
+
+      expect(executionErrorOf(graphBId)).toBeNull()
+    }
+  )
 
   it('resets the active job and flushes its buffered failure after mapping', () => {
     fireExecutionStart('job-b')
@@ -1598,6 +1669,64 @@ describe('session workflow paths on workflow rename', () => {
       'job-old': older.path,
       'job-new': 'workflows/saved.app.json'
     })
+  })
+
+  it('routes late errors to the renamed owner without reassigning a duplicate graph', async () => {
+    const graphId = '22222222-2222-4222-8222-222222222222'
+    const graph = { ...defaultGraph, id: graphId }
+    const renamed = useWorkflowStore().createTemporary('old.app.json', graph)
+    const other = useWorkflowStore().createTemporary('keep.app.json', graph)
+    renamed.changeTracker = markRaw(new ChangeTracker(renamed, graph))
+    other.changeTracker = markRaw(new ChangeTracker(other, graph))
+    Object.assign(useWorkflowStore(), { openWorkflows: [renamed] })
+
+    // Queue-only ownership must be resolved while the graph owner is unique.
+    store.registerJobWorkflowIdMapping('job-queue', graphId)
+    store.pruneInactiveJobWorkflowIds(new Set())
+    Object.assign(useWorkflowStore(), { openWorkflows: [renamed, other] })
+    store.ensureSessionWorkflowPath('job-other', other.path, other.instanceId)
+    store.registerJobWorkflowIdMapping('job-other', graphId)
+    store.pruneInactiveJobWorkflowIds(new Set())
+
+    const otherId = '33333333-3333-4333-8333-333333333333'
+    const live = new LGraph()
+    live.id = graphId
+    const copy = new LGraph()
+    copy.id = otherId
+    renamed.adoptGraph(live)
+    other.adoptGraph(copy)
+    await renameWorkflow(renamed, 'workflows/new.app.json')
+    const errorStore = useExecutionErrorStore()
+    const fail = (id: string) =>
+      apiEvents.dispatchEvent(
+        new CustomEvent('execution_error', {
+          detail: {
+            prompt_id: id,
+            node_id: '1',
+            node_type: 'TestNode',
+            exception_message: 'boom',
+            exception_type: 'RuntimeError',
+            traceback: []
+          }
+        })
+      )
+
+    store.bindExecutionEvents()
+    try {
+      fail('job-queue')
+      expect(
+        errorStore.executionErrorFor(toRootGraphId(graphId))?.prompt_id
+      ).toBe('job-queue')
+      fail('job-other')
+      expect(
+        errorStore.executionErrorFor(toRootGraphId(graphId))?.prompt_id
+      ).toBe('job-queue')
+      expect(
+        errorStore.executionErrorFor(toRootGraphId(otherId))?.prompt_id
+      ).toBe('job-other')
+    } finally {
+      store.unbindExecutionEvents()
+    }
   })
 
   it('keeps the same map when no job belongs to the renamed workflow', async () => {
@@ -3580,6 +3709,23 @@ describe('useExecutionStore - storeJob and workflow path tracking', () => {
     expect(store.openWorkflowForJob('job-1')).toStrictEqual(workflow)
     expect(store.openWorkflowForJob('')).toBeUndefined()
     expect(store.openWorkflowForJob('job-2')).toBeUndefined()
+  })
+
+  it('releases inactive mappings and keeps locally tracked jobs across queue pages', () => {
+    store.queuedJobs['local'] = { nodes: {} }
+    store.registerJobWorkflowIdMapping('local', 'wf-1')
+    store.registerJobWorkflowIdMapping('visible', 'wf-2')
+    store.registerJobWorkflowIdMapping('finished', 'wf-3')
+    store.ensureSessionWorkflowPath('finished', '/history.json')
+
+    store.pruneInactiveJobWorkflowIds(new Set(['visible']))
+
+    expect(store.registeredWorkflowId('local')).toBe('wf-1')
+    expect(store.registeredWorkflowId('visible')).toBe('wf-2')
+    expect(store.registeredWorkflowId('finished')).toBeUndefined()
+    expect(store.jobIdToSessionWorkflowPath.get('finished')).toBe(
+      '/history.json'
+    )
   })
 
   it('ensureSessionWorkflowPath is idempotent and updates on change', () => {
