@@ -33,6 +33,7 @@ import { currentProjectId } from '@/platform/remote/ingest/selectedProject'
 import { useSettingStore } from '@/platform/settings/settingStore'
 import {
   bindCanvasTracker,
+  canCaptureCanvas,
   invalidateCanvasTracker,
   isCanvasCaptureBlocked,
   isCanvasOwner,
@@ -58,6 +59,11 @@ import {
   ComfyWorkflow,
   useWorkflowStore,
 } from '@/platform/workflow/management/stores/workflowStore'
+import { isWorkflowStorageTransitioning } from '@/platform/workflow/persistence/base/storageIO'
+import {
+  withWorkflowViewState,
+  workflowViewStateEqual,
+} from '@/platform/workflow/persistence/base/workflowViewState'
 import { createDraftEvictionPolicy } from '@/platform/workflow/persistence/draftEvictionPolicy'
 import { showDraftSaveFailedToast } from '@/platform/workflow/persistence/draftSaveFailureToast'
 import { useWorkflowDraftStoreV2 } from '@/platform/workflow/persistence/stores/workflowDraftStoreV2'
@@ -398,7 +404,12 @@ export const useWorkflowService = () => {
   const workflowDraftStore = useWorkflowDraftStoreV2()
 
   const persistActiveWorkflowDraft = (activeWorkflow: ComfyWorkflow) => {
-    if (!settingStore.get('Comfy.Workflow.Persist') || !activeWorkflow.path) {
+    if (
+      workflowDraftStore.isPersistencePaused() ||
+      isWorkflowStorageTransitioning() ||
+      !settingStore.get('Comfy.Workflow.Persist') ||
+      !activeWorkflow.path
+    ) {
       return
     }
 
@@ -409,24 +420,38 @@ export const useWorkflowService = () => {
     if (isUnrecoveredDraftPath(workflowDraftStore.getScope(), draftKey)) {
       return
     }
-    const savedState = activeWorkflow.changeTracker?.initialState
+    const savedState = activeWorkflow.initialState
+    const restoreView = settingStore.get('Comfy.EnableWorkflowViewRestore')
+    const draftState = withWorkflowViewState(
+      activeState,
+      activeWorkflow.changeTracker?.ds,
+      { enabled: restoreView },
+    )
     try {
       if (
         activeWorkflow.isPersisted &&
         !activeWorkflow.isModified &&
         savedState &&
-        ChangeTracker.graphEqual(savedState, activeState)
+        ChangeTracker.graphEqual(savedState, activeState) &&
+        (!restoreView ||
+          workflowViewStateEqual(savedState.extra?.ds, draftState.extra?.ds))
       ) {
-        workflowDraftStore.removeDraft(draftKey)
+        if (
+          !workflowDraftStore.removeDraft(draftKey) &&
+          workflowDraftStore.shouldNotifySaveFailure()
+        ) {
+          showDraftSaveFailedToast()
+        }
         return
       }
 
       const saved = workflowDraftStore.saveDraft(
         draftKey,
-        JSON.stringify(activeState),
+        JSON.stringify(draftState),
         {
           name: activeWorkflow.key,
           isTemporary: activeWorkflow.isTemporary,
+          isModified: activeWorkflow.isModified,
         },
         {
           minUpdatedAt: activeWorkflow.lastModified,
@@ -434,12 +459,16 @@ export const useWorkflowService = () => {
         },
       )
 
-      if (!saved) {
+      if (saved) {
+        workflowDraftStore.markSaveSucceeded()
+      } else if (workflowDraftStore.shouldNotifySaveFailure()) {
         showDraftSaveFailedToast()
       }
     } catch (err) {
       console.error('Failed to persist active workflow draft', err)
-      showDraftSaveFailedToast()
+      if (workflowDraftStore.shouldNotifySaveFailure()) {
+        showDraftSaveFailedToast()
+      }
     }
   }
 
@@ -729,7 +758,13 @@ export const useWorkflowService = () => {
           await workflowStore.saveWorkflow(workflow)
           return true
         }
-        await deleteWorkflow(existing, true)
+        const stillTarget = () => {
+          const current = workflowStore.getWorkflowByPath(expectedPath)
+          return current !== null && toRaw(current) === toRaw(existing)
+        }
+        if (!stillTarget() || existing.path !== expectedPath) return false
+        if (!(await deleteWorkflow(existing, true, { stillTarget })))
+          return false
       }
       if (!(await renameWorkflow(workflow, expectedPath))) {
         await workflowStore.saveWorkflow(workflow)
@@ -1431,9 +1466,10 @@ export const useWorkflowService = () => {
     if (activeWorkflow) {
       if (!isCanvasCaptureBlocked()) {
         const tracker = (activeWorkflow as ComfyWorkflow).changeTracker
-        if (tracker) {
+        if (tracker && canCaptureCanvas(tracker)) {
           tracker.deactivate()
-        } else {
+          persistActiveWorkflowDraft(activeWorkflow)
+        } else if (!tracker) {
           reportWorkflowStateAnomaly(
             'Active workflow has no change tracker before loading a new graph',
             'beforeLoadNewGraph',
@@ -1441,7 +1477,6 @@ export const useWorkflowService = () => {
             { isActive: true },
           )
         }
-        persistActiveWorkflowDraft(activeWorkflow)
         stashPendingWarnings(activeWorkflow)
 
         useNodeOutputStore().stashPreviewsForWorkflow(activeWorkflow.path)
