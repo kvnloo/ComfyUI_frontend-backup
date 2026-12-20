@@ -8287,6 +8287,10 @@ export type JobDetailResponse = {
    */
   can_delete?: boolean
   /**
+   * The saved workflow the job ran from, as checked at submit. Its fields are null when the job has no capture, the caller cannot read the saved workflow (same rule as `GET /api/workflows/{id}`), or the capture could not be read. Absent unless the request sets `include_capture=true`, and absent when lineage is off for the caller's workspace. `pin: verified` means the editor canvas submitted with the job matched `workflow_version_id`; it does not prove the executed API prompt was that version.
+   */
+  capture?: LineageCapture
+  /**
    * Job creation timestamp (Unix timestamp in milliseconds)
    */
   create_time: number
@@ -8436,7 +8440,9 @@ export type JobDetailResponse = {
    * UUID of the cloud workflow version this job is pinned to, if the
    * submission carried one (see PromptRequest's workflow_version_id).
    * Absent for jobs submitted without that association, including
-   * every job submitted through the public API v2 today.
+   * every job submitted through the public API v2 today. Set from the
+   * submission and never checked against the canvas: read
+   * `capture.pin` before treating this version as the canvas that ran.
    *
    */
   workflow_version_id?: string
@@ -10827,8 +10833,9 @@ export type PromptRequest = {
   /**
    * Path of the saved workflow file the editor ran, such as
    * `workflows/folder/name.json`, for a workflow outside any project.
-   * Reserved: the server will link the job to a saved workflow only after
-   * its own name and content checks. Currently ignored and never stored.
+   * Optional and advisory: the server links the job to a saved workflow
+   * only after its own name and content checks, and ignores it when
+   * `workflow_id` or `workflow_version_id` is sent. Never stored.
    *
    */
   workflow_path?: string
@@ -23228,6 +23235,10 @@ export type GetJobDetailData = {
      *
      */
     short_link?: 'ephemeral_tool_chain' | 'default'
+    /**
+     * Set `true` to receive `capture`. Omitted or `false`, `capture` is absent and the response costs nothing extra.
+     */
+    include_capture?: boolean
   }
   url: '/api/jobs/{job_id}'
 }

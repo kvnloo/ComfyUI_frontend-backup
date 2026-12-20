@@ -2658,9 +2658,12 @@ export const zCccStaffPermissions = z.object({
   display_name: z.string().max(200).optional(),
   updated_at: z.iso.datetime(),
   updated_by: z.string(),
-  version: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807',
-  }),
+  version: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807',
+    }),
 })
 
 export const zCccStagingMediaUse = z.object({
@@ -5479,6 +5482,7 @@ export const zJobDetailResponse = z.object({
   budget_hold: zJobBudgetHold.optional(),
   can_cancel: z.boolean().optional(),
   can_delete: z.boolean().optional(),
+  capture: zLineageCapture.optional(),
   create_time: z.coerce
     .bigint()
     .min(BigInt('-9223372036854775808'), {
@@ -9988,6 +9992,7 @@ export const zGetJobDetailPath = z.object({
 
 export const zGetJobDetailQuery = z.object({
   short_link: z.enum(['ephemeral_tool_chain', 'default']).optional(),
+  include_capture: z.boolean().optional().default(false),
 })
 
 /**
@@ -11288,9 +11293,12 @@ export const zGetCccPublicCacheAuthorityResponse = z.object({
 })
 
 export const zGetCccRevisionItemPath = z.object({
-  rev: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807',
-  }),
+  rev: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807',
+    }),
   uid: z.uuid(),
 })
 
