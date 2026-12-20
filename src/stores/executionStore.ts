@@ -978,9 +978,10 @@ export const useExecutionStore = defineStore('execution', () => {
   ) {
     if (!snapshot) return {}
     return {
-      ...(snapshot.workflow_name !== undefined && {
-        workflow_name: snapshot.workflow_name,
-      }),
+      ...(snapshot.is_template &&
+        snapshot.workflow_name !== undefined && {
+          workflow_name: snapshot.workflow_name,
+        }),
       is_template: snapshot.is_template,
       is_app: snapshot.is_app,
       is_app_mode: snapshot.is_app_mode,

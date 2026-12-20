@@ -438,12 +438,28 @@ export class HostTelemetrySink implements TelemetryProvider {
     this.lastTriggerSource = undefined
   }
 
+  private omitNonTemplateWorkflowName<
+    T extends { is_template?: boolean; workflow_name?: string },
+  >(metadata: T): T {
+    if (metadata.is_template === true || metadata.workflow_name === undefined) {
+      return metadata
+    }
+    const { workflow_name: _, ...rest } = metadata
+    return rest as T
+  }
+
   trackExecutionError(metadata: ExecutionErrorMetadata): void {
-    this.capture(TelemetryEvents.EXECUTION_ERROR, metadata)
+    this.capture(
+      TelemetryEvents.EXECUTION_ERROR,
+      this.omitNonTemplateWorkflowName(metadata),
+    )
   }
 
   trackExecutionSuccess(metadata: ExecutionSuccessMetadata): void {
-    this.capture(TelemetryEvents.EXECUTION_SUCCESS, metadata)
+    this.capture(
+      TelemetryEvents.EXECUTION_SUCCESS,
+      this.omitNonTemplateWorkflowName(metadata),
+    )
   }
 
   trackSharedWorkflowRun(metadata: SharedWorkflowRunMetadata): void {
@@ -751,10 +767,16 @@ export class HostTelemetrySink implements TelemetryProvider {
   }
 
   trackMissingModelsShown(metadata: MissingModelsShownMetadata): void {
-    this.capture(TelemetryEvents.MISSING_MODELS_SHOWN, metadata)
+    this.capture(
+      TelemetryEvents.MISSING_MODELS_SHOWN,
+      this.omitNonTemplateWorkflowName(metadata),
+    )
   }
 
   trackMissingModelsAction(metadata: MissingModelsActionMetadata): void {
-    this.capture(TelemetryEvents.MISSING_MODELS_ACTION_TAKEN, metadata)
+    this.capture(
+      TelemetryEvents.MISSING_MODELS_ACTION_TAKEN,
+      this.omitNonTemplateWorkflowName(metadata),
+    )
   }
 }

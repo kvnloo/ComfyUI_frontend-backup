@@ -964,16 +964,26 @@ export class PostHogTelemetryProvider implements TelemetryProvider {
     this.lastTriggerSource = undefined
   }
 
+  private omitNonTemplateWorkflowName<
+    T extends { is_template?: boolean; workflow_name?: string },
+  >(metadata: T): T {
+    if (metadata.is_template === true || metadata.workflow_name === undefined) {
+      return metadata
+    }
+    const { workflow_name: _, ...rest } = metadata
+    return rest as T
+  }
+
   trackExecutionError(metadata: ExecutionErrorMetadata): void {
     this.captureRaw(TelemetryEvents.EXECUTION_ERROR, {
-      ...metadata,
+      ...this.omitNonTemplateWorkflowName(metadata),
       event_source: EXECUTION_EVENT_SOURCE,
     })
   }
 
   trackExecutionSuccess(metadata: ExecutionSuccessMetadata): void {
     this.captureRaw(TelemetryEvents.EXECUTION_SUCCESS, {
-      ...metadata,
+      ...this.omitNonTemplateWorkflowName(metadata),
       event_source: EXECUTION_EVENT_SOURCE,
     })
   }
@@ -1329,10 +1339,16 @@ export class PostHogTelemetryProvider implements TelemetryProvider {
   }
 
   trackMissingModelsShown(metadata: MissingModelsShownMetadata): void {
-    this.trackEvent(TelemetryEvents.MISSING_MODELS_SHOWN, metadata)
+    this.trackEvent(
+      TelemetryEvents.MISSING_MODELS_SHOWN,
+      this.omitNonTemplateWorkflowName(metadata),
+    )
   }
 
   trackMissingModelsAction(metadata: MissingModelsActionMetadata): void {
-    this.trackEvent(TelemetryEvents.MISSING_MODELS_ACTION_TAKEN, metadata)
+    this.trackEvent(
+      TelemetryEvents.MISSING_MODELS_ACTION_TAKEN,
+      this.omitNonTemplateWorkflowName(metadata),
+    )
   }
 }

@@ -332,6 +332,78 @@ describe('HostTelemetrySink', () => {
     )
   })
 
+  it('omits non-template workflow_name on execution_success, execution_error, and missing-model events', () => {
+    const sink = new HostTelemetrySink()
+
+    sink.trackExecutionSuccess({
+      jobId: 'job-private-host-1',
+      workflow_name: 'private_client_workflow',
+      is_template: false,
+      is_app: false,
+      is_app_mode: false,
+    })
+    sink.trackExecutionError({
+      jobId: 'job-private-host-2',
+      nodeId: '4',
+      nodeType: 'KSampler',
+      error: 'OOM',
+      workflow_name: 'private_client_workflow',
+      is_template: false,
+    })
+    sink.trackMissingModelsShown({
+      surface: 'error_panel',
+      missing_model_count: 1,
+      downloadable_count: 1,
+      gated_count: 0,
+      is_template: false,
+      workflow_name: 'private_client_workflow',
+    })
+    sink.trackMissingModelsAction({
+      surface: 'error_panel',
+      action: 'download_single',
+      is_template: false,
+      workflow_name: 'private_client_workflow',
+    })
+
+    expect(state.capture).toHaveBeenCalledWith(
+      TelemetryEvents.EXECUTION_SUCCESS,
+      withBuild({
+        jobId: 'job-private-host-1',
+        is_template: false,
+        is_app: false,
+        is_app_mode: false,
+      }),
+    )
+    expect(state.capture).toHaveBeenCalledWith(
+      TelemetryEvents.EXECUTION_ERROR,
+      withBuild({
+        jobId: 'job-private-host-2',
+        nodeId: '4',
+        nodeType: 'KSampler',
+        error: 'OOM',
+        is_template: false,
+      }),
+    )
+    expect(state.capture).toHaveBeenCalledWith(
+      TelemetryEvents.MISSING_MODELS_SHOWN,
+      withBuild({
+        surface: 'error_panel',
+        missing_model_count: 1,
+        downloadable_count: 1,
+        gated_count: 0,
+        is_template: false,
+      }),
+    )
+    expect(state.capture).toHaveBeenCalledWith(
+      TelemetryEvents.MISSING_MODELS_ACTION_TAKEN,
+      withBuild({
+        surface: 'error_panel',
+        action: 'download_single',
+        is_template: false,
+      }),
+    )
+  })
+
   it('forwards begin checkout using the existing GA4 event name', () => {
     new HostTelemetrySink().trackBeginCheckout({
       user_id: 'user-id',

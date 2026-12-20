@@ -11,9 +11,10 @@ function activeWorkflowAttribution() {
     const snapshot = getQueuedExecutionSnapshot()
     return {
       is_template: snapshot.is_template,
-      ...(snapshot.workflow_name !== undefined && {
-        workflow_name: snapshot.workflow_name,
-      }),
+      ...(snapshot.is_template &&
+        snapshot.workflow_name !== undefined && {
+          workflow_name: snapshot.workflow_name,
+        }),
       ...(snapshot.search_id && { search_id: snapshot.search_id }),
       ...(snapshot.search_session_id && {
         search_session_id: snapshot.search_session_id,
@@ -28,10 +29,11 @@ export function getMissingModelsRunOnCloudAttribution() {
   const attribution = activeWorkflowAttribution()
   if (!attribution.workflow_name && !attribution.search_id) return {}
   return {
-    ...(attribution.workflow_name !== undefined && {
-      workflow_name: attribution.workflow_name,
-      is_template: attribution.is_template,
-    }),
+    ...(attribution.is_template &&
+      attribution.workflow_name !== undefined && {
+        workflow_name: attribution.workflow_name,
+        is_template: attribution.is_template,
+      }),
     ...(attribution.search_id && { search_id: attribution.search_id }),
     ...(attribution.search_session_id && {
       search_session_id: attribution.search_session_id,

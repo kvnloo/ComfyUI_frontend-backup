@@ -25,9 +25,10 @@ export function normalizeSearchAttribution(input?: {
   const searchId = isValidSearchAttributionId(input.searchId)
     ? input.searchId
     : undefined
-  const searchSessionId = isValidSearchAttributionId(input.searchSessionId)
-    ? input.searchSessionId
-    : undefined
+  const searchSessionId =
+    searchId && isValidSearchAttributionId(input.searchSessionId)
+      ? input.searchSessionId
+      : undefined
   return {
     ...(searchId && { searchId }),
     ...(searchSessionId && { searchSessionId }),

@@ -67,10 +67,10 @@ describe('missingModelTelemetry', () => {
     })
   })
 
-  it('omits search_id when active workflow is a non-search load and skips zero-count impressions', () => {
+  it('omits workflow_name and search_id for non-template user workflows and skips zero-count impressions', () => {
     useWorkflowStore().activeWorkflow = fromPartial({
-      filename: 'custom-graph',
-      fullFilename: 'custom-graph.json',
+      filename: 'private-client-project',
+      fullFilename: 'private-client-project.json',
     })
 
     trackMissingModelsImpression({
@@ -80,6 +80,20 @@ describe('missingModelTelemetry', () => {
       gatedCount: 0,
     })
     expect(useTelemetry()?.trackMissingModelsShown).not.toHaveBeenCalled()
+
+    trackMissingModelsImpression({
+      surface: 'error_panel',
+      missingModelCount: 1,
+      downloadableCount: 1,
+      gatedCount: 0,
+    })
+    expect(useTelemetry()?.trackMissingModelsShown).toHaveBeenCalledWith({
+      surface: 'error_panel',
+      missing_model_count: 1,
+      downloadable_count: 1,
+      gated_count: 0,
+      is_template: false,
+    })
 
     trackMissingModelsUserAction({
       surface: 'error_panel',
@@ -93,8 +107,8 @@ describe('missingModelTelemetry', () => {
       model_directory: 'checkpoints',
       is_gated: false,
       is_template: false,
-      workflow_name: 'custom-graph',
     })
+    expect(getMissingModelsRunOnCloudAttribution()).toEqual({})
   })
 
   it('omits arbitrary path-valued modelDirectory to prevent file-path PII leakage', () => {
@@ -113,7 +127,6 @@ describe('missingModelTelemetry', () => {
       surface: 'error_panel',
       action: 'copy_link',
       is_template: false,
-      workflow_name: 'custom-graph',
     })
   })
 })

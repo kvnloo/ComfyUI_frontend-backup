@@ -591,7 +591,6 @@ describe('useExecutionStore - workflowStatus', () => {
       error: 'CUDA out of memory. Tried to allocate 2.00 GiB',
       exceptionType: 'torch.OutOfMemoryError',
       catalogId: 'out_of_memory',
-      workflow_name: 'a.json',
       is_template: false,
       is_app: false,
       is_app_mode: false,
@@ -2871,7 +2870,6 @@ describe('useExecutionStore - WebSocket event handlers', () => {
 
       expect(useTelemetry()?.trackExecutionSuccess).toHaveBeenCalledWith({
         jobId: 'job-1',
-        workflow_name: 'test',
         is_template: false,
         is_app: false,
         is_app_mode: false,
@@ -3029,11 +3027,94 @@ describe('useExecutionStore - WebSocket event handlers', () => {
 
       expect(useTelemetry()?.trackExecutionSuccess).toHaveBeenLastCalledWith({
         jobId: 'job-other-2',
-        workflow_name: 'custom_blank',
         is_template: false,
         is_app: false,
         is_app_mode: false,
       })
+    })
+
+    it('omits private workflow_name on execution_error when is_template is false and keeps it for templates', () => {
+      const privateWorkflow = fromPartial<LoadedComfyWorkflow>({
+        activeState: { id: 'workflow-private' },
+        initialState: { id: 'workflow-private' },
+        path: 'workflows/secret_client_brief.json',
+        filename: 'secret_client_brief',
+        fullFilename: 'secret_client_brief.json',
+        initialMode: 'graph',
+      })
+      const templateWorkflow = fromPartial<LoadedComfyWorkflow>({
+        activeState: { id: 'workflow-template' },
+        initialState: { id: 'workflow-template' },
+        path: 'workflows/flux_dev.json',
+        filename: 'flux_dev',
+        fullFilename: 'flux_dev.json',
+        initialMode: 'graph',
+        templateName: 'flux_dev',
+      })
+
+      Object.assign(useWorkflowStore(), {
+        openWorkflows: [privateWorkflow, templateWorkflow],
+      })
+
+      store.storeJob({
+        nodes: ['a'],
+        id: 'job-err-private',
+        promptOutput: { a: createPromptNode('Node A', 'NodeA') },
+        workflow: privateWorkflow,
+        mode: 'graph',
+      })
+      fire('execution_error', {
+        prompt_id: 'job-err-private',
+        node_id: 'a',
+        node_type: 'NodeA',
+        exception_message: 'boom',
+        exception_type: 'RuntimeError',
+        executed: [],
+        traceback: [],
+        current_inputs: {},
+        current_outputs: {},
+        timestamp: 0,
+      })
+
+      expect(useTelemetry()?.trackExecutionError).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          jobId: 'job-err-private',
+          is_template: false,
+          is_app: false,
+          is_app_mode: false,
+        }),
+      )
+      expect(
+        vi.mocked(useTelemetry()!.trackExecutionError).mock.lastCall?.[0],
+      ).not.toHaveProperty('workflow_name')
+
+      store.storeJob({
+        nodes: ['b'],
+        id: 'job-err-template',
+        promptOutput: { b: createPromptNode('Node B', 'NodeB') },
+        workflow: templateWorkflow,
+        mode: 'graph',
+      })
+      fire('execution_error', {
+        prompt_id: 'job-err-template',
+        node_id: 'b',
+        node_type: 'NodeB',
+        exception_message: 'boom',
+        exception_type: 'RuntimeError',
+        executed: [],
+        traceback: [],
+        current_inputs: {},
+        current_outputs: {},
+        timestamp: 0,
+      })
+
+      expect(useTelemetry()?.trackExecutionError).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          jobId: 'job-err-template',
+          workflow_name: 'flux_dev',
+          is_template: true,
+        }),
+      )
     })
 
     it('defers execution_success attribution until storeJob attaches snapshot when WS finishes first', () => {

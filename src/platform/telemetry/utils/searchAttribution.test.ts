@@ -22,7 +22,7 @@ describe('searchAttribution', () => {
     expect(isValidSearchAttributionId(value)).toBe(expected)
   })
 
-  it('normalizes valid searchId and searchSessionId and strips invalid values', () => {
+  it('normalizes valid searchId and searchSessionId and drops invalid or orphan session values', () => {
     expect(
       normalizeSearchAttribution({
         searchId: 'search-123',
@@ -35,12 +35,25 @@ describe('searchAttribution', () => {
 
     expect(
       normalizeSearchAttribution({
+        searchId: 'search-123',
+        searchSessionId: 'bad session',
+      }),
+    ).toEqual({
+      searchId: 'search-123',
+    })
+
+    expect(
+      normalizeSearchAttribution({
         searchId: 'bad id',
         searchSessionId: 'session-456',
       }),
-    ).toEqual({
-      searchSessionId: 'session-456',
-    })
+    ).toEqual({})
+
+    expect(
+      normalizeSearchAttribution({
+        searchSessionId: 'session-456',
+      }),
+    ).toEqual({})
 
     expect(normalizeSearchAttribution()).toEqual({})
   })

@@ -1455,6 +1455,81 @@ describe('PostHogTelemetryProvider', () => {
       )
     })
 
+    it('omits non-template workflow_name on execution_success, execution_error, and missing-model events', async () => {
+      const provider = createProvider()
+      await vi.dynamicImportSettled()
+
+      provider.trackExecutionSuccess({
+        jobId: 'job-private-1',
+        workflow_name: 'private_client_workflow',
+        is_template: false,
+        is_app: false,
+        is_app_mode: false,
+      })
+      provider.trackExecutionError({
+        jobId: 'job-private-2',
+        nodeId: '4',
+        nodeType: 'KSampler',
+        error: 'OOM',
+        workflow_name: 'private_client_workflow',
+        is_template: false,
+      })
+      provider.trackMissingModelsShown({
+        surface: 'error_panel',
+        missing_model_count: 1,
+        downloadable_count: 1,
+        gated_count: 0,
+        is_template: false,
+        workflow_name: 'private_client_workflow',
+      })
+      provider.trackMissingModelsAction({
+        surface: 'error_panel',
+        action: 'download_single',
+        is_template: false,
+        workflow_name: 'private_client_workflow',
+      })
+
+      expect(hoisted.mockCapture).toHaveBeenCalledWith(
+        TelemetryEvents.EXECUTION_SUCCESS,
+        {
+          jobId: 'job-private-1',
+          is_template: false,
+          is_app: false,
+          is_app_mode: false,
+          event_source: 'web-sdk',
+        },
+      )
+      expect(hoisted.mockCapture).toHaveBeenCalledWith(
+        TelemetryEvents.EXECUTION_ERROR,
+        {
+          jobId: 'job-private-2',
+          nodeId: '4',
+          nodeType: 'KSampler',
+          error: 'OOM',
+          is_template: false,
+          event_source: 'web-sdk',
+        },
+      )
+      expect(hoisted.mockCapture).toHaveBeenCalledWith(
+        TelemetryEvents.MISSING_MODELS_SHOWN,
+        {
+          surface: 'error_panel',
+          missing_model_count: 1,
+          downloadable_count: 1,
+          gated_count: 0,
+          is_template: false,
+        },
+      )
+      expect(hoisted.mockCapture).toHaveBeenCalledWith(
+        TelemetryEvents.MISSING_MODELS_ACTION_TAKEN,
+        {
+          surface: 'error_panel',
+          action: 'download_single',
+          is_template: false,
+        },
+      )
+    })
+
     it.for([
       ['flow_opened', TelemetryEvents.SUBSCRIPTION_CANCEL_FLOW_OPENED, {}],
       ['confirmed', TelemetryEvents.SUBSCRIPTION_CANCEL_CONFIRMED, {}],
