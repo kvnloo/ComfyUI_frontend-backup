@@ -8287,6 +8287,10 @@ export type JobDetailResponse = {
    */
   can_delete?: boolean
   /**
+   * The saved workflow the job ran from, as checked at submit. Its fields are null when the job has no capture, the caller cannot read the saved workflow (same rule as `GET /api/workflows/{id}`), or the capture could not be read. Absent unless the request sets `include_capture=true`, and absent when lineage is off for the caller's workspace. `pin: verified` means the editor canvas submitted with the job matched `workflow_version_id`; it does not prove the executed API prompt was that version.
+   */
+  capture?: LineageCapture
+  /**
    * Job creation timestamp (Unix timestamp in milliseconds)
    */
   create_time: number
@@ -8436,7 +8440,9 @@ export type JobDetailResponse = {
    * UUID of the cloud workflow version this job is pinned to, if the
    * submission carried one (see PromptRequest's workflow_version_id).
    * Absent for jobs submitted without that association, including
-   * every job submitted through the public API v2 today.
+   * every job submitted through the public API v2 today. Set from the
+   * submission and never checked against the canvas: read
+   * `capture.pin` before treating this version as the canvas that ran.
    *
    */
   workflow_version_id?: string
@@ -10827,8 +10833,9 @@ export type PromptRequest = {
   /**
    * Path of the saved workflow file the editor ran, such as
    * `workflows/folder/name.json`, for a workflow outside any project.
-   * Reserved: the server will link the job to a saved workflow only after
-   * its own name and content checks. Currently ignored and never stored.
+   * Optional and advisory: the server links the job to a saved workflow
+   * only after its own name and content checks, and ignores it when
+   * `workflow_id` or `workflow_version_id` is sent. Never stored.
    *
    */
   workflow_path?: string
@@ -17368,6 +17375,58 @@ export type ImportPublishedAssetsResponses = {
 export type ImportPublishedAssetsResponse2 =
   ImportPublishedAssetsResponses[keyof ImportPublishedAssetsResponses]
 
+export type CreateLineageTraceExportData = {
+  body: {
+    /**
+     * The assets to trace, 1 to 50.
+     */
+    asset_ids: Array<string>
+  }
+  path?: never
+  query?: never
+  url: '/api/assets/lineage/export'
+}
+
+export type CreateLineageTraceExportErrors = {
+  /**
+   * `INVALID_REQUEST`: `asset_ids` is empty or names more than 50 assets. Also an id that is not a UUID, and `workspace_id_invalid` as `SessionWorkspaceIDInvalid` describes.
+   */
+  400: ErrorResponse
+  /**
+   * No valid credential, or an `Authorization` header, `X-API-Key` header or `?token=` next to the session cookie that could not be read, which is refused rather than answered with the session. `code` is `UNAUTHORIZED`.
+   */
+  401: ErrorResponse
+  /**
+   * A refused request that changes data. For a web session, `code` is `csrf_invalid` (no `X-CSRF-Token`, or not the session's), `workspace_access_denied` (the selected workspace is unknown, deleted, or the user is not a member; the three look the same), `no_workspace_access` (the account has no personal workspace and is a member of no live workspace), `origin_not_allowed` or `cross_site_request`; see the `WebSessionAuth` scheme. For any credential, `sso_required` means an SSO organization holds the account (its email is on the organization's verified domains) and the credential is not an SSO sign-in, or the workspace is an SSO organization's and the account is not on its domains or the credential is not an SSO sign-in; `organization_id`, when present, names the organization to sign in with. `account_outside_organization` means the workspace is an SSO organization's and the account is on none of its domains, so no sign-in admits it; `organization_id` names the workspace's organization. `personal_workspace_disabled` means the workspace is the account's personal one and an SSO organization holds the account, so it cannot use it; `organization_id` names that organization. `FORBIDDEN` is the route's own authorization check failing, such as an unverified email, or, on `POST /api/workspaces`, an account an SSO organization holds (its organization manages its workspaces; signing in again does not change it). On the plan-lifecycle writes (`POST /api/billing/subscribe`, `POST /api/billing/subscription/cancel`, `POST /api/billing/subscription/resubscribe`, `POST /api/billing/subscription/revert-scheduled-change`, `POST /api/billing/ops/{id}/cancel` and the `/api/billing/retention*` routes), `NOT_ORIGINAL_OWNER` means the caller is an owner but not the workspace's creator, and only the creator may change the plan; it is returned only when the rollout mode is `creator`. A credential this route does not take gets AuthTypeNotAllowedError instead, and so does the session while `web_session_enabled` is off for the user, unless the operation says it takes the session whatever the flag.
+   */
+  403: ForbiddenError
+  /**
+   * `not_found`: the workspace lacks the lineage read flag.
+   */
+  404: ErrorResponse
+  /**
+   * `RATE_LIMITED`: too many trace exports by this user in the current clock hour.
+   */
+  429: ErrorResponse
+  /**
+   * Internal server error
+   */
+  500: ErrorResponse
+}
+
+export type CreateLineageTraceExportError =
+  CreateLineageTraceExportErrors[keyof CreateLineageTraceExportErrors]
+
+export type CreateLineageTraceExportResponses = {
+  /**
+   * Accepted - trace task queued
+   */
+  202: AssetDownloadResponse
+}
+
+export type CreateLineageTraceExportResponse =
+  CreateLineageTraceExportResponses[keyof CreateLineageTraceExportResponses]
+
 export type PruneAssetsData = {
   body?: never
   path?: never
@@ -23228,6 +23287,10 @@ export type GetJobDetailData = {
      *
      */
     short_link?: 'ephemeral_tool_chain' | 'default'
+    /**
+     * Set `true` to receive `capture`. Omitted or `false`, `capture` is absent and the response costs nothing extra.
+     */
+    include_capture?: boolean
   }
   url: '/api/jobs/{job_id}'
 }
