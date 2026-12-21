@@ -3,6 +3,8 @@ import { computed, ref, toValue, watch } from 'vue'
 import type { MaybeRefOrGetter, Ref } from 'vue'
 
 import { resolveOutputAssetItems } from '@/platform/assets/adapters/outputAssetResolver'
+import { getHistoryOutputSource } from '@/platform/assets/composables/historyOutputRequests'
+import type { HistoryOutputSource } from '@/platform/assets/composables/historyOutputRequests'
 import { getOutputAssetMetadata } from '@/platform/assets/types/outputAssetMetadata'
 import { getOutputKey } from '@/platform/assets/utils/outputKeyUtil'
 
@@ -26,6 +28,11 @@ function withParentCanModify(
   return { ...child, can_modify: canModify }
 }
 
+function getHistoryRevision(asset: AssetItem) {
+  const metadata = getOutputAssetMetadata(asset.user_metadata)
+  return metadata ? getHistoryOutputSource(metadata) : undefined
+}
+
 export function useOutputStacks({
   assets,
   search = '',
@@ -34,14 +41,68 @@ export function useOutputStacks({
   const stackChildrenByJobId = ref<Record<string, AssetItem[]>>({})
   const loadingStackJobIds = ref<Set<string>>(new Set())
 
+  const historyRevisions = new Map<string, HistoryOutputSource>()
+  const stackParents = new Map<string, AssetItem>()
+
+  /** Applies a parent's refreshed timing and workflow to its loaded children. */
+  function refreshChildMetadata(jobId: string, parent: AssetItem) {
+    const metadata = getOutputAssetMetadata(parent.user_metadata)
+    stackParents.set(jobId, parent)
+    if (!Object.hasOwn(stackChildrenByJobId.value, jobId) || !metadata) return
+    const children = stackChildrenByJobId.value[jobId]
+    stackChildrenByJobId.value[jobId] = children.map((child) => ({
+      ...child,
+      created_at: parent.created_at,
+      updated_at: parent.created_at,
+      user_metadata: {
+        ...child.user_metadata,
+        executionTimeInSeconds: metadata.executionTimeInSeconds,
+        workflow: metadata.workflow,
+      },
+    }))
+  }
+
   let searchCount = 0
   watch(
     () => toValue(search),
     () => {
       searchCount++
+      historyRevisions.clear()
+      stackParents.clear()
       expandedStackJobIds.value = new Set()
       stackChildrenByJobId.value = {}
       loadingStackJobIds.value = new Set()
+    },
+    { flush: 'sync' },
+  )
+
+  watch(
+    assets,
+    (items) => {
+      if (!historyRevisions.size) return
+      const parents = new Map(
+        items.flatMap((asset) => {
+          const metadata = getOutputAssetMetadata(asset.user_metadata)
+          const revision = metadata && getHistoryOutputSource(metadata)
+          return revision
+            ? [[metadata.jobId, { revision, asset }] as const]
+            : []
+        }),
+      )
+      for (const [jobId, revision] of historyRevisions) {
+        const parent = parents.get(jobId)
+        if (parent?.revision === revision) {
+          if (stackParents.get(jobId) !== parent.asset) {
+            refreshChildMetadata(jobId, parent.asset)
+          }
+          continue
+        }
+        historyRevisions.delete(jobId)
+        stackParents.delete(jobId)
+        delete stackChildrenByJobId.value[jobId]
+        expandedStackJobIds.value.delete(jobId)
+        loadingStackJobIds.value.delete(jobId)
+      }
     },
     { flush: 'sync' },
   )
@@ -89,6 +150,10 @@ export function useOutputStacks({
     return expandedStackJobIds.value.has(jobId)
   }
 
+  function hasStackChildren(jobId: string) {
+    return !!stackChildrenByJobId.value[jobId]?.length
+  }
+
   async function toggleStack(asset: AssetItem) {
     const jobId = getStackJobId(asset)
     if (!jobId) return
@@ -100,35 +165,39 @@ export function useOutputStacks({
       return
     }
 
-    if (!stackChildrenByJobId.value[jobId]?.length) {
-      if (loadingStackJobIds.value.has(jobId)) {
-        return
-      }
-      const nextLoading = new Set(loadingStackJobIds.value)
-      nextLoading.add(jobId)
-      loadingStackJobIds.value = nextLoading
-
-      const requestedDuring = searchCount
-      const children = await resolveStackChildren(asset)
-      if (searchCount !== requestedDuring) return
-
-      const afterLoading = new Set(loadingStackJobIds.value)
-      afterLoading.delete(jobId)
-      loadingStackJobIds.value = afterLoading
-
-      if (!children.length) {
-        return
-      }
-
-      stackChildrenByJobId.value = {
-        ...stackChildrenByJobId.value,
-        [jobId]: children,
-      }
-    }
+    const revision = getHistoryRevision(asset)
+    if (!hasStackChildren(jobId) && !(await loadStackChildren(jobId, asset)))
+      return
+    if (revision && historyRevisions.get(jobId) !== revision) return
+    if (!hasStackChildren(jobId)) return
 
     const nextExpanded = new Set(expandedStackJobIds.value)
     nextExpanded.add(jobId)
     expandedStackJobIds.value = nextExpanded
+  }
+
+  async function loadStackChildren(jobId: string, asset: AssetItem) {
+    if (loadingStackJobIds.value.has(jobId)) return false
+    loadingStackJobIds.value.add(jobId)
+
+    const revision = getHistoryRevision(asset)
+    if (revision) {
+      historyRevisions.set(jobId, revision)
+      stackParents.set(jobId, asset)
+    }
+
+    const requestedDuring = searchCount
+    const children = await resolveStackChildren(asset)
+    if (searchCount !== requestedDuring) return false
+    if (revision && historyRevisions.get(jobId) !== revision) return false
+    loadingStackJobIds.value.delete(jobId)
+    if (!children.length) return false
+
+    stackChildrenByJobId.value[jobId] = children
+    // The parent may have been refreshed with new timing while loading.
+    const parent = stackParents.get(jobId) ?? asset
+    if (parent !== asset) refreshChildMetadata(jobId, parent)
+    return true
   }
 
   async function resolveStackChildren(asset: AssetItem): Promise<AssetItem[]> {
@@ -148,6 +217,7 @@ export function useOutputStacks({
       return await resolveOutputAssetItems(metadata, {
         createdAt: asset.created_at,
         excludeOutputKey,
+        ...(getHistoryOutputSource(metadata) ? { requireComplete: true } : {}),
       })
     } catch (error) {
       console.error('Failed to resolve stack children:', error)
