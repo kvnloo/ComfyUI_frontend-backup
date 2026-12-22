@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "作為新的 {nodeType} 節點",
     "assetDetails": "資產詳細資料",
+    "assetId": "素材 ID",
+    "contentHash": "內容雜湊值",
     "controls": "控制項",
+    "copyAssetId": "複製素材 ID",
+    "copyContentHash": "複製內容雜湊值",
+    "copyFailed": "無法複製。請選取文字並自行複製。",
     "copyFileName": "複製檔案名稱",
     "createdOn": "建立於 {date}",
     "details": "詳細資料",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "按住 Shift 可直接關閉不提示",
       "dirtyCloseReadOnly": "您沒有權限儲存下列檔案的變更。關閉將捨棄您尚未儲存的變更。",
       "dirtyCloseReadOnlyTitle": "不儲存就關閉？",
+      "dirtyCloseSaveFailed": "無法儲存「{workflow}」。分頁會保持開啟，以保留您的變更。",
+      "dirtyCloseSaveSessionEnded": "您的工作階段已結束，因此無法儲存此工作流程。分頁會保持開啟；請重新登入後再儲存。",
       "dirtyCloseTitle": "儲存變更？",
       "renamedButBookmarksNotUpdated": "工作流程已重新命名，但無法更新您的書籤",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "成員將無法再查看點數餘額"
       },
       "taxExemption": {
-        "approved": "自 {from} 至 {to} 期間，符合條件的購買項目免稅。",
+        "approved": "憑證有效期間為 {from} 至 {to}。",
         "contactSupport": "聯絡支援團隊",
         "declined": "我們無法接受此證明，因此仍會課稅。如有疑問，請聯絡支援團隊。",
         "dialog": {

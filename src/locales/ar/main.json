@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "كعقدة {nodeType} جديدة",
     "assetDetails": "تفاصيل الأصل",
+    "assetId": "معرّف الأصل",
+    "contentHash": "تجزئة المحتوى",
     "controls": "عناصر التحكم",
+    "copyAssetId": "نسخ معرّف الأصل",
+    "copyContentHash": "نسخ تجزئة المحتوى",
+    "copyFailed": "تعذّر النسخ. حدّد النص وانسخه بنفسك.",
     "copyFileName": "نسخ اسم الملف",
     "createdOn": "أُنشئ في {date}",
     "details": "التفاصيل",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "اضغط Shift للإغلاق بدون تنبيه",
       "dirtyCloseReadOnly": "ليست لديك صلاحية لحفظ التغييرات على الملفات أدناه. سيؤدي الإغلاق إلى تجاهل تغييراتك غير المحفوظة.",
       "dirtyCloseReadOnlyTitle": "إغلاق دون حفظ؟",
+      "dirtyCloseSaveFailed": "تعذّر حفظ \"{workflow}\". ستبقى علامة التبويب مفتوحة للحفاظ على تغييراتك.",
+      "dirtyCloseSaveSessionEnded": "انتهت جلستك، لذا تعذّر حفظ سير العمل هذا. ستبقى علامة التبويب مفتوحة؛ سجّل الدخول مجددًا لحفظه.",
       "dirtyCloseTitle": "حفظ التغييرات؟",
       "renamedButBookmarksNotUpdated": "تمت إعادة تسمية سير العمل، لكن تعذر تحديث إشاراتك المرجعية",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "سيتوقف الأعضاء عن رؤية رصيد الأرصدة"
       },
       "taxExemption": {
-        "approved": "لا ضريبة على المشتريات المشمولة من {from} إلى {to}.",
+        "approved": "الشهادة صالحة من {from} إلى {to}.",
         "contactSupport": "التواصل مع الدعم",
         "declined": "لم نتمكن من قبول هذه الشهادة، لذلك لا تزال الضريبة سارية. تواصل مع الدعم إذا كانت لديك أسئلة.",
         "dialog": {

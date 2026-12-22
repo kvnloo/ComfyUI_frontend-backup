@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "新しい{nodeType}ノードとして",
     "assetDetails": "アセットの詳細",
+    "assetId": "アセット ID",
+    "contentHash": "コンテンツハッシュ",
     "controls": "コントロール",
+    "copyAssetId": "アセット ID をコピー",
+    "copyContentHash": "コンテンツハッシュをコピー",
+    "copyFailed": "コピーできませんでした。テキストを選択して手動でコピーしてください。",
     "copyFileName": "ファイル名をコピー",
     "createdOn": "作成日: {date}",
     "details": "詳細",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "Shiftキーを押しながら閉じると、プロンプトなしで閉じます",
       "dirtyCloseReadOnly": "以下のファイルへの変更を保存する権限がありません。閉じると、未保存の変更は破棄されます。",
       "dirtyCloseReadOnlyTitle": "保存せずに閉じますか？",
+      "dirtyCloseSaveFailed": "\"{workflow}\" を保存できませんでした。変更内容を保持するため、タブは開いたままになります。",
+      "dirtyCloseSaveSessionEnded": "セッションが終了したため、このワークフローを保存できませんでした。タブは開いたままになります。保存するには再度サインインしてください。",
       "dirtyCloseTitle": "変更を保存しますか？",
       "renamedButBookmarksNotUpdated": "ワークフローの名前は変更されましたが、ブックマークを更新できませんでした",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "メンバーはクレジット残高を確認できなくなります"
       },
       "taxExemption": {
-        "approved": "{from}から{to}まで、対象となる購入には税金がかかりません。",
+        "approved": "証明書の有効期間: {from} ～ {to}。",
         "contactSupport": "サポートに問い合わせる",
         "declined": "この証明書は受理できなかったため、引き続き税金が適用されます。ご不明な点がある場合は、サポートにお問い合わせください。",
         "dialog": {

@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "作为新的 {nodeType} 节点",
     "assetDetails": "资源详情",
+    "assetId": "资源 ID",
+    "contentHash": "内容哈希",
     "controls": "控件",
+    "copyAssetId": "复制资源 ID",
+    "copyContentHash": "复制内容哈希",
+    "copyFailed": "无法复制。请选中文本后自行复制。",
     "copyFileName": "复制文件名",
     "createdOn": "创建于 {date}",
     "details": "详情",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "按住 Shift 关闭而不提示",
       "dirtyCloseReadOnly": "您没有权限保存以下文件的更改。关闭将丢弃您未保存的更改。",
       "dirtyCloseReadOnlyTitle": "不保存并关闭？",
+      "dirtyCloseSaveFailed": "无法保存“{workflow}”。该标签页将保持打开，以保留你的更改。",
+      "dirtyCloseSaveSessionEnded": "你的会话已结束，因此无法保存此工作流。该标签页将保持打开；请重新登录后再保存。",
       "dirtyCloseTitle": "保存更改？",
       "renamedButBookmarksNotUpdated": "工作流已重命名，但无法更新你的书签",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "成员将无法再查看积分余额"
       },
       "taxExemption": {
-        "approved": "从 {from} 至 {to}，符合条件的购买免税。",
+        "approved": "证书有效期自 {from} 至 {to}。",
         "contactSupport": "联系支持团队",
         "declined": "我们无法接受此证明，因此仍需缴税。如有疑问，请联系支持团队。",
         "dialog": {

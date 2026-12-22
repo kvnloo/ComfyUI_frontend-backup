@@ -31580,7 +31580,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "Оживите видео с помощью мощных технологий увеличения разрешения и восстановления.",
-    "display_name": "Topaz Video Enhance",
+    "display_name": "Topaz Video Enhance (устаревшая версия)",
     "inputs": {
       "dynamic_compression_level": {
         "name": "уровень динамического сжатия",
@@ -31609,6 +31609,51 @@
       },
       "video": {
         "name": "видео"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "Масштабируйте видео до FullHD или 4K и сглаживайте его движение с помощью интерполяции кадров.",
+    "display_name": "Topaz Video Enhance",
+    "inputs": {
+      "interpolation_model": {
+        "name": "interpolation_model"
+      },
+      "upscaler_model": {
+        "name": "upscaler_model"
+      },
+      "upscaler_model_sharpness": {
+        "name": "sharpness"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "upscaler_resolution"
+      },
+      "video": {
+        "name": "video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "Преобразуйте SDR-видео в HDR или 8-битное видео в 10-битное с помощью Topaz Hyperion. Разрешение и частота кадров остаются прежними.",
+    "display_name": "Topaz Hyperion Video HDR и глубина цвета",
+    "inputs": {
+      "model": {
+        "name": "model",
+        "tooltip": "HDR: преобразует SDR-видео в 10-битное HDR (PQ, BT.2020). Глубина цвета: преобразует 8-битное видео в 10-битное, сохраняя SDR."
+      },
+      "video": {
+        "name": "video",
+        "tooltip": "До 9000 кадров."
       }
     },
     "outputs": {

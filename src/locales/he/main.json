@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "כצומת {nodeType} חדש",
     "assetDetails": "פרטי נכס",
+    "assetId": "מזהה נכס",
+    "contentHash": "גיבוב תוכן",
     "controls": "פקדים",
+    "copyAssetId": "העתקת מזהה נכס",
+    "copyContentHash": "העתקת גיבוב תוכן",
+    "copyFailed": "לא ניתן להעתיק. יש לבחור את הטקסט ולהעתיק אותו באופן ידני.",
     "copyFileName": "העתקת שם הקובץ",
     "createdOn": "נוצר ב-{date}",
     "details": "פרטים",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "החזק Shift כדי לסגור ללא בקשת אישור",
       "dirtyCloseReadOnly": "אין לך הרשאה לשמור שינויים בקבצים שלהלן. הסגירה תבטל את השינויים שלא נשמרו.",
       "dirtyCloseReadOnlyTitle": "לסגור ללא שמירה?",
+      "dirtyCloseSaveFailed": "לא ניתן לשמור את \"{workflow}\". הלשונית תישאר פתוחה כדי שהשינויים שלך יישמרו.",
+      "dirtyCloseSaveSessionEnded": "תוקף ההפעלה שלך הסתיים, ולכן לא ניתן לשמור את תהליך העבודה הזה. הלשונית תישאר פתוחה; יש להתחבר שוב כדי לשמור אותו.",
       "dirtyCloseTitle": "לשמור את השינויים?",
       "renamedButBookmarksNotUpdated": "שם תהליך העבודה שונה, אך לא ניתן היה לעדכן את הסימניות שלך",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "החברים יפסיקו לראות את יתרת הזיכויים"
       },
       "taxExemption": {
-        "approved": "אין מס על רכישות מכוסות מ-{from} עד {to}.",
+        "approved": "האישור תקף מ-{from} עד {to}.",
         "contactSupport": "יצירת קשר עם התמיכה",
         "declined": "לא יכולנו לקבל אישור זה, ולכן המס עדיין חל. צרו קשר עם התמיכה אם יש לכם שאלות.",
         "dialog": {

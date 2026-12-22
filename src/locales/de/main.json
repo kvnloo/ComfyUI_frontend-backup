@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "Als neuer {nodeType}-Node",
     "assetDetails": "Asset-Details",
+    "assetId": "Asset-ID",
+    "contentHash": "Content-Hash",
     "controls": "Steuerelemente",
+    "copyAssetId": "Asset-ID kopieren",
+    "copyContentHash": "Content-Hash kopieren",
+    "copyFailed": "Kopieren nicht möglich. Wählen Sie den Text aus und kopieren Sie ihn selbst.",
     "copyFileName": "Dateinamen kopieren",
     "createdOn": "Erstellt am {date}",
     "details": "Details",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "Halten Sie Umschalt gedrückt, um ohne Nachfrage zu schließen",
       "dirtyCloseReadOnly": "Sie haben keine Berechtigung, Änderungen an den untenstehenden Dateien zu speichern. Beim Schließen werden Ihre ungespeicherten Änderungen verworfen.",
       "dirtyCloseReadOnlyTitle": "Ohne Speichern schließen?",
+      "dirtyCloseSaveFailed": "„{workflow}“ konnte nicht gespeichert werden. Der Tab bleibt geöffnet, damit Ihre Änderungen erhalten bleiben.",
+      "dirtyCloseSaveSessionEnded": "Ihre Sitzung ist beendet, daher konnte dieser Workflow nicht gespeichert werden. Der Tab bleibt geöffnet; melden Sie sich erneut an, um ihn zu speichern.",
       "dirtyCloseTitle": "Änderungen speichern?",
       "renamedButBookmarksNotUpdated": "Workflow umbenannt, aber Ihre Lesezeichen konnten nicht aktualisiert werden",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "Mitglieder sehen das Credit-Guthaben nicht mehr"
       },
       "taxExemption": {
-        "approved": "Keine Steuer auf abgedeckte Käufe vom {from} bis {to}.",
+        "approved": "Zertifikat gültig von {from} bis {to}.",
         "contactSupport": "Support kontaktieren",
         "declined": "Wir konnten diese Bescheinigung nicht akzeptieren, daher fällt weiterhin Steuer an. Kontaktieren Sie den Support, falls Sie Fragen haben.",
         "dialog": {

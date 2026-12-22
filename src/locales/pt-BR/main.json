@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "Como um novo nó {nodeType}",
     "assetDetails": "Detalhes do recurso",
+    "assetId": "ID do recurso",
+    "contentHash": "Hash do conteúdo",
     "controls": "Controles",
+    "copyAssetId": "Copiar ID do recurso",
+    "copyContentHash": "Copiar hash do conteúdo",
+    "copyFailed": "Não foi possível copiar. Selecione o texto e copie-o você mesmo.",
     "copyFileName": "Copiar nome do arquivo",
     "createdOn": "Criado em {date}",
     "details": "Detalhes",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "Segure Shift para fechar sem perguntar",
       "dirtyCloseReadOnly": "Você não tem permissão para salvar alterações nos arquivos abaixo. Ao fechar, suas alterações não salvas serão descartadas.",
       "dirtyCloseReadOnlyTitle": "Fechar sem salvar?",
+      "dirtyCloseSaveFailed": "Não foi possível salvar \"{workflow}\". A aba permanece aberta para que suas alterações sejam mantidas.",
+      "dirtyCloseSaveSessionEnded": "Sua sessão terminou, portanto este fluxo de trabalho não pôde ser salvo. A aba permanece aberta; entre novamente para salvá-lo.",
       "dirtyCloseTitle": "Salvar alterações?",
       "renamedButBookmarksNotUpdated": "Fluxo de trabalho renomeado, mas não foi possível atualizar seus marcadores",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "Os membros deixarão de ver o saldo de créditos"
       },
       "taxExemption": {
-        "approved": "Sem impostos sobre compras cobertas de {from} a {to}.",
+        "approved": "Certificado válido de {from} a {to}.",
         "contactSupport": "Contatar o suporte",
         "declined": "Não foi possível aceitar este certificado, então os impostos continuam aplicáveis. Contate o suporte se tiver dúvidas.",
         "dialog": {

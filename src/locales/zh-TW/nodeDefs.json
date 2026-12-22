@@ -31580,7 +31580,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "以強大的升頻與修復技術為影片注入新生命。",
-    "display_name": "Topaz 影片增強",
+    "display_name": "Topaz 影片增強（舊版）",
     "inputs": {
       "dynamic_compression_level": {
         "name": "動態壓縮等級",
@@ -31609,6 +31609,51 @@
       },
       "video": {
         "name": "影片"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "將影片放大至 Full HD 或 4K，並透過插幀使動態更流暢。",
+    "display_name": "Topaz 影片增強",
+    "inputs": {
+      "interpolation_model": {
+        "name": "插幀模型"
+      },
+      "upscaler_model": {
+        "name": "放大模型"
+      },
+      "upscaler_model_sharpness": {
+        "name": "銳利度"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "放大解析度"
+      },
+      "video": {
+        "name": "影片"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "使用 Topaz Hyperion 將 SDR 影片轉換為 HDR，或將 8 位元影片轉換為 10 位元。解析度與影格率維持不變。",
+    "display_name": "Topaz Hyperion 影片 HDR 與位元深度",
+    "inputs": {
+      "model": {
+        "name": "模型",
+        "tooltip": "HDR：將 SDR 影片轉換為 10 位元 HDR（PQ、BT.2020）。位元深度：將 8 位元影片轉換為 10 位元，並維持為 SDR。"
+      },
+      "video": {
+        "name": "影片",
+        "tooltip": "最多 9000 個影格。"
       }
     },
     "outputs": {

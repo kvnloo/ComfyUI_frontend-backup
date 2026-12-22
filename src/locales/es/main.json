@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "Como un nuevo nodo {nodeType}",
     "assetDetails": "Detalles del recurso",
+    "assetId": "ID del recurso",
+    "contentHash": "Hash del contenido",
     "controls": "Controles",
+    "copyAssetId": "Copiar ID del recurso",
+    "copyContentHash": "Copiar hash del contenido",
+    "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo tú mismo.",
     "copyFileName": "Copiar nombre de archivo",
     "createdOn": "Creado el {date}",
     "details": "Detalles",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "Mantén presionada la tecla Shift para cerrar sin preguntar",
       "dirtyCloseReadOnly": "No tienes permiso para guardar cambios en los archivos siguientes. Al cerrar, se descartarán los cambios no guardados.",
       "dirtyCloseReadOnlyTitle": "¿Cerrar sin guardar?",
+      "dirtyCloseSaveFailed": "No se pudo guardar \"{workflow}\". La pestaña permanece abierta para conservar los cambios.",
+      "dirtyCloseSaveSessionEnded": "Tu sesión terminó, por lo que no se pudo guardar este flujo de trabajo. La pestaña permanece abierta; vuelve a iniciar sesión para guardarlo.",
       "dirtyCloseTitle": "¿Guardar cambios?",
       "renamedButBookmarksNotUpdated": "El flujo de trabajo se renombró, pero no se pudieron actualizar tus marcadores",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "Los miembros dejarán de ver el saldo de créditos"
       },
       "taxExemption": {
-        "approved": "Sin impuestos en las compras cubiertas desde {from} hasta {to}.",
+        "approved": "Certificado válido del {from} al {to}.",
         "contactSupport": "Contactar con soporte",
         "declined": "No pudimos aceptar este certificado, por lo que se siguen aplicando impuestos. Contacta con soporte si tienes preguntas.",
         "dialog": {

@@ -31580,7 +31580,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "أضف حياة جديدة للفيديو باستخدام تقنيات التكبير والاستعادة القوية.",
-    "display_name": "تحسين الفيديو Topaz",
+    "display_name": "Topaz Video Enhance (الإصدار القديم)",
     "inputs": {
       "dynamic_compression_level": {
         "name": "مستوى الضغط الديناميكي",
@@ -31609,6 +31609,51 @@
       },
       "video": {
         "name": "فيديو"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "ارفع دقة الفيديو إلى FullHD أو 4K واجعل حركته أكثر سلاسة باستخدام استيفاء الإطارات.",
+    "display_name": "Topaz Video Enhance",
+    "inputs": {
+      "interpolation_model": {
+        "name": "interpolation_model"
+      },
+      "upscaler_model": {
+        "name": "upscaler_model"
+      },
+      "upscaler_model_sharpness": {
+        "name": "الحدّة"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "upscaler_resolution"
+      },
+      "video": {
+        "name": "فيديو"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "حوّل فيديو SDR إلى HDR، أو الفيديو ذي 8 بت إلى 10 بت، باستخدام Topaz Hyperion. يبقى كل من الدقة ومعدل الإطارات كما هما.",
+    "display_name": "Topaz Hyperion: HDR وعمق البت للفيديو",
+    "inputs": {
+      "model": {
+        "name": "النموذج",
+        "tooltip": "HDR: يحوّل فيديو SDR إلى HDR بعمق 10 بت (PQ، BT.2020). عمق البت: يحوّل فيديو 8 بت إلى 10 بت ويبقيه SDR."
+      },
+      "video": {
+        "name": "فيديو",
+        "tooltip": "حتى 9000 إطار."
       }
     },
     "outputs": {

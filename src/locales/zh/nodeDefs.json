@@ -31580,7 +31580,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "通过强大的放大和修复技术为视频注入新活力。",
-    "display_name": "Topaz 视频增强",
+    "display_name": "Topaz 视频增强（旧版）",
     "inputs": {
       "dynamic_compression_level": {
         "name": "动态压缩等级",
@@ -31609,6 +31609,51 @@
       },
       "video": {
         "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "将视频放大至全高清或 4K，并通过帧插值平滑其运动。",
+    "display_name": "Topaz 视频增强",
+    "inputs": {
+      "interpolation_model": {
+        "name": "插值模型"
+      },
+      "upscaler_model": {
+        "name": "放大模型"
+      },
+      "upscaler_model_sharpness": {
+        "name": "锐度"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "放大分辨率"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "使用 Topaz Hyperion 将 SDR 视频转换为 HDR，或将 8 位视频转换为 10 位。分辨率和帧率保持不变。",
+    "display_name": "Topaz Hyperion 视频 HDR 和位深度",
+    "inputs": {
+      "model": {
+        "name": "模型",
+        "tooltip": "HDR：将 SDR 视频转换为 10 位 HDR（PQ、BT.2020）。位深度：将 8 位视频转换为 10 位，并保持为 SDR。"
+      },
+      "video": {
+        "name": "视频",
+        "tooltip": "最多 9000 帧。"
       }
     },
     "outputs": {

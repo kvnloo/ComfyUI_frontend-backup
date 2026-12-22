@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "به‌عنوان یک node جدید {nodeType}",
     "assetDetails": "جزئیات دارایی",
+    "assetId": "شناسهٔ دارایی",
+    "contentHash": "هش محتوا",
     "controls": "کنترل‌ها",
+    "copyAssetId": "کپی شناسهٔ دارایی",
+    "copyContentHash": "کپی هش محتوا",
+    "copyFailed": "کپی ممکن نشد. متن را انتخاب کنید و خودتان آن را کپی کنید.",
     "copyFileName": "کپی نام فایل",
     "createdOn": "ایجادشده در {date}",
     "details": "جزئیات",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "برای بستن بدون پیام، Shift را نگه دارید",
       "dirtyCloseReadOnly": "اجازهٔ ذخیرهٔ تغییرات در فایل‌های زیر را ندارید. با بستن، تغییرات ذخیره‌نشدهٔ شما حذف می‌شوند.",
       "dirtyCloseReadOnlyTitle": "بدون ذخیره‌سازی بسته شود؟",
+      "dirtyCloseSaveFailed": "ذخیرهٔ «{workflow}» ممکن نشد. زبانه باز می‌ماند تا تغییرات شما حفظ شوند.",
+      "dirtyCloseSaveSessionEnded": "نشست شما پایان یافته است، بنابراین این workflow ذخیره نشد. زبانه باز می‌ماند؛ برای ذخیرهٔ آن دوباره وارد شوید.",
       "dirtyCloseTitle": "ذخیره تغییرات؟",
       "renamedButBookmarksNotUpdated": "نام workflow تغییر کرد، اما نشانک‌های شما به‌روزرسانی نشدند",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "اعضا دیگر موجودی اعتبار را نخواهند دید"
       },
       "taxExemption": {
-        "approved": "برای خریدهای مشمول، از {from} تا {to} مالیاتی دریافت نمی‌شود.",
+        "approved": "گواهی از {from} تا {to} معتبر است.",
         "contactSupport": "تماس با پشتیبانی",
         "declined": "نتوانستیم این گواهی را بپذیریم، بنابراین مالیات همچنان اعمال می‌شود. اگر پرسشی دارید، با پشتیبانی تماس بگیرید.",
         "dialog": {

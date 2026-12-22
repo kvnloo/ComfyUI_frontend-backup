@@ -31580,7 +31580,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "با فناوری قدرتمند بزرگ‌نمایی و بازیابی، به ویدیو جان تازه ببخشید.",
-    "display_name": "Topaz Video Enhance",
+    "display_name": "Topaz Video Enhance (قدیمی)",
     "inputs": {
       "dynamic_compression_level": {
         "name": "سطح فشرده‌سازی پویا",
@@ -31609,6 +31609,51 @@
       },
       "video": {
         "name": "ویدیو"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "ویدیو را به FullHD یا 4K ارتقا دهید و با درون‌یابی فریم، حرکت آن را روان کنید.",
+    "display_name": "Topaz Video Enhance",
+    "inputs": {
+      "interpolation_model": {
+        "name": "interpolation_model"
+      },
+      "upscaler_model": {
+        "name": "upscaler_model"
+      },
+      "upscaler_model_sharpness": {
+        "name": "sharpness"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "upscaler_resolution"
+      },
+      "video": {
+        "name": "video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "ویدیوی SDR را با Topaz Hyperion به HDR، یا ویدیوی ۸-بیتی را به ۱۰-بیتی تبدیل کنید. وضوح و نرخ فریم یکسان باقی می‌مانند.",
+    "display_name": "ویدیوی HDR و عمق بیت Topaz Hyperion",
+    "inputs": {
+      "model": {
+        "name": "model",
+        "tooltip": "HDR: ویدیوی SDR را به HDR ۱۰-بیتی (PQ، BT.2020) تبدیل می‌کند. عمق بیت: ویدیوی ۸-بیتی را به ۱۰-بیتی تبدیل می‌کند و آن را SDR نگه می‌دارد."
+      },
+      "video": {
+        "name": "video",
+        "tooltip": "تا ۹۰۰۰ فریم."
       }
     },
     "outputs": {

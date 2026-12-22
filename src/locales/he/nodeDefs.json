@@ -31580,7 +31580,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "הענק חיים חדשים לווידאו עם טכנולוגיית שדרוג ושחזור עוצמתית.",
-    "display_name": "Topaz Video Enhance",
+    "display_name": "Topaz Video Enhance (מדור קודם)",
     "inputs": {
       "dynamic_compression_level": {
         "name": "רמת דחיסה דינמית",
@@ -31609,6 +31609,51 @@
       },
       "video": {
         "name": "וידאו"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "הגדלת רזולוציית הווידאו ל-FullHD או ל-4K והחלקת תנועתו באמצעות אינטרפולציית פריימים.",
+    "display_name": "Topaz Video Enhance",
+    "inputs": {
+      "interpolation_model": {
+        "name": "interpolation_model"
+      },
+      "upscaler_model": {
+        "name": "upscaler_model"
+      },
+      "upscaler_model_sharpness": {
+        "name": "חדות"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "upscaler_resolution"
+      },
+      "video": {
+        "name": "וידאו"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "המרת וידאו SDR ל-HDR, או וידאו 8-bit ל-10-bit, באמצעות Topaz Hyperion. הרזולוציה וקצב הפריימים נשארים ללא שינוי.",
+    "display_name": "Topaz Hyperion Video HDR ועומק סיביות",
+    "inputs": {
+      "model": {
+        "name": "דגם",
+        "tooltip": "HDR: ממיר וידאו SDR ל-HDR של 10-bit (PQ, BT.2020). עומק סיביות: ממיר וידאו 8-bit ל-10-bit ושומר עליו כ-SDR."
+      },
+      "video": {
+        "name": "וידאו",
+        "tooltip": "עד 9000 פריימים."
       }
     },
     "outputs": {

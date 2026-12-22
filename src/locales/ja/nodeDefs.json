@@ -31580,7 +31580,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "強力なアップスケーリングと復元技術でビデオに新たな命を吹き込みます。",
-    "display_name": "Topaz Video Enhance",
+    "display_name": "Topaz Video Enhance（旧版）",
     "inputs": {
       "dynamic_compression_level": {
         "name": "ダイナミック圧縮レベル",
@@ -31609,6 +31609,51 @@
       },
       "video": {
         "name": "ビデオ"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "動画をフルHDまたは4Kにアップスケールし、フレーム補間で動きを滑らかにします。",
+    "display_name": "Topaz Video Enhance",
+    "inputs": {
+      "interpolation_model": {
+        "name": "補間モデル"
+      },
+      "upscaler_model": {
+        "name": "アップスケーラーモデル"
+      },
+      "upscaler_model_sharpness": {
+        "name": "シャープネス"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "アップスケーラー解像度"
+      },
+      "video": {
+        "name": "ビデオ"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "Topaz HyperionでSDR動画をHDRに、または8ビット動画を10ビットに変換します。解像度とフレームレートは変わりません。",
+    "display_name": "Topaz Hyperion Video HDRとビット深度",
+    "inputs": {
+      "model": {
+        "name": "モデル",
+        "tooltip": "HDR: SDR動画を10ビットHDR（PQ、BT.2020）に変換します。ビット深度: 8ビット動画を10ビットに変換し、SDRのまま維持します。"
+      },
+      "video": {
+        "name": "ビデオ",
+        "tooltip": "最大9000フレーム。"
       }
     },
     "outputs": {

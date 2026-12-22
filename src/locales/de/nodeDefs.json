@@ -31580,7 +31580,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "Verleihen Sie Videos mit leistungsstarker Upscaling- und Wiederherstellungstechnologie neues Leben.",
-    "display_name": "Topaz Video Enhance",
+    "display_name": "Topaz Video Enhance (Legacy)",
     "inputs": {
       "dynamic_compression_level": {
         "name": "Dynamische Komprimierungsstufe",
@@ -31609,6 +31609,51 @@
       },
       "video": {
         "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "Skalieren Sie Videos auf FullHD oder 4K hoch und glätten Sie ihre Bewegung mit Frame-Interpolation.",
+    "display_name": "Topaz Video Enhance",
+    "inputs": {
+      "interpolation_model": {
+        "name": "Interpolationsmodell"
+      },
+      "upscaler_model": {
+        "name": "Upscaler-Modell"
+      },
+      "upscaler_model_sharpness": {
+        "name": "Schärfe"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "Upscaler-Auflösung"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "Konvertieren Sie SDR-Videos mit Topaz Hyperion in HDR oder 8-Bit-Videos in 10-Bit. Auflösung und Framerate bleiben unverändert.",
+    "display_name": "Topaz Hyperion Video HDR & Bittiefe",
+    "inputs": {
+      "model": {
+        "name": "Modell",
+        "tooltip": "HDR: Konvertiert SDR-Videos in 10-Bit-HDR (PQ, BT.2020). Bittiefe: Konvertiert 8-Bit-Videos in 10-Bit und behält SDR bei."
+      },
+      "video": {
+        "name": "Video",
+        "tooltip": "Bis zu 9000 Frames."
       }
     },
     "outputs": {

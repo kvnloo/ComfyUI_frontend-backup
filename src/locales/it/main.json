@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "Come nuovo nodo {nodeType}",
     "assetDetails": "Dettagli dell'asset",
+    "assetId": "ID della risorsa",
+    "contentHash": "Hash del contenuto",
     "controls": "Controlli",
+    "copyAssetId": "Copia ID della risorsa",
+    "copyContentHash": "Copia hash del contenuto",
+    "copyFailed": "Impossibile copiare. Seleziona il testo e copialo manualmente.",
     "copyFileName": "Copia nome file",
     "createdOn": "Creato il {date}",
     "details": "Dettagli",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "Tieni premuto Shift per chiudere senza richiesta",
       "dirtyCloseReadOnly": "Non disponi dell'autorizzazione per salvare le modifiche ai file riportati di seguito. Chiudendo, le modifiche non salvate verranno eliminate.",
       "dirtyCloseReadOnlyTitle": "Chiudere senza salvare?",
+      "dirtyCloseSaveFailed": "Impossibile salvare \"{workflow}\". La scheda rimane aperta per mantenere le modifiche.",
+      "dirtyCloseSaveSessionEnded": "La sessione è terminata, quindi non è stato possibile salvare questo workflow. La scheda rimane aperta; accedi di nuovo per salvarlo.",
       "dirtyCloseTitle": "Salvare le modifiche?",
       "renamedButBookmarksNotUpdated": "Workflow rinominato, ma non è stato possibile aggiornare i segnalibri",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "I membri non vedranno più il saldo crediti"
       },
       "taxExemption": {
-        "approved": "Nessuna imposta sugli acquisti coperti dal {from} al {to}.",
+        "approved": "Certificato valido dal {from} al {to}.",
         "contactSupport": "Contatta il supporto",
         "declined": "Non abbiamo potuto accettare questo certificato, quindi l'imposta è ancora applicabile. Contatta il supporto se hai domande.",
         "dialog": {

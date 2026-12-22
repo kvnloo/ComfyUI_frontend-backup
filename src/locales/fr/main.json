@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "En tant que nouveau nœud {nodeType}",
     "assetDetails": "Détails de la ressource",
+    "assetId": "ID de la ressource",
+    "contentHash": "Hachage du contenu",
     "controls": "Commandes",
+    "copyAssetId": "Copier l’ID de la ressource",
+    "copyContentHash": "Copier le hachage du contenu",
+    "copyFailed": "Impossible de copier. Sélectionnez le texte et copiez-le vous-même.",
     "copyFileName": "Copier le nom du fichier",
     "createdOn": "Créé le {date}",
     "details": "Détails",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "Maintenez Shift pour fermer sans invite",
       "dirtyCloseReadOnly": "Vous n’êtes pas autorisé à enregistrer les modifications apportées aux fichiers ci-dessous. La fermeture annulera vos modifications non enregistrées.",
       "dirtyCloseReadOnlyTitle": "Fermer sans enregistrer ?",
+      "dirtyCloseSaveFailed": "Impossible d’enregistrer « {workflow} ». L’onglet reste ouvert afin de conserver vos modifications.",
+      "dirtyCloseSaveSessionEnded": "Votre session a expiré, ce workflow n’a donc pas pu être enregistré. L’onglet reste ouvert ; reconnectez-vous pour l’enregistrer.",
       "dirtyCloseTitle": "Enregistrer les modifications ?",
       "renamedButBookmarksNotUpdated": "Workflow renommé, mais vos favoris n’ont pas pu être mis à jour",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "Les membres ne verront plus le solde de crédits"
       },
       "taxExemption": {
-        "approved": "Aucune taxe sur les achats couverts du {from} au {to}.",
+        "approved": "Certificat valide du {from} au {to}.",
         "contactSupport": "Contacter l’assistance",
         "declined": "Nous n’avons pas pu accepter ce certificat, les taxes s’appliquent donc toujours. Contactez l’assistance si vous avez des questions.",
         "dialog": {

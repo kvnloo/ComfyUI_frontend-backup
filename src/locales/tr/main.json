@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "Yeni bir {nodeType} düğümü olarak",
     "assetDetails": "Varlık ayrıntıları",
+    "assetId": "Varlık kimliği",
+    "contentHash": "İçerik özeti",
     "controls": "Kontroller",
+    "copyAssetId": "Varlık kimliğini kopyala",
+    "copyContentHash": "İçerik özetini kopyala",
+    "copyFailed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
     "copyFileName": "Dosya adını kopyala",
     "createdOn": "{date} tarihinde oluşturuldu",
     "details": "Ayrıntılar",
@@ -6243,6 +6248,8 @@
       "dirtyCloseHint": "Sormadan kapatmak için Shift tuşunu basılı tutun",
       "dirtyCloseReadOnly": "Aşağıdaki dosyalardaki değişiklikleri kaydetme izniniz yok. Kapatmak, kaydedilmemiş değişikliklerinizi atar.",
       "dirtyCloseReadOnlyTitle": "Kaydetmeden kapatılsın mı?",
+      "dirtyCloseSaveFailed": "\"{workflow}\" kaydedilemedi. Değişiklikleriniz korunsun diye sekme açık kalacak.",
+      "dirtyCloseSaveSessionEnded": "Oturumunuz sona erdiği için bu iş akışı kaydedilemedi. Sekme açık kalacak; kaydetmek için yeniden oturum açın.",
       "dirtyCloseTitle": "Değişiklikler Kaydedilsin mi?",
       "renamedButBookmarksNotUpdated": "İş akışı yeniden adlandırıldı, ancak yer imleriniz güncellenemedi",
       "status": {
@@ -7659,7 +7666,7 @@
         "title": "Üyeler kredi bakiyesini artık göremeyecek"
       },
       "taxExemption": {
-        "approved": "{from} ile {to} tarihleri arasındaki kapsam dâhilindeki satın alımlarda vergi yoktur.",
+        "approved": "Sertifika {from} ile {to} arasında geçerlidir.",
         "contactSupport": "Destekle iletişime geç",
         "declined": "Bu belgeyi kabul edemedik, bu nedenle vergi hâlâ uygulanıyor. Sorularınız varsa destekle iletişime geçin.",
         "dialog": {
