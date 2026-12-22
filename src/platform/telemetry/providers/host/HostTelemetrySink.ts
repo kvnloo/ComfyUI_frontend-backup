@@ -117,12 +117,13 @@ import {
   CANCELLATION_STAGE_EVENTS,
   TelemetryEvents,
 } from '@comfyorg/telemetry/types'
+
+import { forwardDesktopRunImageOutput } from '@/platform/telemetry/desktopRunImageOutput'
 import {
   getHostProactiveGreetingBridge,
   hostProactiveGreetingProperties,
   reportHostProactiveGreetingFailure,
 } from '@/platform/telemetry/hostProactiveGreeting'
-import { forwardDesktopRunImageOutput } from '@/platform/telemetry/desktopRunImageOutput'
 import { getAgentPanelOpen } from '@/platform/telemetry/utils/getAgentPanelOpen'
 import { getExecutionContext } from '@/platform/telemetry/utils/getExecutionContext'
 import { normalizeSurveyResponses } from '@/platform/telemetry/utils/surveyNormalization'

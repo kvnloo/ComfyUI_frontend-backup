@@ -1,3 +1,4 @@
+import { useTelemetry } from '@comfyorg/telemetry'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -8,12 +9,11 @@ import {
   normalizeSearchAttribution,
   parseTemplateUrlOpenSource,
 } from '@/platform/telemetry/utils/searchAttribution'
-import { useTelemetry } from '@comfyorg/telemetry'
+import { useWorkflowTemplatesStore } from '@/platform/workflow/templates/repositories/workflowTemplatesStore'
+import { parsePromptPrefillParam } from '@/platform/workflow/templates/utils/promptPrefill'
 // oxlint-disable-next-line comfy/no-restricted-paths
 import { useCanvasStore } from '@/renderer/core/canvas/canvasStore'
 
-import { useWorkflowTemplatesStore } from '@/platform/workflow/templates/repositories/workflowTemplatesStore'
-import { parsePromptPrefillParam } from '@/platform/workflow/templates/utils/promptPrefill'
 import type { TemplateActivationOptions } from './useTemplateWorkflows'
 import { useTemplateWorkflows } from './useTemplateWorkflows'
 
