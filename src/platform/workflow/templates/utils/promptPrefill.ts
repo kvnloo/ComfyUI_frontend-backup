@@ -1,6 +1,7 @@
-import type { LGraph, LGraphNode } from '@/lib/litegraph/src/litegraph'
 import { toNodeId } from '@comfyorg/graph-model/nodeId'
 import type { IBaseWidget } from '@comfyorg/graph-model/widgets'
+
+import type { LGraph, LGraphNode } from '@/lib/litegraph/src/litegraph'
 
 const MAX_PROMPT_PREFILL_TEXT_LENGTH = 4096
 const MAX_PROMPT_PREFILL_PARAM_LENGTH = 8192

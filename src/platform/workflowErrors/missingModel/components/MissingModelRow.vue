@@ -391,6 +391,7 @@ import { useCopyToClipboard } from '@/composables/useCopyToClipboard'
 import { useModelUpload } from '@/platform/assets/composables/useModelUpload'
 import type { UploadModelDialogContext } from '@/platform/assets/types/modelImport'
 import { isCloud } from '@/platform/distribution/types'
+import { trackMissingModelsUserAction } from '@/platform/telemetry/utils/missingModelTelemetry'
 import { useAskAgentPort } from '@/platform/workflowErrors/askAgentPort'
 import MissingModelDownloadProgress from '@/platform/workflowErrors/missingModel/components/MissingModelDownloadProgress.vue'
 import { useMissingModelDownload } from '@/platform/workflowErrors/missingModel/composables/useMissingModelDownload'
@@ -411,7 +412,6 @@ import type { MissingModelViewModel } from '@/platform/workflowErrors/missingMod
 import { buildMissingModelErrorContext } from '@/platform/workflowErrors/panel/buildAgentErrorContext'
 import { selectionEmphasisClass } from '@/platform/workflowErrors/panel/selectionEmphasis'
 import { formatSize } from '@/utils/formatUtil'
-import { trackMissingModelsUserAction } from '@/platform/telemetry/utils/missingModelTelemetry'
 
 const {
   model,

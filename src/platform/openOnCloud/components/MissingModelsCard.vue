@@ -113,11 +113,11 @@ import type {
   LocalModelUploadFailure,
   MissingModel,
 } from '@/platform/openOnCloud/stores/localModelUploadStore'
-import DeploymentDialogFrame from '@/platform/workspace/components/DeploymentDialogFrame.vue'
 import {
   trackMissingModelsImpression,
   trackMissingModelsUserAction,
 } from '@/platform/telemetry/utils/missingModelTelemetry'
+import DeploymentDialogFrame from '@/platform/workspace/components/DeploymentDialogFrame.vue'
 
 const {
   models,
