@@ -3224,11 +3224,11 @@ describe('project workflows panel integration', () => {
       return fromPartial({})
     })
 
-    await service.afterLoadNewGraph(
-      'imported-portrait',
-      importedGraph,
-      mockGraph,
-    )
+    await service.afterLoadNewGraph({
+      value: 'imported-portrait',
+      workflowData: importedGraph,
+      graph: mockGraph,
+    })
 
     const opened = store.activeWorkflow
     assert(opened)
@@ -3304,11 +3304,11 @@ describe('project workflows panel integration', () => {
       ),
     )
 
-    await service.afterLoadNewGraph(
-      'imported-portrait',
-      importedGraph,
-      mockGraph,
-    )
+    await service.afterLoadNewGraph({
+      value: 'imported-portrait',
+      workflowData: importedGraph,
+      graph: mockGraph,
+    })
 
     const opened = store.activeWorkflow
     assert(opened)
