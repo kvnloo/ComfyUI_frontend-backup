@@ -76,6 +76,21 @@ function blockAndRecord({ unexpected, violation }: NetworkPolicy) {
   }
 }
 
+/**
+ * Stops the app before its mocks are dropped. A page that is still running
+ * keeps issuing requests (release notes, token refreshes, lazy chunks) that
+ * the spec never waits for, and once the routes are gone they are blocked and
+ * recorded as violations. Requests made until the navigation still go
+ * through the spec's mocks.
+ */
+async function stopPage(page: Page) {
+  try {
+    await page.goto('about:blank')
+  } catch (error) {
+    if (!page.isClosed()) throw error
+  }
+}
+
 async function blockPage(page: Page, block: (route: Route) => Promise<void>) {
   try {
     await page.unrouteAll({ behavior: 'ignoreErrors' })
@@ -90,6 +105,7 @@ async function dropRoutesInFlight(
   networkPolicy: NetworkPolicy,
 ) {
   const block = blockAndRecord(networkPolicy)
+  for (const page of context.pages()) await stopPage(page)
   for (const page of context.pages()) await blockPage(page, block)
   await context.unrouteAll({ behavior: 'ignoreErrors' })
   await context.route('**/*', block)
