@@ -2060,7 +2060,7 @@
       },
       "model": {
         "name": "モデル",
-        "tooltip": "最新モデルにはSeedance 2.6（最大30秒の720p～4k動画）、低コストの720p・1080pで最大30秒の動画にはSeedance 2.6 Flash、最大30秒の480p～4k動画にはSeedance 2.5、迅速な480pプレビューにはSeedance 2.5 Draft（draft_task_idをSeedance 2.5 Draft to Final Videoノードで使用すると1080pまたは4kの最終版をレンダリング）、最大30秒の480p・720p動画にはSeedance 2.5 Flash、最高品質および4kにはSeedance 2.0、速度最適化にはFast、最速・最低コストの生成にはMiniを使用します。"
+        "tooltip": "Seedance 2.6：最新モデル向け。最大30秒の720p～4k動画に対応。Seedance 2.6 Flash：低コストで最大30秒の480p～1080p動画に対応。Seedance 2.5：最大30秒の480p～4k動画に対応。Seedance 2.5 Draft：高速な480pプレビュー向け。draft_task_idを使用して、Seedance 2.5 Draft to Final Videoノードで1080pまたは4kの最終版をレンダリングします。Seedance 2.5 Flash：最大30秒の480pおよび720p動画に対応。Seedance 2.0：最高品質および4k向け。Fast：速度最適化向け。Mini：最速かつ最低コストの生成向け。"
       },
       "model_duration": {
         "name": "継続時間"
@@ -2105,7 +2105,7 @@
       },
       "model": {
         "name": "モデル",
-        "tooltip": "最新モデルにはSeedance 2.6（最大30秒の720p～4k動画）、低コストの720p・1080pで最大30秒の動画にはSeedance 2.6 Flash、最大30秒の480p～4k動画にはSeedance 2.5、迅速な480pプレビューにはSeedance 2.5 Draft（draft_task_idをSeedance 2.5 Draft to Final Videoノードで使用すると1080pまたは4kの最終版をレンダリング）、最大30秒の480p・720p動画にはSeedance 2.5 Flash、最高品質および4kにはSeedance 2.0、速度最適化にはFast、最速・最低コストの生成にはMiniを使用します。"
+        "tooltip": "Seedance 2.6：最新モデル向け。最大30秒の720p～4k動画に対応。Seedance 2.6 Flash：低コストで最大30秒の480p～1080p動画に対応。Seedance 2.5：最大30秒の480p～4k動画に対応。Seedance 2.5 Draft：高速な480pプレビュー向け。draft_task_idを使用して、Seedance 2.5 Draft to Final Videoノードで1080pまたは4kの最終版をレンダリングします。Seedance 2.5 Flash：最大30秒の480pおよび720p動画に対応。Seedance 2.0：最高品質および4k向け。Fast：速度最適化向け。Mini：最速かつ最低コストの生成向け。"
       },
       "model_auto_downscale": {
         "name": "自動ダウンスケール"
@@ -2158,7 +2158,7 @@
       },
       "model": {
         "name": "モデル",
-        "tooltip": "最新モデルにはSeedance 2.6（最大30秒の720p～4k動画）、低コストの720p・1080pで最大30秒の動画にはSeedance 2.6 Flash、最大30秒の480p～4k動画にはSeedance 2.5、迅速な480pプレビューにはSeedance 2.5 Draft（draft_task_idをSeedance 2.5 Draft to Final Videoノードで使用すると1080pまたは4kの最終版をレンダリング）、最大30秒の480p・720p動画にはSeedance 2.5 Flash、最高品質および4kにはSeedance 2.0、速度最適化にはFast、最速・最低コストの生成にはMiniを使用します。"
+        "tooltip": "Seedance 2.6：最新モデル向け。最大30秒の720p～4k動画に対応。Seedance 2.6 Flash：低コストで最大30秒の480p～1080p動画に対応。Seedance 2.5：最大30秒の480p～4k動画に対応。Seedance 2.5 Draft：高速な480pプレビュー向け。draft_task_idを使用して、Seedance 2.5 Draft to Final Videoノードで1080pまたは4kの最終版をレンダリングします。Seedance 2.5 Flash：最大30秒の480pおよび720p動画に対応。Seedance 2.0：最高品質および4k向け。Fast：速度最適化向け。Mini：最速かつ最低コストの生成向け。"
       },
       "model_auto_downscale": {
         "name": "自動ダウンスケール"
@@ -2215,7 +2215,7 @@
       },
       "model": {
         "name": "モデル",
-        "tooltip": "最新モデルにはSeedance 2.6（最大30秒の720p～4k動画）、低コストの720p・1080pで最大30秒の動画にはSeedance 2.6 Flash、最大30秒の480p～4k動画にはSeedance 2.5、迅速な480pプレビューにはSeedance 2.5 Draft（draft_task_idをSeedance 2.5 Draft to Final Videoノードで使用すると1080pまたは4kの最終版をレンダリング）、最大30秒の480p・720p動画にはSeedance 2.5 Flash、最高品質および4kにはSeedance 2.0、速度最適化にはFast、最速・最低コストの生成にはMiniを使用します。"
+        "tooltip": "Seedance 2.6：最新モデル向け。最大30秒の720p～4k動画に対応。Seedance 2.6 Flash：低コストで最大30秒の480p～1080p動画に対応。Seedance 2.5：最大30秒の480p～4k動画に対応。Seedance 2.5 Draft：高速な480pプレビュー向け。draft_task_idを使用して、Seedance 2.5 Draft to Final Videoノードで1080pまたは4kの最終版をレンダリングします。Seedance 2.5 Flash：最大30秒の480pおよび720p動画に対応。Seedance 2.0：最高品質および4k向け。Fast：速度最適化向け。Mini：最速かつ最低コストの生成向け。"
       },
       "model_duration": {
         "name": "継続時間"

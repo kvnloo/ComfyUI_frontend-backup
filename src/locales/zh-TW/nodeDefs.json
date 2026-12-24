@@ -2060,7 +2060,7 @@
       },
       "model": {
         "name": "模型",
-        "tooltip": "Seedance 2.6 適用於最新模型，可生成最長 30 秒的 720p 至 4k 影片；Seedance 2.6 Flash 適用於成本較低、最長 30 秒的 720p 與 1080p 影片；Seedance 2.5 適用於最長 30 秒的 480p 至 4k 影片；Seedance 2.5 Draft 可快速產生 480p 預覽，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 節點中渲染為 1080p 或 4k 最終影片；Seedance 2.5 Flash 適用於最長 30 秒的 480p 與 720p 影片；Seedance 2.0 提供最高品質與 4k；Fast 針對速度最佳化；Mini 提供最快、成本最低的生成。"
+        "tooltip": "Seedance 2.6：最新模型，可產生最長 30 秒、720p 至 4k 的影片；Seedance 2.6 Flash：可產生最長 30 秒、成本較低的 480p 至 1080p 影片；Seedance 2.5：可產生最長 30 秒、480p 至 4k 的影片；Seedance 2.5 Draft：可快速產生 480p 預覽，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 節點中算繪為 1080p 或 4k 的最終影片；Seedance 2.5 Flash：可產生最長 30 秒、480p 與 720p 的影片；Seedance 2.0：提供最高品質與 4k；Fast：針對速度最佳化；Mini：最快速、成本最低的生成。"
       },
       "model_duration": {
         "name": "時長"
@@ -2105,7 +2105,7 @@
       },
       "model": {
         "name": "模型",
-        "tooltip": "Seedance 2.6 適用於最新模型，可生成最長 30 秒的 720p 至 4k 影片；Seedance 2.6 Flash 適用於成本較低、最長 30 秒的 720p 與 1080p 影片；Seedance 2.5 適用於最長 30 秒的 480p 至 4k 影片；Seedance 2.5 Draft 可快速產生 480p 預覽，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 節點中渲染為 1080p 或 4k 最終影片；Seedance 2.5 Flash 適用於最長 30 秒的 480p 與 720p 影片；Seedance 2.0 提供最高品質與 4k；Fast 針對速度最佳化；Mini 提供最快、成本最低的生成。"
+        "tooltip": "Seedance 2.6：最新模型，可產生最長 30 秒、720p 至 4k 的影片；Seedance 2.6 Flash：可產生最長 30 秒、成本較低的 480p 至 1080p 影片；Seedance 2.5：可產生最長 30 秒、480p 至 4k 的影片；Seedance 2.5 Draft：可快速產生 480p 預覽，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 節點中算繪為 1080p 或 4k 的最終影片；Seedance 2.5 Flash：可產生最長 30 秒、480p 與 720p 的影片；Seedance 2.0：提供最高品質與 4k；Fast：針對速度最佳化；Mini：最快速、成本最低的生成。"
       },
       "model_auto_downscale": {
         "name": "自動縮小"
@@ -2158,7 +2158,7 @@
       },
       "model": {
         "name": "模型",
-        "tooltip": "Seedance 2.6 適用於最新模型，可生成最長 30 秒的 720p 至 4k 影片；Seedance 2.6 Flash 適用於成本較低、最長 30 秒的 720p 與 1080p 影片；Seedance 2.5 適用於最長 30 秒的 480p 至 4k 影片；Seedance 2.5 Draft 可快速產生 480p 預覽，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 節點中渲染為 1080p 或 4k 最終影片；Seedance 2.5 Flash 適用於最長 30 秒的 480p 與 720p 影片；Seedance 2.0 提供最高品質與 4k；Fast 針對速度最佳化；Mini 提供最快、成本最低的生成。"
+        "tooltip": "Seedance 2.6：最新模型，可產生最長 30 秒、720p 至 4k 的影片；Seedance 2.6 Flash：可產生最長 30 秒、成本較低的 480p 至 1080p 影片；Seedance 2.5：可產生最長 30 秒、480p 至 4k 的影片；Seedance 2.5 Draft：可快速產生 480p 預覽，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 節點中算繪為 1080p 或 4k 的最終影片；Seedance 2.5 Flash：可產生最長 30 秒、480p 與 720p 的影片；Seedance 2.0：提供最高品質與 4k；Fast：針對速度最佳化；Mini：最快速、成本最低的生成。"
       },
       "model_auto_downscale": {
         "name": "自動縮小"
@@ -2215,7 +2215,7 @@
       },
       "model": {
         "name": "模型",
-        "tooltip": "Seedance 2.6 適用於最新模型，可生成最長 30 秒的 720p 至 4k 影片；Seedance 2.6 Flash 適用於成本較低、最長 30 秒的 720p 與 1080p 影片；Seedance 2.5 適用於最長 30 秒的 480p 至 4k 影片；Seedance 2.5 Draft 可快速產生 480p 預覽，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 節點中渲染為 1080p 或 4k 最終影片；Seedance 2.5 Flash 適用於最長 30 秒的 480p 與 720p 影片；Seedance 2.0 提供最高品質與 4k；Fast 針對速度最佳化；Mini 提供最快、成本最低的生成。"
+        "tooltip": "Seedance 2.6：最新模型，可產生最長 30 秒、720p 至 4k 的影片；Seedance 2.6 Flash：可產生最長 30 秒、成本較低的 480p 至 1080p 影片；Seedance 2.5：可產生最長 30 秒、480p 至 4k 的影片；Seedance 2.5 Draft：可快速產生 480p 預覽，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 節點中算繪為 1080p 或 4k 的最終影片；Seedance 2.5 Flash：可產生最長 30 秒、480p 與 720p 的影片；Seedance 2.0：提供最高品質與 4k；Fast：針對速度最佳化；Mini：最快速、成本最低的生成。"
       },
       "model_duration": {
         "name": "時長"

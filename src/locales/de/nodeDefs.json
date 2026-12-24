@@ -2060,7 +2060,7 @@
       },
       "model": {
         "name": "model",
-        "tooltip": "Seedance 2.6 für das neueste Modell, 720p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.6 Flash für kostengünstigere 720p- und 1080p-Videos mit bis zu 30 Sekunden; Seedance 2.5 für 480p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren draft_task_id das 1080p- oder 4k-Endergebnis im Node „Seedance 2.5 Draft to Final Video“ rendert; Seedance 2.5 Flash für 480p- und 720p-Videos mit bis zu 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast für Geschwindigkeitsoptimierung; Mini für die schnellste und kostengünstigste Generierung."
+        "tooltip": "Seedance 2.6 für das neueste Modell, 720p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.6 Flash für kostengünstigere 480p- bis 1080p-Videos mit bis zu 30 Sekunden; Seedance 2.5 für 480p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren draft_task_id das finale Video in 1080p oder 4k im Node Seedance 2.5 Draft to Final Video rendert; Seedance 2.5 Flash für 480p- und 720p-Videos mit bis zu 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast zur Geschwindigkeitsoptimierung; Mini für die schnellste, kostengünstigste Generierung."
       },
       "model_duration": {
         "name": "Dauer"
@@ -2105,7 +2105,7 @@
       },
       "model": {
         "name": "Modell",
-        "tooltip": "Seedance 2.6 für das neueste Modell, 720p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.6 Flash für kostengünstigere 720p- und 1080p-Videos mit bis zu 30 Sekunden; Seedance 2.5 für 480p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren draft_task_id das 1080p- oder 4k-Endergebnis im Node „Seedance 2.5 Draft to Final Video“ rendert; Seedance 2.5 Flash für 480p- und 720p-Videos mit bis zu 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast für Geschwindigkeitsoptimierung; Mini für die schnellste und kostengünstigste Generierung."
+        "tooltip": "Seedance 2.6 für das neueste Modell, 720p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.6 Flash für kostengünstigere 480p- bis 1080p-Videos mit bis zu 30 Sekunden; Seedance 2.5 für 480p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren draft_task_id das finale Video in 1080p oder 4k im Node Seedance 2.5 Draft to Final Video rendert; Seedance 2.5 Flash für 480p- und 720p-Videos mit bis zu 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast zur Geschwindigkeitsoptimierung; Mini für die schnellste, kostengünstigste Generierung."
       },
       "model_auto_downscale": {
         "name": "auto_downscale"
@@ -2158,7 +2158,7 @@
       },
       "model": {
         "name": "Modell",
-        "tooltip": "Seedance 2.6 für das neueste Modell, 720p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.6 Flash für kostengünstigere 720p- und 1080p-Videos mit bis zu 30 Sekunden; Seedance 2.5 für 480p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren draft_task_id das 1080p- oder 4k-Endergebnis im Node „Seedance 2.5 Draft to Final Video“ rendert; Seedance 2.5 Flash für 480p- und 720p-Videos mit bis zu 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast für Geschwindigkeitsoptimierung; Mini für die schnellste und kostengünstigste Generierung."
+        "tooltip": "Seedance 2.6 für das neueste Modell, 720p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.6 Flash für kostengünstigere 480p- bis 1080p-Videos mit bis zu 30 Sekunden; Seedance 2.5 für 480p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren draft_task_id das finale Video in 1080p oder 4k im Node Seedance 2.5 Draft to Final Video rendert; Seedance 2.5 Flash für 480p- und 720p-Videos mit bis zu 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast zur Geschwindigkeitsoptimierung; Mini für die schnellste, kostengünstigste Generierung."
       },
       "model_auto_downscale": {
         "name": "auto_downscale"
@@ -2215,7 +2215,7 @@
       },
       "model": {
         "name": "Modell",
-        "tooltip": "Seedance 2.6 für das neueste Modell, 720p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.6 Flash für kostengünstigere 720p- und 1080p-Videos mit bis zu 30 Sekunden; Seedance 2.5 für 480p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren draft_task_id das 1080p- oder 4k-Endergebnis im Node „Seedance 2.5 Draft to Final Video“ rendert; Seedance 2.5 Flash für 480p- und 720p-Videos mit bis zu 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast für Geschwindigkeitsoptimierung; Mini für die schnellste und kostengünstigste Generierung."
+        "tooltip": "Seedance 2.6 für das neueste Modell, 720p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.6 Flash für kostengünstigere 480p- bis 1080p-Videos mit bis zu 30 Sekunden; Seedance 2.5 für 480p- bis 4k-Videos mit bis zu 30 Sekunden; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren draft_task_id das finale Video in 1080p oder 4k im Node Seedance 2.5 Draft to Final Video rendert; Seedance 2.5 Flash für 480p- und 720p-Videos mit bis zu 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast zur Geschwindigkeitsoptimierung; Mini für die schnellste, kostengünstigste Generierung."
       },
       "model_duration": {
         "name": "Dauer"

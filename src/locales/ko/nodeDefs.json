@@ -2060,7 +2060,7 @@
       },
       "model": {
         "name": "model",
-        "tooltip": "최신 모델용 Seedance 2.6: 최대 30초 길이의 720p~4k 동영상; 더 저렴한 최대 30초 길이의 720p 및 1080p 동영상용 Seedance 2.6 Flash; 최대 30초 길이의 480p~4k 동영상용 Seedance 2.5; 빠른 480p 미리보기용 Seedance 2.5 Draft—draft_task_id는 Seedance 2.5 Draft to Final Video 노드에서 1080p 또는 4k 최종 결과를 렌더링합니다; 최대 30초 길이의 480p 및 720p 동영상용 Seedance 2.5 Flash; 최고 품질 및 4k용 Seedance 2.0; 속도 최적화용 Fast; 가장 빠르고 가장 저렴한 생성을 위한 Mini."
+        "tooltip": "최신 모델에는 Seedance 2.6: 최대 30초의 720p~4k 동영상; 더 저렴한 비용의 최대 30초 480p~1080p 동영상에는 Seedance 2.6 Flash; 최대 30초의 480p~4k 동영상에는 Seedance 2.5; 빠른 480p 미리보기에는 Seedance 2.5 Draft이며, 이의 draft_task_id는 Seedance 2.5 Draft to Final Video 노드에서 1080p 또는 4k 최종 결과를 렌더링합니다; 최대 30초의 480p 및 720p 동영상에는 Seedance 2.5 Flash; 최고 품질 및 4k에는 Seedance 2.0; 속도 최적화에는 Fast; 가장 빠르고 비용이 가장 낮은 생성에는 Mini."
       },
       "model_duration": {
         "name": "duration"
@@ -2105,7 +2105,7 @@
       },
       "model": {
         "name": "model",
-        "tooltip": "최신 모델용 Seedance 2.6: 최대 30초 길이의 720p~4k 동영상; 더 저렴한 최대 30초 길이의 720p 및 1080p 동영상용 Seedance 2.6 Flash; 최대 30초 길이의 480p~4k 동영상용 Seedance 2.5; 빠른 480p 미리보기용 Seedance 2.5 Draft—draft_task_id는 Seedance 2.5 Draft to Final Video 노드에서 1080p 또는 4k 최종 결과를 렌더링합니다; 최대 30초 길이의 480p 및 720p 동영상용 Seedance 2.5 Flash; 최고 품질 및 4k용 Seedance 2.0; 속도 최적화용 Fast; 가장 빠르고 가장 저렴한 생성을 위한 Mini."
+        "tooltip": "최신 모델에는 Seedance 2.6: 최대 30초의 720p~4k 동영상; 더 저렴한 비용의 최대 30초 480p~1080p 동영상에는 Seedance 2.6 Flash; 최대 30초의 480p~4k 동영상에는 Seedance 2.5; 빠른 480p 미리보기에는 Seedance 2.5 Draft이며, 이의 draft_task_id는 Seedance 2.5 Draft to Final Video 노드에서 1080p 또는 4k 최종 결과를 렌더링합니다; 최대 30초의 480p 및 720p 동영상에는 Seedance 2.5 Flash; 최고 품질 및 4k에는 Seedance 2.0; 속도 최적화에는 Fast; 가장 빠르고 비용이 가장 낮은 생성에는 Mini."
       },
       "model_auto_downscale": {
         "name": "auto_downscale"
@@ -2158,7 +2158,7 @@
       },
       "model": {
         "name": "모델",
-        "tooltip": "최신 모델용 Seedance 2.6: 최대 30초 길이의 720p~4k 동영상; 더 저렴한 최대 30초 길이의 720p 및 1080p 동영상용 Seedance 2.6 Flash; 최대 30초 길이의 480p~4k 동영상용 Seedance 2.5; 빠른 480p 미리보기용 Seedance 2.5 Draft—draft_task_id는 Seedance 2.5 Draft to Final Video 노드에서 1080p 또는 4k 최종 결과를 렌더링합니다; 최대 30초 길이의 480p 및 720p 동영상용 Seedance 2.5 Flash; 최고 품질 및 4k용 Seedance 2.0; 속도 최적화용 Fast; 가장 빠르고 가장 저렴한 생성을 위한 Mini."
+        "tooltip": "최신 모델에는 Seedance 2.6: 최대 30초의 720p~4k 동영상; 더 저렴한 비용의 최대 30초 480p~1080p 동영상에는 Seedance 2.6 Flash; 최대 30초의 480p~4k 동영상에는 Seedance 2.5; 빠른 480p 미리보기에는 Seedance 2.5 Draft이며, 이의 draft_task_id는 Seedance 2.5 Draft to Final Video 노드에서 1080p 또는 4k 최종 결과를 렌더링합니다; 최대 30초의 480p 및 720p 동영상에는 Seedance 2.5 Flash; 최고 품질 및 4k에는 Seedance 2.0; 속도 최적화에는 Fast; 가장 빠르고 비용이 가장 낮은 생성에는 Mini."
       },
       "model_auto_downscale": {
         "name": "auto_downscale"
@@ -2215,7 +2215,7 @@
       },
       "model": {
         "name": "model",
-        "tooltip": "최신 모델용 Seedance 2.6: 최대 30초 길이의 720p~4k 동영상; 더 저렴한 최대 30초 길이의 720p 및 1080p 동영상용 Seedance 2.6 Flash; 최대 30초 길이의 480p~4k 동영상용 Seedance 2.5; 빠른 480p 미리보기용 Seedance 2.5 Draft—draft_task_id는 Seedance 2.5 Draft to Final Video 노드에서 1080p 또는 4k 최종 결과를 렌더링합니다; 최대 30초 길이의 480p 및 720p 동영상용 Seedance 2.5 Flash; 최고 품질 및 4k용 Seedance 2.0; 속도 최적화용 Fast; 가장 빠르고 가장 저렴한 생성을 위한 Mini."
+        "tooltip": "최신 모델에는 Seedance 2.6: 최대 30초의 720p~4k 동영상; 더 저렴한 비용의 최대 30초 480p~1080p 동영상에는 Seedance 2.6 Flash; 최대 30초의 480p~4k 동영상에는 Seedance 2.5; 빠른 480p 미리보기에는 Seedance 2.5 Draft이며, 이의 draft_task_id는 Seedance 2.5 Draft to Final Video 노드에서 1080p 또는 4k 최종 결과를 렌더링합니다; 최대 30초의 480p 및 720p 동영상에는 Seedance 2.5 Flash; 최고 품질 및 4k에는 Seedance 2.0; 속도 최적화에는 Fast; 가장 빠르고 비용이 가장 낮은 생성에는 Mini."
       },
       "model_duration": {
         "name": "duration"

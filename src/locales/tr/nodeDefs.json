@@ -2060,7 +2060,7 @@
       },
       "model": {
         "name": "model",
-        "tooltip": "En yeni model için Seedance 2.6, 30 saniyeye kadar 720p ila 4k videolar; daha düşük maliyetli, 30 saniyeye kadar 720p ve 1080p videolar için Seedance 2.6 Flash; 30 saniyeye kadar 480p ila 4k videolar için Seedance 2.5; draft_task_id'si Seedance 2.5 Draft to Final Video düğümünde 1080p veya 4k nihai videoyu oluşturan hızlı bir 480p önizleme için Seedance 2.5 Draft; 30 saniyeye kadar 480p ve 720p videolar için Seedance 2.5 Flash; en yüksek kalite ve 4k için Seedance 2.0; hız optimizasyonu için Fast; en hızlı, en düşük maliyetli üretim için Mini."
+        "tooltip": "En yeni model için Seedance 2.6, 30 saniyeye kadar 720p ila 4k videolar; daha düşük maliyetli, 30 saniyeye kadar 480p ila 1080p videolar için Seedance 2.6 Flash; 30 saniyeye kadar 480p ila 4k videolar için Seedance 2.5; Seedance 2.5 Draft to Final Video düğümünde 1080p veya 4k nihai videoyu oluşturan bir draft_task_id'ye sahip hızlı bir 480p önizleme için Seedance 2.5 Draft; 30 saniyeye kadar 480p ve 720p videolar için Seedance 2.5 Flash; maksimum kalite ve 4k için Seedance 2.0; hız optimizasyonu için Fast; en hızlı, en düşük maliyetli üretim için Mini."
       },
       "model_duration": {
         "name": "süre"
@@ -2105,7 +2105,7 @@
       },
       "model": {
         "name": "model",
-        "tooltip": "En yeni model için Seedance 2.6, 30 saniyeye kadar 720p ila 4k videolar; daha düşük maliyetli, 30 saniyeye kadar 720p ve 1080p videolar için Seedance 2.6 Flash; 30 saniyeye kadar 480p ila 4k videolar için Seedance 2.5; draft_task_id'si Seedance 2.5 Draft to Final Video düğümünde 1080p veya 4k nihai videoyu oluşturan hızlı bir 480p önizleme için Seedance 2.5 Draft; 30 saniyeye kadar 480p ve 720p videolar için Seedance 2.5 Flash; en yüksek kalite ve 4k için Seedance 2.0; hız optimizasyonu için Fast; en hızlı, en düşük maliyetli üretim için Mini."
+        "tooltip": "En yeni model için Seedance 2.6, 30 saniyeye kadar 720p ila 4k videolar; daha düşük maliyetli, 30 saniyeye kadar 480p ila 1080p videolar için Seedance 2.6 Flash; 30 saniyeye kadar 480p ila 4k videolar için Seedance 2.5; Seedance 2.5 Draft to Final Video düğümünde 1080p veya 4k nihai videoyu oluşturan bir draft_task_id'ye sahip hızlı bir 480p önizleme için Seedance 2.5 Draft; 30 saniyeye kadar 480p ve 720p videolar için Seedance 2.5 Flash; maksimum kalite ve 4k için Seedance 2.0; hız optimizasyonu için Fast; en hızlı, en düşük maliyetli üretim için Mini."
       },
       "model_auto_downscale": {
         "name": "otomatik_küçültme"
@@ -2158,7 +2158,7 @@
       },
       "model": {
         "name": "model",
-        "tooltip": "En yeni model için Seedance 2.6, 30 saniyeye kadar 720p ila 4k videolar; daha düşük maliyetli, 30 saniyeye kadar 720p ve 1080p videolar için Seedance 2.6 Flash; 30 saniyeye kadar 480p ila 4k videolar için Seedance 2.5; draft_task_id'si Seedance 2.5 Draft to Final Video düğümünde 1080p veya 4k nihai videoyu oluşturan hızlı bir 480p önizleme için Seedance 2.5 Draft; 30 saniyeye kadar 480p ve 720p videolar için Seedance 2.5 Flash; en yüksek kalite ve 4k için Seedance 2.0; hız optimizasyonu için Fast; en hızlı, en düşük maliyetli üretim için Mini."
+        "tooltip": "En yeni model için Seedance 2.6, 30 saniyeye kadar 720p ila 4k videolar; daha düşük maliyetli, 30 saniyeye kadar 480p ila 1080p videolar için Seedance 2.6 Flash; 30 saniyeye kadar 480p ila 4k videolar için Seedance 2.5; Seedance 2.5 Draft to Final Video düğümünde 1080p veya 4k nihai videoyu oluşturan bir draft_task_id'ye sahip hızlı bir 480p önizleme için Seedance 2.5 Draft; 30 saniyeye kadar 480p ve 720p videolar için Seedance 2.5 Flash; maksimum kalite ve 4k için Seedance 2.0; hız optimizasyonu için Fast; en hızlı, en düşük maliyetli üretim için Mini."
       },
       "model_auto_downscale": {
         "name": "auto_downscale"
@@ -2215,7 +2215,7 @@
       },
       "model": {
         "name": "model",
-        "tooltip": "En yeni model için Seedance 2.6, 30 saniyeye kadar 720p ila 4k videolar; daha düşük maliyetli, 30 saniyeye kadar 720p ve 1080p videolar için Seedance 2.6 Flash; 30 saniyeye kadar 480p ila 4k videolar için Seedance 2.5; draft_task_id'si Seedance 2.5 Draft to Final Video düğümünde 1080p veya 4k nihai videoyu oluşturan hızlı bir 480p önizleme için Seedance 2.5 Draft; 30 saniyeye kadar 480p ve 720p videolar için Seedance 2.5 Flash; en yüksek kalite ve 4k için Seedance 2.0; hız optimizasyonu için Fast; en hızlı, en düşük maliyetli üretim için Mini."
+        "tooltip": "En yeni model için Seedance 2.6, 30 saniyeye kadar 720p ila 4k videolar; daha düşük maliyetli, 30 saniyeye kadar 480p ila 1080p videolar için Seedance 2.6 Flash; 30 saniyeye kadar 480p ila 4k videolar için Seedance 2.5; Seedance 2.5 Draft to Final Video düğümünde 1080p veya 4k nihai videoyu oluşturan bir draft_task_id'ye sahip hızlı bir 480p önizleme için Seedance 2.5 Draft; 30 saniyeye kadar 480p ve 720p videolar için Seedance 2.5 Flash; maksimum kalite ve 4k için Seedance 2.0; hız optimizasyonu için Fast; en hızlı, en düşük maliyetli üretim için Mini."
       },
       "model_duration": {
         "name": "süre"
