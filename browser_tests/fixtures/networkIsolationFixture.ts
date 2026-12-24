@@ -20,6 +20,7 @@ import type {
   Page,
   Request,
   Route,
+  TestInfo,
 } from '@playwright/test'
 import { expect, test as base } from '@playwright/test'
 import { config as dotenvConfig } from 'dotenv'
@@ -76,39 +77,51 @@ function blockAndRecord({ unexpected, violation }: NetworkPolicy) {
   }
 }
 
-/**
- * Stops the app before its mocks are dropped. A page that is still running
- * keeps issuing requests (release notes, token refreshes, lazy chunks) that
- * the spec never waits for, and once the routes are gone they are blocked and
- * recorded as violations. Requests made until the navigation still go
- * through the spec's mocks.
- */
-async function stopPage(page: Page) {
+function blockSilently(route: Route) {
+  return route.abort('blockedbyclient')
+}
+
+async function unlessClosed(page: Page, action: () => Promise<unknown>) {
   try {
-    await page.goto('about:blank')
+    await action()
   } catch (error) {
     if (!page.isClosed()) throw error
   }
 }
 
-async function blockPage(page: Page, block: (route: Route) => Promise<void>) {
-  try {
-    await page.unrouteAll({ behavior: 'ignoreErrors' })
-    await page.route('**/*', block)
-  } catch (error) {
-    if (!page.isClosed()) throw error
-  }
+async function swapRoutes(
+  target: Page | BrowserContext,
+  block: (route: Route) => Promise<void>,
+) {
+  await Promise.all([
+    target.unrouteAll({ behavior: 'ignoreErrors' }),
+    target.route('**/*', block),
+  ])
+}
+
+async function blockAllRequests(
+  context: BrowserContext,
+  block: (route: Route) => Promise<void>,
+) {
+  for (const page of context.pages())
+    await unlessClosed(page, () => swapRoutes(page, block))
+  await swapRoutes(context, block)
 }
 
 async function dropRoutesInFlight(
   context: BrowserContext,
   networkPolicy: NetworkPolicy,
+  testInfo: TestInfo,
 ) {
-  const block = blockAndRecord(networkPolicy)
-  for (const page of context.pages()) await stopPage(page)
-  for (const page of context.pages()) await blockPage(page, block)
-  await context.unrouteAll({ behavior: 'ignoreErrors' })
-  await context.route('**/*', block)
+  const keepPagesForFailureSnapshot =
+    testInfo.status !== testInfo.expectedStatus
+  if (keepPagesForFailureSnapshot) {
+    await blockAllRequests(context, blockSilently)
+    return
+  }
+  for (const page of context.pages())
+    await unlessClosed(page, () => page.goto('about:blank'))
+  await blockAllRequests(context, blockAndRecord(networkPolicy))
 }
 
 export const networkIsolationFixture = base.extend<{
@@ -216,6 +229,7 @@ export const networkIsolationFixture = base.extend<{
       billingNewUx,
     },
     use,
+    testInfo,
   ) => {
     if (billingNewUx) {
       await context.addInitScript(installSeededServerFlags, {
@@ -249,7 +263,7 @@ export const networkIsolationFixture = base.extend<{
     )
     if (liveNetworkOrigins.length > 0) {
       await use(context)
-      await dropRoutesInFlight(context, networkPolicy)
+      await dropRoutesInFlight(context, networkPolicy, testInfo)
       restore()
       return
     }
@@ -316,7 +330,7 @@ export const networkIsolationFixture = base.extend<{
       await mockDeploymentRolloutRefusal(context)
     }
     await use(context)
-    await dropRoutesInFlight(context, networkPolicy)
+    await dropRoutesInFlight(context, networkPolicy, testInfo)
     endLiveCloudBillingRouting?.()
     restore()
   },
