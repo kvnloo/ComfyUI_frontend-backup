@@ -2060,7 +2060,7 @@
       },
       "model": {
         "name": "模型",
-        "tooltip": "Seedance 2.6：最新模型，可生成最长 30 秒的 720p 至 4k 视频；Seedance 2.5：可生成最长 30 秒的 480p 至 4k 视频；Seedance 2.5 Draft：快速生成 480p 预览，其 draft_task_id 可在 Seedance 2.5 Draft 转最终视频节点中渲染为 1080p 或 4k 最终视频；Seedance 2.5 Flash：可生成最长 30 秒的 480p 和 720p 视频；Seedance 2.0：提供最高质量和 4k；Fast：针对速度优化；Mini：生成速度最快、成本最低。"
+        "tooltip": "Seedance 2.6：最新模型，支持最长 30 秒的 720p 至 4k 视频；Seedance 2.6 Flash：成本更低，支持最长 30 秒的 720p 和 1080p 视频；Seedance 2.5：支持最长 30 秒的 480p 至 4k 视频；Seedance 2.5 Draft：用于快速生成 480p 预览，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 节点中渲染为 1080p 或 4k 成片；Seedance 2.5 Flash：支持最长 30 秒的 480p 和 720p 视频；Seedance 2.0：提供最高质量和 4k；Fast：针对速度优化；Mini：生成速度最快、成本最低。"
       },
       "model_duration": {
         "name": "时长"
@@ -2105,7 +2105,7 @@
       },
       "model": {
         "name": "模型",
-        "tooltip": "Seedance 2.6：最新模型，可生成最长 30 秒的 720p 至 4k 视频；Seedance 2.5：可生成最长 30 秒的 480p 至 4k 视频；Seedance 2.5 Draft：快速生成 480p 预览，其 draft_task_id 可在 Seedance 2.5 Draft 转最终视频节点中渲染为 1080p 或 4k 最终视频；Seedance 2.5 Flash：可生成最长 30 秒的 480p 和 720p 视频；Seedance 2.0：提供最高质量和 4k；Fast：针对速度优化；Mini：生成速度最快、成本最低。"
+        "tooltip": "Seedance 2.6：最新模型，支持最长 30 秒的 720p 至 4k 视频；Seedance 2.6 Flash：成本更低，支持最长 30 秒的 720p 和 1080p 视频；Seedance 2.5：支持最长 30 秒的 480p 至 4k 视频；Seedance 2.5 Draft：用于快速生成 480p 预览，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 节点中渲染为 1080p 或 4k 成片；Seedance 2.5 Flash：支持最长 30 秒的 480p 和 720p 视频；Seedance 2.0：提供最高质量和 4k；Fast：针对速度优化；Mini：生成速度最快、成本最低。"
       },
       "model_auto_downscale": {
         "name": "自动降采样"
@@ -2158,7 +2158,7 @@
       },
       "model": {
         "name": "模型",
-        "tooltip": "Seedance 2.6：最新模型，可生成最长 30 秒的 720p 至 4k 视频；Seedance 2.5：可生成最长 30 秒的 480p 至 4k 视频；Seedance 2.5 Draft：快速生成 480p 预览，其 draft_task_id 可在 Seedance 2.5 Draft 转最终视频节点中渲染为 1080p 或 4k 最终视频；Seedance 2.5 Flash：可生成最长 30 秒的 480p 和 720p 视频；Seedance 2.0：提供最高质量和 4k；Fast：针对速度优化；Mini：生成速度最快、成本最低。"
+        "tooltip": "Seedance 2.6：最新模型，支持最长 30 秒的 720p 至 4k 视频；Seedance 2.6 Flash：成本更低，支持最长 30 秒的 720p 和 1080p 视频；Seedance 2.5：支持最长 30 秒的 480p 至 4k 视频；Seedance 2.5 Draft：用于快速生成 480p 预览，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 节点中渲染为 1080p 或 4k 成片；Seedance 2.5 Flash：支持最长 30 秒的 480p 和 720p 视频；Seedance 2.0：提供最高质量和 4k；Fast：针对速度优化；Mini：生成速度最快、成本最低。"
       },
       "model_auto_downscale": {
         "name": "自动降采样"
@@ -2215,7 +2215,7 @@
       },
       "model": {
         "name": "模型",
-        "tooltip": "Seedance 2.6：最新模型，可生成最长 30 秒的 720p 至 4k 视频；Seedance 2.5：可生成最长 30 秒的 480p 至 4k 视频；Seedance 2.5 Draft：快速生成 480p 预览，其 draft_task_id 可在 Seedance 2.5 Draft 转最终视频节点中渲染为 1080p 或 4k 最终视频；Seedance 2.5 Flash：可生成最长 30 秒的 480p 和 720p 视频；Seedance 2.0：提供最高质量和 4k；Fast：针对速度优化；Mini：生成速度最快、成本最低。"
+        "tooltip": "Seedance 2.6：最新模型，支持最长 30 秒的 720p 至 4k 视频；Seedance 2.6 Flash：成本更低，支持最长 30 秒的 720p 和 1080p 视频；Seedance 2.5：支持最长 30 秒的 480p 至 4k 视频；Seedance 2.5 Draft：用于快速生成 480p 预览，其 draft_task_id 可在 Seedance 2.5 Draft to Final Video 节点中渲染为 1080p 或 4k 成片；Seedance 2.5 Flash：支持最长 30 秒的 480p 和 720p 视频；Seedance 2.0：提供最高质量和 4k；Fast：针对速度优化；Mini：生成速度最快、成本最低。"
       },
       "model_duration": {
         "name": "时长"
@@ -8022,7 +8022,7 @@
       },
       "prompt": {
         "name": "提示词",
-        "tooltip": "用于引导增强细节的视频片段可选描述。留空则进行中性放大。"
+        "tooltip": "可选：使用完整句子描述视频片段，以引导增强细节；创意模式会忽略三个词或更少的短语。留空则进行中性放大。"
       },
       "safety_tolerance": {
         "name": "safety_tolerance",
@@ -8038,7 +8038,7 @@
       },
       "video": {
         "name": "视频",
-        "tooltip": "时长为 1 至 20 秒、宽高比介于 1:4 和 4:1 之间的源视频片段。输出以 24 fps 渲染，每帧上限约为 1440 万像素。"
+        "tooltip": "最长 60 秒、宽高比介于 1:4 和 4:1 之间的源视频片段；最长 61 秒的片段会被裁剪为 60 秒。输出会保留最高 30 fps 的源帧率（60 fps 会变为 30 fps），且每帧上限约为 1440 万像素。"
       }
     },
     "outputs": {
@@ -8048,12 +8048,12 @@
     }
   },
   "FluxVideoUpscaleNodeV2": {
-    "description": "使用 FLUX 超分辨率将视频放大至 1080p、2K 或 4K，或放大 1.5 至 3 倍；既可精确保留源视频，也可创造性地增强其细节。",
-    "display_name": "flux 视频放大",
+    "description": "使用 FLUX 视频放大器 V2 将视频放大至 1080p、2K 或 4K，或放大 1 至 5 倍；可精确保留源视频，或以创意方式增强其细节。",
+    "display_name": "Flux 视频放大 V2",
     "inputs": {
       "auto_downscale": {
         "name": "自动缩小",
-        "tooltip": "对于过大的源视频，缩小而非拒绝处理：面积超过 2560x1440 像素，或超过目标分辨率的三分之二（最小倍率为 1.5x）。会保留宽高比。"
+        "tooltip": "对尺寸过大的源视频进行缩小而非拒绝：像素面积超过 2560x1440，或超过目标分辨率时。会保留宽高比。"
       },
       "control_after_generate": {
         "name": "生成后控制"
@@ -8064,7 +8064,7 @@
       },
       "prompt": {
         "name": "提示词",
-        "tooltip": "用于引导增强细节的视频可选描述。留空可进行中性放大。"
+        "tooltip": "可选：使用完整句子描述视频片段，以引导增强细节；创意模式会忽略三个词或更少的短语。留空则进行中性放大。"
       },
       "safety_tolerance": {
         "name": "安全容忍度",
@@ -8076,16 +8076,47 @@
       },
       "target_resolution": {
         "name": "目标分辨率",
-        "tooltip": "2K、4K 和 1080p 会使输出适配于 2560x1440、3840x2160 或 1920x1080 的范围内（竖屏视频会旋转）。如果源视频在最大 3 倍放大时仍过小、无法填满目标尺寸，则会放大 3 倍并输出较小的分辨率。"
+        "tooltip": "2K、4K 和 1080p 会将输出适配在 2560x1440、3840x2160 或 1920x1080 以内（纵向视频会旋转尺寸）。若源视频在最大放大倍率下仍过小，无法填满该尺寸（创意模式为 5x，精确模式为 3x），输出尺寸会更小。"
       },
       "video": {
         "name": "视频",
-        "tooltip": "时长为 1 至 20 秒、宽高比介于 1:4 和 4:1 之间的源视频片段。输出以 24 fps 渲染，每帧上限约为 1440 万像素。"
+        "tooltip": "最长 60 秒、宽高比介于 1:4 和 4:1 之间的源视频片段；最长 61 秒的片段会被裁剪为 60 秒。输出会保留最高 30 fps 的源帧率（60 fps 会变为 30 fps），且每帧上限约为 1440 万像素。"
       }
     },
     "outputs": {
       "0": {
         "tooltip": null
+      }
+    }
+  },
+  "ForecastCache": {
+    "description": "当自上次计算步骤以来的预测变化保持低于阈值时，跳过模型调用，并根据最近一次已计算的调用结果对其进行预测。",
+    "display_name": "预测缓存",
+    "inputs": {
+      "end_percent": {
+        "name": "结束百分比",
+        "tooltip": "从此处开始的步骤始终会计算；预测最后几个步骤会损失精细细节。"
+      },
+      "max_skip": {
+        "name": "最大跳过数",
+        "tooltip": "连续预测的最大步骤数。外推超过两个步骤会使视频中的运动部分变得模糊；静态图像可容忍更多步骤。"
+      },
+      "model": {
+        "name": "模型",
+        "tooltip": "要添加预测缓存的模型。"
+      },
+      "reuse_threshold": {
+        "name": "复用阈值",
+        "tooltip": "步骤再次计算前允许累积的预测变化量；值越高，速度越快，但保真度越低。"
+      },
+      "start_percent": {
+        "name": "开始百分比",
+        "tooltip": "在此之前的步骤始终会计算。预测还需要三个已计算的步骤作为基础。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "带有预测缓存的模型。"
       }
     }
   },
@@ -11466,6 +11497,42 @@
     "outputs": {
       "0": {
         "tooltip": null
+      }
+    }
+  },
+  "IdeogramLayerizeApi": {
+    "description": "使用 Ideogram Layerize 将扁平图像拆分为背景和独立的透明图层。",
+    "display_name": "Ideogram Layerize",
+    "inputs": {
+      "control_after_generate": {
+        "name": "生成后控制"
+      },
+      "model": {
+        "name": "模型",
+        "tooltip": "要使用的模型。"
+      },
+      "model_prompt": {
+        "name": "提示词"
+      },
+      "model_resolution": {
+        "name": "分辨率"
+      },
+      "model_seed": {
+        "name": "随机种子"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "背景",
+        "tooltip": "移除所有已分离对象后的图像。"
+      },
+      "1": {
+        "name": "图层",
+        "tooltip": "从底到顶排列的透明图层，每层均裁剪为自身尺寸。"
+      },
+      "2": {
+        "name": "图层堆栈",
+        "tooltip": "保留原始位置的背景和所有图层，供“创建分层图像”使用。"
       }
     }
   },
@@ -24455,6 +24522,32 @@
       }
     }
   },
+  "PrunaLipsyncNode": {
+    "description": "使用 Pruna P-Video-2 Pro Lipsync 将视频中人物的嘴唇与新的语音同步。该语音将成为配乐。输出为 24 帧/秒。",
+    "display_name": "Pruna P-Video-2 Pro 唇形同步",
+    "inputs": {
+      "audio": {
+        "name": "音频",
+        "tooltip": "新的语音，时长至少 1 秒。输出时长与视频和音频中较短者相同；其中至少一个的时长必须不超过 60 秒。"
+      },
+      "control_after_generate": {
+        "name": "生成后控制"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "用于生成的种子。相同的种子会重复生成相同结果。"
+      },
+      "video": {
+        "name": "视频",
+        "tooltip": "包含清晰可见人脸的视频，时长至少 1 秒，最大 200 MB，格式为 H.264 MP4。若有多张人脸，只会同步其中一张。输出最高为 1080p。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
   "PrunaPVideoUpscaleNode": {
     "description": "使用 Pruna P-Video Upscale 将视频放大至 720p、1080p、2K 或 4K，同时保持其宽高比和音频。",
     "display_name": "Pruna P-Video 放大",
@@ -24516,6 +24609,39 @@
       },
       "model_seed": {
         "name": "种子"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "PrunaReplaceNode": {
+    "description": "使用 Pruna P-Video-2 Pro Replace，将视频中的一人或两人替换为你照片中的人物，同时保留视频的动作、镜头和声音。输出为 24 帧/秒。",
+    "display_name": "Pruna P-Video-2 Pro 替换",
+    "inputs": {
+      "control_after_generate": {
+        "name": "生成后控制"
+      },
+      "images": {
+        "name": "图像",
+        "tooltip": "每位新人物对应一张照片。两张照片对应两个人：不使用提示词时，会从左到右替换人物；如果视频中只有一个人，则会添加第二个人。"
+      },
+      "prompt": {
+        "name": "提示词",
+        "tooltip": "可选：指定谁变成谁。如果视频中有多个人物或多个镜头，请说明每个镜头中要替换谁，例如：“在每个镜头中，仅将年轻女子替换为图像 1 中的女子。保持老年男子不变。”最多 5000 个字符。"
+      },
+      "resolution": {
+        "name": "分辨率"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "种子用于控制节点是否应重新运行；无论种子为何，结果都是非确定性的。"
+      },
+      "video": {
+        "name": "视频",
+        "tooltip": "源视频，时长为 1 至 120 秒，宽高比范围为 1:4 至 4:1。"
       }
     },
     "outputs": {
@@ -31098,7 +31224,7 @@
       },
       "mtp": {
         "name": "mtp",
-        "tooltip": "推测解码。可用时，auto 使用自适应原生 MTP。dflash8 和 dflash16 固定捆绑的 DFlash 验证宽度；dflash auto 会在两者之间自适应。off 使用普通生成。对于相同种子，采样输出与普通生成不同。"
+        "tooltip": "推测解码。auto 优先使用自适应原生 MTP；否则，在可用时使用自适应捆绑 DFlash。dflash8 和 dflash16 固定捆绑 DFlash 的验证宽度；dflash 会在两者之间自动适配。off 使用普通生成。对于相同的种子，采样输出与普通生成不同。"
       },
       "prompt": {
         "name": "提示词"
@@ -31176,7 +31302,7 @@
       },
       "mtp": {
         "name": "mtp",
-        "tooltip": "推测解码。可用时，auto 使用自适应原生 MTP。dflash8 和 dflash16 固定捆绑的 DFlash 验证宽度；dflash auto 会在两者之间自适应。off 使用普通生成。对于相同种子，采样输出与普通生成不同。"
+        "tooltip": "推测解码。auto 优先使用自适应原生 MTP；否则，在可用时使用自适应捆绑 DFlash。dflash8 和 dflash16 固定捆绑 DFlash 的验证宽度；dflash 会在两者之间自动适配。off 使用普通生成。对于相同的种子，采样输出与普通生成不同。"
       },
       "prompt": {
         "name": "提示词"
@@ -31254,7 +31380,7 @@
       },
       "mtp": {
         "name": "mtp",
-        "tooltip": "推测解码。可用时，auto 使用自适应原生 MTP。dflash8 和 dflash16 固定捆绑的 DFlash 验证宽度；dflash auto 会在两者之间自适应。off 使用普通生成。对于相同种子，采样输出与普通生成不同。"
+        "tooltip": "推测解码。auto 优先使用自适应原生 MTP；否则，在可用时使用自适应捆绑 DFlash。dflash8 和 dflash16 固定捆绑 DFlash 的验证宽度；dflash 会在两者之间自动适配。off 使用普通生成。对于相同的种子，采样输出与普通生成不同。"
       },
       "prompt": {
         "name": "提示词"
@@ -31580,7 +31706,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "通过强大的放大和修复技术为视频注入新活力。",
-    "display_name": "Topaz 视频增强",
+    "display_name": "Topaz Video Enhance（旧版）",
     "inputs": {
       "dynamic_compression_level": {
         "name": "动态压缩等级",
@@ -31609,6 +31735,51 @@
       },
       "video": {
         "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "将视频放大至全高清或 4K，并通过帧插值平滑其运动。",
+    "display_name": "Topaz Video Enhance",
+    "inputs": {
+      "interpolation_model": {
+        "name": "interpolation_model"
+      },
+      "upscaler_model": {
+        "name": "upscaler_model"
+      },
+      "upscaler_model_sharpness": {
+        "name": "锐度"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "upscaler_resolution"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "使用 Topaz Hyperion 将 SDR 视频转换为 HDR，或将 8 位视频转换为 10 位。分辨率和帧率保持不变。",
+    "display_name": "Topaz Hyperion 视频 HDR 和位深",
+    "inputs": {
+      "model": {
+        "name": "模型",
+        "tooltip": "HDR：将 SDR 视频转换为 10 位 HDR（PQ、BT.2020）。Bit-Depth：将 8 位视频转换为 10 位，并保持为 SDR。"
+      },
+      "video": {
+        "name": "视频",
+        "tooltip": "最多 9000 帧。"
       }
     },
     "outputs": {

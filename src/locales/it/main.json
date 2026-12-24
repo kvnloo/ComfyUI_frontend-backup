@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "Come nuovo nodo {nodeType}",
     "assetDetails": "Dettagli dell'asset",
+    "assetId": "ID risorsa",
+    "contentHash": "Hash del contenuto",
     "controls": "Controlli",
+    "copyAssetId": "Copia ID risorsa",
+    "copyContentHash": "Copia hash del contenuto",
+    "copyFailed": "Impossibile copiare. Seleziona il testo e copialo manualmente.",
     "copyFileName": "Copia nome file",
     "createdOn": "Creato il {date}",
     "details": "Dettagli",
@@ -982,6 +987,66 @@
     "savedIn": "Salvato in",
     "zoom": "Zoom",
     "zoomLevel": "Zoom: {level}"
+  },
+  "assetLineage": {
+    "aboutEditedVersions": "Informazioni sulle versioni modificate",
+    "andMore": "e altro",
+    "back": "Indietro",
+    "cannotLoad": "Al momento non è possibile caricare la cronologia",
+    "cannotLoadMore": "Impossibile caricare altri file.",
+    "cantMatch": "Impossibile associare",
+    "deleted": "Eliminato",
+    "edited": "Modificato",
+    "editedFrom": "Modificato da {file}",
+    "editedVersionsHelp": "Se il workflow è stato modificato dopo il salvataggio di questa versione, usa \"Apri come workflow\" in basso per visualizzare la versione esatta che è stata eseguita.",
+    "export": {
+      "description": "Scarica la cronologia di questo file come ZIP per conservarla o condividerla.",
+      "downloaded": "Cronologia scaricata",
+      "excluded": "Non incluso",
+      "failed": "Impossibile esportare la cronologia. Riprova.",
+      "ids": "ID delle risorse e hash dei contenuti",
+      "included": "Cosa è incluso",
+      "limited": "Hai raggiunto il limite orario di esportazione.",
+      "people": "Nomi delle persone che hanno eseguito ogni passaggio",
+      "prompts": "Prompt",
+      "steps": "Ogni passaggio e quando è avvenuto",
+      "title": "Esporta cronologia",
+      "workflows": "Nomi e versioni dei workflow"
+    },
+    "filesCount": "{count} file | {count} file",
+    "generationDetails": "Dettagli della generazione",
+    "help": {
+      "copies": "Diversi file hanno esattamente questo contenuto. Uno qualsiasi di essi potrebbe essere quello usato qui.",
+      "deleted": "Un membro del progetto ha eliminato questo file negli ultimi 30 giorni.",
+      "editClaimed": "Chi ha caricato il file afferma di averlo modificato nell'editor mask, ma non possiamo confermarlo.",
+      "editStripped": "Questo file è stato caricato senza il workflow salvato.",
+      "identical": "Questi file sono identici, ma ciò non significa che uno sia stato creato dall'altro.",
+      "partial": "Alcuni file usati per creare questo potrebbero non essere presenti in questo elenco.",
+      "sourcesGuessed": "Comfy non ha registrato le fonti di questo file, quindi questa è la nostra migliore stima basata sul workflow.",
+      "sourcesNotRecorded": "Comfy non ha registrato le fonti di questo file.",
+      "tooMany": "Questo file è stato creato da più file di quanti possiamo controllarne contemporaneamente. Quelli che non siamo riusciti a controllare vengono mostrati come Non disponibili.",
+      "workflowGone": "Questa esecuzione ha usato i file riportati sotto, ma il suo workflow non è più disponibile, quindi non possiamo stabilire quali di essi abbiano creato questo file."
+    },
+    "noInputs": "Creato senza file",
+    "notChecked": "Non controllato",
+    "openedFiles": "File aperti",
+    "ranOn": "Eseguito su",
+    "runBy": "Eseguito da",
+    "sameContentAs": "Stesso contenuto di {file}",
+    "sameContentAsFiles": "Stesso contenuto di {count} file",
+    "showMore": "Mostra altro",
+    "showing": "Visualizzazione di {shown} su {total}",
+    "sources": "Fonti",
+    "tryAgain": "Riprova",
+    "tryAgainIn": "Riprova tra {seconds} secondo. | Riprova tra {seconds} secondi.",
+    "tryAgainInMinutes": "Riprova tra {minutes} minuto. | Riprova tra {minutes} minuti.",
+    "unavailable": "Non disponibile",
+    "unsavedWorkflow": "Workflow non salvato",
+    "uploaded": "Questo file è stato caricato, non creato in Comfy, quindi non c'è alcuna esecuzione da mostrare.",
+    "version": "v{version}",
+    "versionEdited": "Versione {version}, modificata",
+    "versionNotChecked": "Versione {version}, non controllata",
+    "workflow": "Workflow"
   },
   "auth": {
     "accountChanged": {
@@ -1707,6 +1772,7 @@
     "Hide Link": "Nascondi collegamento",
     "Hide Links": "Nascondi collegamenti",
     "Horizontal": "Orizzontale",
+    "How it was made": "Come è stato realizzato",
     "Inputs": "Ingressi",
     "Left": "Sinistra",
     "Make Setter": "Crea setter",
@@ -1767,7 +1833,9 @@
     "additionalInfo": "Informazioni aggiuntive",
     "api": "API",
     "apiPricing": "Prezzi API",
+    "becameAvailable": "${amount} è diventato disponibile",
     "charge": "Addebito",
+    "coveredEarlierUsage": "${amount} ha coperto l'utilizzo precedente",
     "creditUnit": "Credito | Crediti",
     "credits": "Crediti",
     "creditsAvailable": "Crediti disponibili",
@@ -1840,6 +1908,7 @@
       "defaultCardBlockedTitle": "La pagina di pagamento non si è aperta",
       "deniedCreatorOnly": "Solo la persona che ha creato questo spazio di lavoro può completarne la configurazione della fatturazione.",
       "deniedTopupsPaused": "Le ricariche di crediti sono al momento sospese per questo spazio di lavoro.",
+      "dialogLoadFailed": "Impossibile aprire questa finestra di dialogo. Ricarica la pagina e riprova.",
       "howManyCredits": "Quanti crediti vuoi aggiungere?",
       "insufficientMessage": "Non hai abbastanza crediti per eseguire questo workflow.",
       "insufficientTitle": "Crediti insufficienti",
@@ -5263,7 +5332,8 @@
     },
     "purchasesStopped": "L'acquisto di crediti non è disponibile al momento",
     "switchWorkspace": "Cambia spazio di lavoro",
-    "topUpCredits": "Ricarica crediti"
+    "topUpCredits": "Ricarica crediti",
+    "uncoveredUsage": "Utilizzo non coperto"
   },
   "progressToast": {
     "allDownloadsCompleted": "Tutti i download completati",
@@ -6243,6 +6313,8 @@
       "dirtyCloseHint": "Tieni premuto Shift per chiudere senza richiesta",
       "dirtyCloseReadOnly": "Non disponi dell'autorizzazione per salvare le modifiche ai file riportati di seguito. Chiudendo, le modifiche non salvate verranno eliminate.",
       "dirtyCloseReadOnlyTitle": "Chiudere senza salvare?",
+      "dirtyCloseSaveFailed": "Impossibile salvare \"{workflow}\". La scheda rimane aperta per conservare le modifiche.",
+      "dirtyCloseSaveSessionEnded": "La sessione è terminata, quindi non è stato possibile salvare questo workflow. La scheda rimane aperta; accedi di nuovo per salvarlo.",
       "dirtyCloseTitle": "Salvare le modifiche?",
       "renamedButBookmarksNotUpdated": "Workflow rinominato, ma non è stato possibile aggiornare i segnalibri",
       "status": {
@@ -7423,13 +7495,14 @@
           "title": "La ricarica automatica richiede il tuo indirizzo di fatturazione"
         },
         "overLimit": {
-          "body": "Questa ricarica costerebbe {attempted}, ovvero più dei {remaining} ancora disponibili nel tuo limite mensile. Non ti è stato addebitato nulla.",
-          "bodyWithTax": "Questa ricarica costerebbe {attempted}, tasse incluse, ovvero più dei {remaining} ancora disponibili nel tuo limite mensile. Non ti è stato addebitato nulla.",
+          "body": "Questa ricarica costerebbe {attempted}, un importo superiore ai {remaining} rimasti nel tuo limite mensile. Non ti è stato addebitato nulla.",
+          "bodyWithTax": "Questa ricarica costerebbe {attempted} incluse le imposte, un importo superiore ai {remaining} rimasti nel tuo limite mensile. Non ti è stato addebitato nulla.",
           "title": "Ricarica automatica ignorata"
         }
       },
       "billingAddress": {
         "action": "Aggiorna l'indirizzo di fatturazione",
+        "autoTopUpSkippedBody": "È necessario un indirizzo di fatturazione valido per calcolare le imposte. Abbiamo ignorato la tua ricarica automatica, quindi non ti è stato addebitato nulla.",
         "body": "Ci serve un indirizzo di fatturazione valido per calcolare le imposte sulla tua prossima fattura.",
         "openFailed": "Non è stato possibile aprire il tuo profilo di fatturazione. Riprova.",
         "title": "Aggiorna il tuo indirizzo di fatturazione",
@@ -7660,7 +7733,7 @@
         "title": "I membri non vedranno più il saldo crediti"
       },
       "taxExemption": {
-        "approved": "Nessuna imposta sugli acquisti coperti dal {from} al {to}.",
+        "approved": "Certificato valido dal {from} al {to}.",
         "contactSupport": "Contatta il supporto",
         "declined": "Non abbiamo potuto accettare questo certificato, quindi l'imposta è ancora applicabile. Contatta il supporto se hai domande.",
         "dialog": {

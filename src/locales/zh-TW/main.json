@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "作為新的 {nodeType} 節點",
     "assetDetails": "資產詳細資料",
+    "assetId": "資產 ID",
+    "contentHash": "內容雜湊",
     "controls": "控制項",
+    "copyAssetId": "複製資產 ID",
+    "copyContentHash": "複製內容雜湊",
+    "copyFailed": "無法複製。請選取文字後自行複製。",
     "copyFileName": "複製檔案名稱",
     "createdOn": "建立於 {date}",
     "details": "詳細資料",
@@ -982,6 +987,66 @@
     "savedIn": "儲存於",
     "zoom": "縮放",
     "zoomLevel": "縮放：{level}"
+  },
+  "assetLineage": {
+    "aboutEditedVersions": "關於已編輯的版本",
+    "andMore": "以及更多",
+    "back": "返回",
+    "cannotLoad": "目前無法載入歷程記錄",
+    "cannotLoadMore": "無法載入更多檔案。",
+    "cantMatch": "無法比對",
+    "deleted": "已刪除",
+    "edited": "已編輯",
+    "editedFrom": "從 {file} 編輯而來",
+    "editedVersionsHelp": "如果此版本儲存後工作流程曾被編輯，請使用底部的「以工作流程開啟」查看實際執行的確切版本。",
+    "export": {
+      "description": "將此檔案的歷程記錄下載為 ZIP 檔，以保留或分享。",
+      "downloaded": "歷程記錄已下載",
+      "excluded": "未包含",
+      "failed": "無法匯出歷程記錄。請再試一次。",
+      "ids": "資產 ID 與內容雜湊",
+      "included": "包含內容",
+      "limited": "您已達到每小時匯出限制。",
+      "people": "執行各步驟的人員名稱",
+      "prompts": "提示詞",
+      "steps": "每個步驟及其發生時間",
+      "title": "匯出歷程記錄",
+      "workflows": "工作流程名稱與版本"
+    },
+    "filesCount": "{count} 個檔案 | {count} 個檔案",
+    "generationDetails": "生成詳細資料",
+    "help": {
+      "copies": "有數個檔案的內容完全相同。其中任何一個都可能是此處使用的檔案。",
+      "deleted": "專案成員在過去 30 天內刪除了此檔案。",
+      "editClaimed": "上傳者表示他們已在遮罩編輯器中編輯過此檔案，但我們無法確認。",
+      "editStripped": "上傳此檔案時未附帶其儲存的工作流程。",
+      "identical": "這些檔案完全相同，但不代表其中一個是由另一個製作而成。",
+      "partial": "用來製作此檔案的某些檔案可能未列在此清單中。",
+      "sourcesGuessed": "Comfy 未記錄此檔案的來源，因此這些是我們根據工作流程所作的最佳推測。",
+      "sourcesNotRecorded": "Comfy 未記錄此檔案的來源。",
+      "tooMany": "此檔案由的檔案數量超過我們一次可檢查的數量。無法檢查的檔案會顯示為「無法使用」。",
+      "workflowGone": "此次執行使用了下列檔案，但其工作流程已遺失，因此我們無法判斷其中哪些檔案製作了此檔案。"
+    },
+    "noInputs": "未使用任何檔案製作",
+    "notChecked": "未檢查",
+    "openedFiles": "您開啟的檔案",
+    "ranOn": "執行於",
+    "runBy": "執行者",
+    "sameContentAs": "內容與 {file} 相同",
+    "sameContentAsFiles": "內容與 {count} 個檔案相同",
+    "showMore": "顯示更多",
+    "showing": "顯示 {total} 個中的 {shown} 個",
+    "sources": "來源",
+    "tryAgain": "再試一次",
+    "tryAgainIn": "{seconds} 秒後再試一次。|{seconds} 秒後再試一次。",
+    "tryAgainInMinutes": "{minutes} 分鐘後再試一次。|{minutes} 分鐘後再試一次。",
+    "unavailable": "無法使用",
+    "unsavedWorkflow": "未儲存的工作流程",
+    "uploaded": "此檔案是上傳的，並非在 Comfy 中製作，因此沒有可顯示的執行紀錄。",
+    "version": "v{version}",
+    "versionEdited": "版本 {version}，已編輯",
+    "versionNotChecked": "版本 {version}，未檢查",
+    "workflow": "工作流程"
   },
   "auth": {
     "accountChanged": {
@@ -1707,6 +1772,7 @@
     "Hide Link": "隱藏連線",
     "Hide Links": "隱藏連線",
     "Horizontal": "水平",
+    "How it was made": "製作方式",
     "Inputs": "輸入",
     "Left": "左側",
     "Make Setter": "建立設定器",
@@ -1767,7 +1833,9 @@
     "additionalInfo": "其他資訊",
     "api": "API",
     "apiPricing": "API 價格",
+    "becameAvailable": "${amount} 已可使用",
     "charge": "扣款",
+    "coveredEarlierUsage": "${amount} 已抵扣先前的使用量",
     "creditUnit": "點數 | 點數",
     "credits": "點數",
     "creditsAvailable": "可用點數",
@@ -1840,6 +1908,7 @@
       "defaultCardBlockedTitle": "未開啟付款頁面",
       "deniedCreatorOnly": "只有建立此工作區的人可以完成其帳單設定。",
       "deniedTopupsPaused": "此工作區目前暫停儲值。",
+      "dialogLoadFailed": "無法開啟此對話方塊。請重新載入頁面後再試一次。",
       "howManyCredits": "您想要儲值多少點數？",
       "insufficientMessage": "您的點數不足，無法執行此工作流程。",
       "insufficientTitle": "點數不足",
@@ -5263,7 +5332,8 @@
     },
     "purchasesStopped": "目前無法購買點數",
     "switchWorkspace": "切換工作區",
-    "topUpCredits": "儲值點數"
+    "topUpCredits": "儲值點數",
+    "uncoveredUsage": "未抵扣的使用量"
   },
   "progressToast": {
     "allDownloadsCompleted": "所有下載已完成",
@@ -6243,6 +6313,8 @@
       "dirtyCloseHint": "按住 Shift 可直接關閉不提示",
       "dirtyCloseReadOnly": "您沒有權限儲存下列檔案的變更。關閉將捨棄您尚未儲存的變更。",
       "dirtyCloseReadOnlyTitle": "不儲存就關閉？",
+      "dirtyCloseSaveFailed": "無法儲存「{workflow}」。分頁會保持開啟，以保留您的變更。",
+      "dirtyCloseSaveSessionEnded": "您的工作階段已結束，因此無法儲存此工作流程。分頁會保持開啟；請重新登入後再儲存。",
       "dirtyCloseTitle": "儲存變更？",
       "renamedButBookmarksNotUpdated": "工作流程已重新命名，但無法更新您的書籤",
       "status": {
@@ -7423,13 +7495,14 @@
           "title": "自動加值需要您的帳單地址"
         },
         "overLimit": {
-          "body": "此次加值費用為 {attempted}，超過您每月上限中剩餘的 {remaining}。未向您收費。",
-          "bodyWithTax": "此次加值含稅費用為 {attempted}，超過您每月上限中剩餘的 {remaining}。未向您收費。",
+          "body": "此次儲值費用為 {attempted}，超過您每月限額中剩餘的 {remaining}。您未被扣款。",
+          "bodyWithTax": "此次儲值含稅費用為 {attempted}，超過您每月限額中剩餘的 {remaining}。您未被扣款。",
           "title": "已略過自動加值"
         }
       },
       "billingAddress": {
         "action": "更新帳單地址",
+        "autoTopUpSkippedBody": "我們需要有效的帳單地址才能計算稅額。我們已略過您的自動儲值，因此您未被扣款。",
         "body": "我們需要有效的帳單地址，才能計算您下一張發票的稅額。",
         "openFailed": "無法開啟您的帳單設定檔。請再試一次。",
         "title": "更新您的帳單地址",
@@ -7660,7 +7733,7 @@
         "title": "成員將無法再查看點數餘額"
       },
       "taxExemption": {
-        "approved": "自 {from} 至 {to} 期間，符合條件的購買項目免稅。",
+        "approved": "憑證有效期間為 {from} 至 {to}。",
         "contactSupport": "聯絡支援團隊",
         "declined": "我們無法接受此證明，因此仍會課稅。如有疑問，請聯絡支援團隊。",
         "dialog": {

@@ -2041,7 +2041,7 @@
     "inputs": {
       "model": {
         "name": "model",
-        "tooltip": "Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a quick 480p preview whose draft_task_id renders the 1080p or 4k final in the Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation."
+        "tooltip": "Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.6 Flash for lower-cost 720p and 1080p videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a quick 480p preview whose draft_task_id renders the 1080p or 4k final in the Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation."
       },
       "seed": {
         "name": "seed",
@@ -2102,7 +2102,7 @@
     "inputs": {
       "model": {
         "name": "model",
-        "tooltip": "Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a quick 480p preview whose draft_task_id renders the 1080p or 4k final in the Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation."
+        "tooltip": "Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.6 Flash for lower-cost 720p and 1080p videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a quick 480p preview whose draft_task_id renders the 1080p or 4k final in the Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation."
       },
       "seed": {
         "name": "seed",
@@ -2155,7 +2155,7 @@
     "inputs": {
       "model": {
         "name": "model",
-        "tooltip": "Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a quick 480p preview whose draft_task_id renders the 1080p or 4k final in the Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation."
+        "tooltip": "Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.6 Flash for lower-cost 720p and 1080p videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a quick 480p preview whose draft_task_id renders the 1080p or 4k final in the Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation."
       },
       "seed": {
         "name": "seed",
@@ -2212,7 +2212,7 @@
     "inputs": {
       "model": {
         "name": "model",
-        "tooltip": "Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a quick 480p preview whose draft_task_id renders the 1080p or 4k final in the Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation."
+        "tooltip": "Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.6 Flash for lower-cost 720p and 1080p videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a quick 480p preview whose draft_task_id renders the 1080p or 4k final in the Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation."
       },
       "seed": {
         "name": "seed",
@@ -7981,7 +7981,7 @@
     "inputs": {
       "video": {
         "name": "video",
-        "tooltip": "Source clip of 1 to 20 seconds with an aspect ratio between 1:4 and 4:1. The output is rendered at 24 fps and capped at about 14.4 megapixels per frame."
+        "tooltip": "Source clip of up to 60 seconds with an aspect ratio between 1:4 and 4:1; clips of up to 61 seconds are cut to 60. The output keeps the source frame rate up to 30 fps (60 fps becomes 30 fps) and is capped at about 14.4 megapixels per frame."
       },
       "upscale_factor": {
         "name": "upscale_factor",
@@ -7993,7 +7993,7 @@
       },
       "prompt": {
         "name": "prompt",
-        "tooltip": "Optional description of the clip that steers the enhanced detail. Leave empty for a neutral upscale."
+        "tooltip": "Optional description of the clip in full sentences that steers the enhanced detail; creative mode ignores phrases of three words or fewer. Leave empty for a neutral upscale."
       },
       "auto_downscale": {
         "name": "auto_downscale",
@@ -8018,16 +8018,16 @@
     }
   },
   "FluxVideoUpscaleNodeV2": {
-    "display_name": "Flux Video Upscale",
-    "description": "Upscales a video to 1080p, 2K or 4K, or 1.5 to 3 times, with FLUX super-resolution, either preserving the source precisely or creatively enhancing its detail.",
+    "display_name": "Flux Video Upscale V2",
+    "description": "Upscales a video to 1080p, 2K or 4K, or 1 to 5 times, with FLUX Video Upscaler V2, either preserving the source precisely or creatively enhancing its detail.",
     "inputs": {
       "video": {
         "name": "video",
-        "tooltip": "Source clip of 1 to 20 seconds with an aspect ratio between 1:4 and 4:1. The output is rendered at 24 fps and capped at about 14.4 megapixels per frame."
+        "tooltip": "Source clip of up to 60 seconds with an aspect ratio between 1:4 and 4:1; clips of up to 61 seconds are cut to 60. The output keeps the source frame rate up to 30 fps (60 fps becomes 30 fps) and is capped at about 14.4 megapixels per frame."
       },
       "target_resolution": {
         "name": "target_resolution",
-        "tooltip": "2K, 4K and 1080p fit the output inside 2560x1440, 3840x2160 or 1920x1080 (turned for portrait clips). A source too small to fill it at the maximum 3x is upscaled 3x and comes out smaller."
+        "tooltip": "2K, 4K and 1080p fit the output inside 2560x1440, 3840x2160 or 1920x1080 (turned for portrait clips). A source too small to fill it at the maximum factor (5x in creative, 3x in precise mode) comes out smaller."
       },
       "mode": {
         "name": "mode",
@@ -8035,11 +8035,11 @@
       },
       "prompt": {
         "name": "prompt",
-        "tooltip": "Optional description of the clip that steers the enhanced detail. Leave empty for a neutral upscale."
+        "tooltip": "Optional description of the clip in full sentences that steers the enhanced detail; creative mode ignores phrases of three words or fewer. Leave empty for a neutral upscale."
       },
       "auto_downscale": {
         "name": "auto_downscale",
-        "tooltip": "Downscale sources that are too large instead of rejecting them: above 2560x1440 pixels in area, or above two thirds of the target resolution (the minimum factor is 1.5x). Aspect ratio is preserved."
+        "tooltip": "Downscale sources that are too large instead of rejecting them: above 2560x1440 pixels in area, or above the target resolution. Aspect ratio is preserved."
       },
       "safety_tolerance": {
         "name": "safety_tolerance",
@@ -8086,6 +8086,37 @@
     "outputs": {
       "0": {
         "tooltip": null
+      }
+    }
+  },
+  "ForecastCache": {
+    "display_name": "Forecast Cache",
+    "description": "Skips model calls while the predicted change since the last computed step stays below the threshold and forecasts them from the last computed calls.",
+    "inputs": {
+      "model": {
+        "name": "model",
+        "tooltip": "The model to add Forecast Cache to."
+      },
+      "reuse_threshold": {
+        "name": "reuse_threshold",
+        "tooltip": "Accumulated predicted change before a step is computed again; higher is faster and less faithful."
+      },
+      "start_percent": {
+        "name": "start_percent",
+        "tooltip": "Steps before this are always computed. The forecast also needs three computed steps to build on."
+      },
+      "end_percent": {
+        "name": "end_percent",
+        "tooltip": "Steps from this on are always computed; forecasting the last steps costs fine detail."
+      },
+      "max_skip": {
+        "name": "max_skip",
+        "tooltip": "Most steps forecast in a row. Extrapolating past two steps smears moving parts of a video; still images tolerate more."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "The model with Forecast Cache."
       }
     }
   },
@@ -11466,6 +11497,42 @@
     "outputs": {
       "0": {
         "tooltip": null
+      }
+    }
+  },
+  "IdeogramLayerizeApi": {
+    "display_name": "Ideogram Layerize",
+    "description": "Splits a flat image into a background and separate transparent layers using Ideogram Layerize.",
+    "inputs": {
+      "model": {
+        "name": "model",
+        "tooltip": "Model to use."
+      },
+      "control_after_generate": {
+        "name": "control after generate"
+      },
+      "model_prompt": {
+        "name": "prompt"
+      },
+      "model_resolution": {
+        "name": "resolution"
+      },
+      "model_seed": {
+        "name": "seed"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "background",
+        "tooltip": "The image with all separated objects removed."
+      },
+      "1": {
+        "name": "layers",
+        "tooltip": "Transparent layers from bottom to top, each cropped to its own size."
+      },
+      "2": {
+        "name": "layer_stack",
+        "tooltip": "The background and all layers at their original positions, for Create Layered Image."
       }
     }
   },
@@ -24455,6 +24522,32 @@
       }
     }
   },
+  "PrunaLipsyncNode": {
+    "display_name": "Pruna P-Video-2 Pro Lipsync",
+    "description": "Sync the lips of a person in a video to new speech using Pruna P-Video-2 Pro Lipsync. The speech becomes the soundtrack. The output is 24 fps.",
+    "inputs": {
+      "video": {
+        "name": "video",
+        "tooltip": "Video with a visible face, at least 1 second long and up to 200 MB as H.264 MP4. With several faces only one is synced. The output is at most 1080p."
+      },
+      "audio": {
+        "name": "audio",
+        "tooltip": "New speech, at least 1 second long. The output is as long as the shorter of the video and the audio; at least one of them must be 60 seconds or shorter."
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Seed for the generation. The same seed repeats the result."
+      },
+      "control_after_generate": {
+        "name": "control after generate"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
   "PrunaPVideoUpscaleNode": {
     "display_name": "Pruna P-Video Upscale",
     "description": "Upscales a video to 720p, 1080p, 2K or 4K using Pruna P-Video Upscale, keeping its aspect ratio and audio.",
@@ -24516,6 +24609,39 @@
       },
       "model_seed": {
         "name": "seed"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "PrunaReplaceNode": {
+    "display_name": "Pruna P-Video-2 Pro Replace",
+    "description": "Replace one or two people in a video with the people from your photos using Pruna P-Video-2 Pro Replace, keeping the motion, camera and sound of the video. The output is 24 fps.",
+    "inputs": {
+      "video": {
+        "name": "video",
+        "tooltip": "Source video, 1 to 120 seconds long, with an aspect ratio from 1:4 to 4:1."
+      },
+      "images": {
+        "name": "images",
+        "tooltip": "One photo per new person. Two photos are for two people: without a prompt they replace the people from left to right, and if the video shows only one person, a second one is added."
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "Optional: who becomes whom. If the video has several people or cuts, say whom to replace in every shot, e.g. 'In every shot, replace only the young woman with the woman from image 1. Keep the old man unchanged.' Up to 5000 characters."
+      },
+      "resolution": {
+        "name": "resolution"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed."
+      },
+      "control_after_generate": {
+        "name": "control after generate"
       }
     },
     "outputs": {
@@ -31112,7 +31238,7 @@
       },
       "mtp": {
         "name": "mtp",
-        "tooltip": "Speculative decoding. auto uses adaptive native MTP when available. dflash8 and dflash16 fix the bundled DFlash verification width; dflash auto adapts between them. off uses ordinary generation. Sampled output differs from ordinary generation for the same seed."
+        "tooltip": "Speculative decoding. auto prefers adaptive native MTP, otherwise adaptive bundled DFlash when available. dflash8 and dflash16 fix the bundled DFlash verification width; dflash auto adapts between them. off uses ordinary generation. Sampled output differs from ordinary generation for the same seed."
       },
       "system_prompt": {
         "name": "system_prompt",
@@ -31194,7 +31320,7 @@
       },
       "mtp": {
         "name": "mtp",
-        "tooltip": "Speculative decoding. auto uses adaptive native MTP when available. dflash8 and dflash16 fix the bundled DFlash verification width; dflash auto adapts between them. off uses ordinary generation. Sampled output differs from ordinary generation for the same seed."
+        "tooltip": "Speculative decoding. auto prefers adaptive native MTP, otherwise adaptive bundled DFlash when available. dflash8 and dflash16 fix the bundled DFlash verification width; dflash auto adapts between them. off uses ordinary generation. Sampled output differs from ordinary generation for the same seed."
       },
       "system_prompt": {
         "name": "system_prompt",
@@ -31267,7 +31393,7 @@
       },
       "mtp": {
         "name": "mtp",
-        "tooltip": "Speculative decoding. auto uses adaptive native MTP when available. dflash8 and dflash16 fix the bundled DFlash verification width; dflash auto adapts between them. off uses ordinary generation. Sampled output differs from ordinary generation for the same seed."
+        "tooltip": "Speculative decoding. auto prefers adaptive native MTP, otherwise adaptive bundled DFlash when available. dflash8 and dflash16 fix the bundled DFlash verification width; dflash auto adapts between them. off uses ordinary generation. Sampled output differs from ordinary generation for the same seed."
       },
       "system_prompt": {
         "name": "system_prompt",
@@ -31579,7 +31705,7 @@
     }
   },
   "TopazVideoEnhanceV2": {
-    "display_name": "Topaz Video Enhance",
+    "display_name": "Topaz Video Enhance (Legacy)",
     "description": "Breathe new life into video with powerful upscaling and recovery technology.",
     "inputs": {
       "video": {
@@ -31609,6 +31735,51 @@
       },
       "upscaler_model_upscaler_resolution": {
         "name": "upscaler_resolution"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "display_name": "Topaz Video Enhance",
+    "description": "Upscale video to FullHD or 4K and smooth its motion with frame interpolation.",
+    "inputs": {
+      "video": {
+        "name": "video"
+      },
+      "upscaler_model": {
+        "name": "upscaler_model"
+      },
+      "interpolation_model": {
+        "name": "interpolation_model"
+      },
+      "upscaler_model_sharpness": {
+        "name": "sharpness"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "upscaler_resolution"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "display_name": "Topaz Hyperion Video HDR & Bit Depth",
+    "description": "Convert SDR video to HDR, or 8-bit video to 10-bit, with Topaz Hyperion. Resolution and frame rate stay the same.",
+    "inputs": {
+      "video": {
+        "name": "video",
+        "tooltip": "Up to 9000 frames."
+      },
+      "model": {
+        "name": "model",
+        "tooltip": "HDR: converts SDR video to 10-bit HDR (PQ, BT.2020). Bit-Depth: converts 8-bit video to 10-bit and keeps it SDR."
       }
     },
     "outputs": {

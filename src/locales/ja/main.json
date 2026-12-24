@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "新しい{nodeType}ノードとして",
     "assetDetails": "アセットの詳細",
+    "assetId": "アセット ID",
+    "contentHash": "コンテンツハッシュ",
     "controls": "コントロール",
+    "copyAssetId": "アセット ID をコピー",
+    "copyContentHash": "コンテンツハッシュをコピー",
+    "copyFailed": "コピーできませんでした。テキストを選択して手動でコピーしてください。",
     "copyFileName": "ファイル名をコピー",
     "createdOn": "作成日: {date}",
     "details": "詳細",
@@ -982,6 +987,66 @@
     "savedIn": "保存先",
     "zoom": "ズーム",
     "zoomLevel": "ズーム: {level}"
+  },
+  "assetLineage": {
+    "aboutEditedVersions": "編集済みバージョンについて",
+    "andMore": "など",
+    "back": "戻る",
+    "cannotLoad": "現在、履歴を読み込めません",
+    "cannotLoadMore": "これ以上ファイルを読み込めませんでした。",
+    "cantMatch": "一致させられません",
+    "deleted": "削除済み",
+    "edited": "編集済み",
+    "editedFrom": "{file}から編集",
+    "editedVersionsHelp": "このバージョンの保存後にワークフローが編集された場合は、下部の「ワークフローとして開く」を使用して、実行された正確なバージョンを確認してください。",
+    "export": {
+      "description": "このファイルの履歴を ZIP としてダウンロードし、保存または共有できます。",
+      "downloaded": "履歴をダウンロードしました",
+      "excluded": "含まれない内容",
+      "failed": "履歴をエクスポートできませんでした。もう一度お試しください。",
+      "ids": "アセット ID とコンテンツハッシュ",
+      "included": "含まれる内容",
+      "limited": "1時間あたりのエクスポート上限に達しました。",
+      "people": "各ステップを実行したユーザーの名前",
+      "prompts": "プロンプト",
+      "steps": "すべてのステップとその実行時刻",
+      "title": "履歴をエクスポート",
+      "workflows": "ワークフロー名とバージョン"
+    },
+    "filesCount": "{count} ファイル | {count} ファイル",
+    "generationDetails": "生成の詳細",
+    "help": {
+      "copies": "このファイルと完全に同じ内容のファイルが複数あります。そのいずれもが、ここで使用されたファイルである可能性があります。",
+      "deleted": "プロジェクトメンバーが過去30日以内にこのファイルを削除しました。",
+      "editClaimed": "アップロードしたユーザーはmaskエディターでこれを編集したと述べていますが、確認することはできません。",
+      "editStripped": "このファイルは保存済みのワークフローなしでアップロードされました。",
+      "identical": "これらのファイルは同一ですが、一方が他方から作成されたことを意味するわけではありません。",
+      "partial": "このファイルの作成に使用された一部のファイルは、この一覧にない可能性があります。",
+      "sourcesGuessed": "Comfyはこのファイルのソースを記録していなかったため、これらはワークフローに基づく最良の推測です。",
+      "sourcesNotRecorded": "Comfyはこのファイルのソースを記録していませんでした。",
+      "tooMany": "このファイルは、一度に確認できる数を超えるファイルから作成されました。確認できなかったものは「利用不可」と表示されます。",
+      "workflowGone": "この実行では以下のファイルが使用されましたが、ワークフローが失われているため、どのファイルからこのファイルが作成されたかはわかりません。"
+    },
+    "noInputs": "ファイルを使用せずに作成",
+    "notChecked": "未確認",
+    "openedFiles": "開いたファイル",
+    "ranOn": "実行日時",
+    "runBy": "実行者",
+    "sameContentAs": "{file}と同じ内容",
+    "sameContentAsFiles": "{count}個のファイルと同じ内容",
+    "showMore": "さらに表示",
+    "showing": "{total}件中{shown}件を表示",
+    "sources": "ソース",
+    "tryAgain": "再試行",
+    "tryAgainIn": "{seconds}秒後に再試行してください。 | {seconds}秒後に再試行してください。",
+    "tryAgainInMinutes": "{minutes}分後に再試行してください。 | {minutes}分後に再試行してください。",
+    "unavailable": "利用不可",
+    "unsavedWorkflow": "未保存のワークフロー",
+    "uploaded": "このファイルはComfyで作成されたものではなくアップロードされたもののため、表示する実行はありません。",
+    "version": "v{version}",
+    "versionEdited": "バージョン{version}、編集済み",
+    "versionNotChecked": "バージョン{version}、未確認",
+    "workflow": "ワークフロー"
   },
   "auth": {
     "accountChanged": {
@@ -1707,6 +1772,7 @@
     "Hide Link": "リンクを非表示",
     "Hide Links": "リンクを非表示",
     "Horizontal": "水平",
+    "How it was made": "作成方法",
     "Inputs": "入力",
     "Left": "左",
     "Make Setter": "セッターを作成",
@@ -1767,7 +1833,9 @@
     "additionalInfo": "追加情報",
     "api": "API",
     "apiPricing": "API料金",
+    "becameAvailable": "${amount} が利用可能になりました",
     "charge": "請求",
+    "coveredEarlierUsage": "${amount} により以前の使用分が補填されました",
     "creditUnit": "クレジット | クレジット",
     "credits": "クレジット",
     "creditsAvailable": "利用可能なクレジット",
@@ -1840,6 +1908,7 @@
       "defaultCardBlockedTitle": "支払いページを開けませんでした",
       "deniedCreatorOnly": "このワークスペースを作成した人だけが、請求設定を完了できます。",
       "deniedTopupsPaused": "このワークスペースでは現在、クレジットのチャージが一時停止されています。",
+      "dialogLoadFailed": "このダイアログを開けませんでした。ページを再読み込みして、もう一度お試しください。",
       "howManyCredits": "いくつクレジットを追加しますか？",
       "insufficientMessage": "このワークフローを実行するのに十分なクレジットがありません。",
       "insufficientTitle": "クレジット不足",
@@ -5263,7 +5332,8 @@
     },
     "purchasesStopped": "現在、クレジットの購入はご利用いただけません",
     "switchWorkspace": "ワークスペースを切り替え",
-    "topUpCredits": "クレジットを追加購入"
+    "topUpCredits": "クレジットを追加購入",
+    "uncoveredUsage": "未補填の使用分"
   },
   "progressToast": {
     "allDownloadsCompleted": "すべてのダウンロードが完了しました",
@@ -6243,6 +6313,8 @@
       "dirtyCloseHint": "Shiftキーを押しながら閉じると、プロンプトなしで閉じます",
       "dirtyCloseReadOnly": "以下のファイルへの変更を保存する権限がありません。閉じると、未保存の変更は破棄されます。",
       "dirtyCloseReadOnlyTitle": "保存せずに閉じますか？",
+      "dirtyCloseSaveFailed": "「{workflow}」を保存できませんでした。変更内容を保持するため、タブは開いたままです。",
+      "dirtyCloseSaveSessionEnded": "セッションが終了したため、このワークフローを保存できませんでした。タブは開いたままです。保存するには再度サインインしてください。",
       "dirtyCloseTitle": "変更を保存しますか？",
       "renamedButBookmarksNotUpdated": "ワークフローの名前は変更されましたが、ブックマークを更新できませんでした",
       "status": {
@@ -7423,13 +7495,14 @@
           "title": "自動チャージには請求先住所が必要です"
         },
         "overLimit": {
-          "body": "このチャージは {attempted} となり、月間上限の残り {remaining} を超えるため、スキップされました。請求は行われていません。",
-          "bodyWithTax": "このチャージは税込みで {attempted} となり、月間上限の残り {remaining} を超えるため、スキップされました。請求は行われていません。",
+          "body": "このチャージには{attempted}かかります。これは月間上限の残り{remaining}を超えています。請求は発生していません。",
+          "bodyWithTax": "このチャージには税金を含めて{attempted}かかります。これは月間上限の残り{remaining}を超えています。請求は発生していません。",
           "title": "自動チャージをスキップしました"
         }
       },
       "billingAddress": {
         "action": "請求先住所を更新",
+        "autoTopUpSkippedBody": "税額を計算するには有効な請求先住所が必要です。自動チャージをスキップしたため、請求は発生していません。",
         "body": "次回の請求書の税額を計算するには、有効な請求先住所が必要です。",
         "openFailed": "請求プロファイルを開けませんでした。もう一度お試しください。",
         "title": "請求先住所を更新",
@@ -7660,7 +7733,7 @@
         "title": "メンバーはクレジット残高を確認できなくなります"
       },
       "taxExemption": {
-        "approved": "{from}から{to}まで、対象となる購入には税金がかかりません。",
+        "approved": "証明書の有効期間は{from}から{to}までです。",
         "contactSupport": "サポートに問い合わせる",
         "declined": "この証明書は受理できなかったため、引き続き税金が適用されます。ご不明な点がある場合は、サポートにお問い合わせください。",
         "dialog": {

@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "作为新的 {nodeType} 节点",
     "assetDetails": "资源详情",
+    "assetId": "资源 ID",
+    "contentHash": "内容哈希",
     "controls": "控件",
+    "copyAssetId": "复制资源 ID",
+    "copyContentHash": "复制内容哈希",
+    "copyFailed": "无法复制。请选择文本并自行复制。",
     "copyFileName": "复制文件名",
     "createdOn": "创建于 {date}",
     "details": "详情",
@@ -982,6 +987,66 @@
     "savedIn": "保存于",
     "zoom": "缩放",
     "zoomLevel": "缩放：{level}"
+  },
+  "assetLineage": {
+    "aboutEditedVersions": "关于已编辑版本",
+    "andMore": "以及更多",
+    "back": "返回",
+    "cannotLoad": "当前无法加载历史记录",
+    "cannotLoadMore": "无法加载更多文件。",
+    "cantMatch": "无法匹配",
+    "deleted": "已删除",
+    "edited": "已编辑",
+    "editedFrom": "编辑自 {file}",
+    "editedVersionsHelp": "如果在保存此版本后编辑了工作流，请使用底部的“作为工作流打开”查看实际运行的确切版本。",
+    "export": {
+      "description": "将此文件的历史记录下载为 ZIP 文件，以便保存或分享。",
+      "downloaded": "历史记录已下载",
+      "excluded": "不包含",
+      "failed": "无法导出历史记录。请重试。",
+      "ids": "资源 ID 和内容哈希",
+      "included": "包含内容",
+      "limited": "你已达到每小时导出限制。",
+      "people": "运行每个步骤的人员姓名",
+      "prompts": "提示词",
+      "steps": "每个步骤及其发生时间",
+      "title": "导出历史记录",
+      "workflows": "工作流名称和版本"
+    },
+    "filesCount": "{count} 个文件 | {count} 个文件",
+    "generationDetails": "生成详情",
+    "help": {
+      "copies": "有多个文件具有完全相同的内容。其中任意一个都可能是此处使用的文件。",
+      "deleted": "项目成员在过去 30 天内删除了此文件。",
+      "editClaimed": "上传者称他们在 mask 编辑器中编辑过此文件，但我们无法确认。",
+      "editStripped": "上传此文件时未附带其保存的工作流。",
+      "identical": "这些文件完全相同，但这并不意味着其中一个是由另一个生成的。",
+      "partial": "用于生成此文件的部分文件可能未列在此列表中。",
+      "sourcesGuessed": "Comfy 未记录此文件的来源，因此这些是我们根据工作流做出的最佳推测。",
+      "sourcesNotRecorded": "Comfy 未记录此文件的来源。",
+      "tooMany": "此文件由超过我们一次可检查数量的文件生成。无法检查的文件将显示为“不可用”。",
+      "workflowGone": "此次运行使用了以下文件，但其工作流已丢失，因此我们无法判断其中哪些文件生成了此文件。"
+    },
+    "noInputs": "未使用任何文件生成",
+    "notChecked": "未检查",
+    "openedFiles": "你打开的文件",
+    "ranOn": "运行于",
+    "runBy": "运行者",
+    "sameContentAs": "与 {file} 内容相同",
+    "sameContentAsFiles": "与 {count} 个文件内容相同",
+    "showMore": "显示更多",
+    "showing": "显示 {total} 个中的 {shown} 个",
+    "sources": "来源",
+    "tryAgain": "重试",
+    "tryAgainIn": "{seconds} 秒后重试。 | {seconds} 秒后重试。",
+    "tryAgainInMinutes": "{minutes} 分钟后重试。 | {minutes} 分钟后重试。",
+    "unavailable": "不可用",
+    "unsavedWorkflow": "未保存的工作流",
+    "uploaded": "此文件是上传的，并非在 Comfy 中生成，因此没有可显示的运行记录。",
+    "version": "v{version}",
+    "versionEdited": "版本 {version}，已编辑",
+    "versionNotChecked": "版本 {version}，未检查",
+    "workflow": "工作流"
   },
   "auth": {
     "accountChanged": {
@@ -1707,6 +1772,7 @@
     "Hide Link": "隐藏连线",
     "Hide Links": "隐藏连线",
     "Horizontal": "水平",
+    "How it was made": "制作方式",
     "Inputs": "输入",
     "Left": "左侧",
     "Make Setter": "创建设置器",
@@ -1767,7 +1833,9 @@
     "additionalInfo": "附加信息",
     "api": "API",
     "apiPricing": "API 价格",
+    "becameAvailable": "${amount} 已可用",
     "charge": "扣费",
+    "coveredEarlierUsage": "${amount} 已覆盖此前的用量",
     "creditUnit": "积分 | 积分",
     "credits": "积分",
     "creditsAvailable": "积分可用",
@@ -1840,6 +1908,7 @@
       "defaultCardBlockedTitle": "未打开付款页面",
       "deniedCreatorOnly": "只有创建此工作区的人才能完成其账单设置。",
       "deniedTopupsPaused": "此工作区当前已暂停充值。",
+      "dialogLoadFailed": "无法打开此对话框。请重新加载页面后重试。",
       "howManyCredits": "您想要多少积分？",
       "insufficientMessage": "您的积分不足，无法运行此工作流。",
       "insufficientTitle": "积分不足",
@@ -5263,7 +5332,8 @@
     },
     "purchasesStopped": "目前无法购买积分",
     "switchWorkspace": "切换工作区",
-    "topUpCredits": "充值积分"
+    "topUpCredits": "充值积分",
+    "uncoveredUsage": "未覆盖的用量"
   },
   "progressToast": {
     "allDownloadsCompleted": "所有下载已完成",
@@ -6243,6 +6313,8 @@
       "dirtyCloseHint": "按住 Shift 关闭而不提示",
       "dirtyCloseReadOnly": "您没有权限保存以下文件的更改。关闭将丢弃您未保存的更改。",
       "dirtyCloseReadOnlyTitle": "不保存并关闭？",
+      "dirtyCloseSaveFailed": "无法保存“{workflow}”。该标签页将保持打开，以保留你的更改。",
+      "dirtyCloseSaveSessionEnded": "你的会话已结束，因此无法保存此工作流。该标签页将保持打开；请重新登录后再保存。",
       "dirtyCloseTitle": "保存更改？",
       "renamedButBookmarksNotUpdated": "工作流已重命名，但无法更新你的书签",
       "status": {
@@ -7423,13 +7495,14 @@
           "title": "自动充值需要你的账单地址"
         },
         "overLimit": {
-          "body": "此次充值费用为 {attempted}，超过了你的每月限额中剩余的 {remaining}。你未被扣费。",
-          "bodyWithTax": "此次充值含税费用为 {attempted}，超过了你的每月限额中剩余的 {remaining}。你未被扣费。",
+          "body": "此次充值费用将为 {attempted}，超过了你的每月限额中剩余的 {remaining}。未向你收费。",
+          "bodyWithTax": "此次充值含税费用将为 {attempted}，超过了你的每月限额中剩余的 {remaining}。未向你收费。",
           "title": "已跳过自动充值"
         }
       },
       "billingAddress": {
         "action": "更新账单地址",
+        "autoTopUpSkippedBody": "我们需要有效的账单地址来计算税费。我们已跳过你的自动充值，因此未向你收费。",
         "body": "我们需要有效的账单地址，才能计算你下一张账单的税费。",
         "openFailed": "无法打开你的账单资料。请重试。",
         "title": "更新你的账单地址",
@@ -7660,7 +7733,7 @@
         "title": "成员将无法再查看积分余额"
       },
       "taxExemption": {
-        "approved": "从 {from} 至 {to}，符合条件的购买免税。",
+        "approved": "证书有效期为 {from} 至 {to}。",
         "contactSupport": "联系支持团队",
         "declined": "我们无法接受此证明，因此仍需缴税。如有疑问，请联系支持团队。",
         "dialog": {

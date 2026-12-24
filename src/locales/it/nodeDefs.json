@@ -2060,7 +2060,7 @@
       },
       "model": {
         "name": "modello",
-        "tooltip": "Seedance 2.6 per il modello più recente, video da 720p a 4k fino a 30 secondi; Seedance 2.5 per video da 480p a 4k fino a 30 secondi; Seedance 2.5 Draft per una rapida anteprima a 480p, il cui draft_task_id rende il risultato finale a 1080p o 4k nel nodo Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash per video a 480p e 720p fino a 30 secondi; Seedance 2.0 per la massima qualità e il 4k; Fast per l'ottimizzazione della velocità; Mini per la generazione più rapida e meno costosa."
+        "tooltip": "Seedance 2.6 per il modello più recente, video da 720p a 4k fino a 30 secondi; Seedance 2.6 Flash per video da 720p e 1080p a costo inferiore fino a 30 secondi; Seedance 2.5 per video da 480p a 4k fino a 30 secondi; Seedance 2.5 Draft per un'anteprima rapida a 480p, il cui draft_task_id esegue il rendering del risultato finale a 1080p o 4k nel nodo Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash per video da 480p e 720p fino a 30 secondi; Seedance 2.0 per la massima qualità e il 4k; Fast per l'ottimizzazione della velocità; Mini per la generazione più rapida e a costo più basso."
       },
       "model_duration": {
         "name": "durata"
@@ -2105,7 +2105,7 @@
       },
       "model": {
         "name": "modello",
-        "tooltip": "Seedance 2.6 per il modello più recente, video da 720p a 4k fino a 30 secondi; Seedance 2.5 per video da 480p a 4k fino a 30 secondi; Seedance 2.5 Draft per una rapida anteprima a 480p, il cui draft_task_id rende il risultato finale a 1080p o 4k nel nodo Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash per video a 480p e 720p fino a 30 secondi; Seedance 2.0 per la massima qualità e il 4k; Fast per l'ottimizzazione della velocità; Mini per la generazione più rapida e meno costosa."
+        "tooltip": "Seedance 2.6 per il modello più recente, video da 720p a 4k fino a 30 secondi; Seedance 2.6 Flash per video da 720p e 1080p a costo inferiore fino a 30 secondi; Seedance 2.5 per video da 480p a 4k fino a 30 secondi; Seedance 2.5 Draft per un'anteprima rapida a 480p, il cui draft_task_id esegue il rendering del risultato finale a 1080p o 4k nel nodo Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash per video da 480p e 720p fino a 30 secondi; Seedance 2.0 per la massima qualità e il 4k; Fast per l'ottimizzazione della velocità; Mini per la generazione più rapida e a costo più basso."
       },
       "model_auto_downscale": {
         "name": "ridimensionamento automatico in basso"
@@ -2158,7 +2158,7 @@
       },
       "model": {
         "name": "modello",
-        "tooltip": "Seedance 2.6 per il modello più recente, video da 720p a 4k fino a 30 secondi; Seedance 2.5 per video da 480p a 4k fino a 30 secondi; Seedance 2.5 Draft per una rapida anteprima a 480p, il cui draft_task_id rende il risultato finale a 1080p o 4k nel nodo Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash per video a 480p e 720p fino a 30 secondi; Seedance 2.0 per la massima qualità e il 4k; Fast per l'ottimizzazione della velocità; Mini per la generazione più rapida e meno costosa."
+        "tooltip": "Seedance 2.6 per il modello più recente, video da 720p a 4k fino a 30 secondi; Seedance 2.6 Flash per video da 720p e 1080p a costo inferiore fino a 30 secondi; Seedance 2.5 per video da 480p a 4k fino a 30 secondi; Seedance 2.5 Draft per un'anteprima rapida a 480p, il cui draft_task_id esegue il rendering del risultato finale a 1080p o 4k nel nodo Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash per video da 480p e 720p fino a 30 secondi; Seedance 2.0 per la massima qualità e il 4k; Fast per l'ottimizzazione della velocità; Mini per la generazione più rapida e a costo più basso."
       },
       "model_auto_downscale": {
         "name": "auto_downscale"
@@ -2215,7 +2215,7 @@
       },
       "model": {
         "name": "modello",
-        "tooltip": "Seedance 2.6 per il modello più recente, video da 720p a 4k fino a 30 secondi; Seedance 2.5 per video da 480p a 4k fino a 30 secondi; Seedance 2.5 Draft per una rapida anteprima a 480p, il cui draft_task_id rende il risultato finale a 1080p o 4k nel nodo Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash per video a 480p e 720p fino a 30 secondi; Seedance 2.0 per la massima qualità e il 4k; Fast per l'ottimizzazione della velocità; Mini per la generazione più rapida e meno costosa."
+        "tooltip": "Seedance 2.6 per il modello più recente, video da 720p a 4k fino a 30 secondi; Seedance 2.6 Flash per video da 720p e 1080p a costo inferiore fino a 30 secondi; Seedance 2.5 per video da 480p a 4k fino a 30 secondi; Seedance 2.5 Draft per un'anteprima rapida a 480p, il cui draft_task_id esegue il rendering del risultato finale a 1080p o 4k nel nodo Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash per video da 480p e 720p fino a 30 secondi; Seedance 2.0 per la massima qualità e il 4k; Fast per l'ottimizzazione della velocità; Mini per la generazione più rapida e a costo più basso."
       },
       "model_duration": {
         "name": "durata"
@@ -8022,7 +8022,7 @@
       },
       "prompt": {
         "name": "prompt",
-        "tooltip": "Descrizione facoltativa della clip che guida i dettagli migliorati. Lascia vuoto per un upscale neutro."
+        "tooltip": "Descrizione facoltativa della clip in frasi complete che guida i dettagli migliorati; la modalità creativa ignora le frasi di tre parole o meno. Lascia vuoto per un upscaling neutro."
       },
       "safety_tolerance": {
         "name": "tolleranza di sicurezza",
@@ -8038,7 +8038,7 @@
       },
       "video": {
         "name": "video",
-        "tooltip": "Clip sorgente da 1 a 20 secondi con un rapporto d'aspetto compreso tra 1:4 e 4:1. L'output viene renderizzato a 24 fps ed è limitato a circa 14,4 megapixel per fotogramma."
+        "tooltip": "Clip sorgente fino a 60 secondi con un rapporto d'aspetto compreso tra 1:4 e 4:1; le clip fino a 61 secondi vengono tagliate a 60. L'output mantiene la frequenza dei fotogrammi della sorgente fino a 30 fps (60 fps diventano 30 fps) ed è limitato a circa 14,4 megapixel per fotogramma."
       }
     },
     "outputs": {
@@ -8048,12 +8048,12 @@
     }
   },
   "FluxVideoUpscaleNodeV2": {
-    "description": "Aumenta la risoluzione di un video a 1080p, 2K o 4K, oppure da 1,5 a 3 volte, con la super-risoluzione FLUX, preservando fedelmente la sorgente o migliorandone creativamente i dettagli.",
-    "display_name": "Upscaling video Flux",
+    "description": "Esegue l'upscaling di un video a 1080p, 2K o 4K, oppure da 1 a 5 volte, con FLUX Video Upscaler V2, preservando precisamente la sorgente o migliorandone creativamente i dettagli.",
+    "display_name": "Upscaling video Flux V2",
     "inputs": {
       "auto_downscale": {
         "name": "auto_downscale",
-        "tooltip": "Ridimensiona verso il basso le sorgenti troppo grandi invece di rifiutarle: con un'area superiore a 2560x1440 pixel o oltre due terzi della risoluzione di destinazione (il fattore minimo è 1,5x). Il rapporto d'aspetto viene mantenuto."
+        "tooltip": "Ridimensiona verso il basso le sorgenti troppo grandi invece di rifiutarle: oltre 2560x1440 pixel di area o oltre la risoluzione di destinazione. Il rapporto d'aspetto viene preservato."
       },
       "control_after_generate": {
         "name": "controllo dopo la generazione"
@@ -8064,7 +8064,7 @@
       },
       "prompt": {
         "name": "prompt",
-        "tooltip": "Descrizione facoltativa della clip che guida i dettagli migliorati. Lascia vuoto per un upscaling neutro."
+        "tooltip": "Descrizione facoltativa della clip in frasi complete che guida i dettagli migliorati; la modalità creativa ignora le frasi di tre parole o meno. Lascia vuoto per un upscaling neutro."
       },
       "safety_tolerance": {
         "name": "safety_tolerance",
@@ -8076,16 +8076,47 @@
       },
       "target_resolution": {
         "name": "target_resolution",
-        "tooltip": "2K, 4K e 1080p adattano l'output entro 2560x1440, 3840x2160 o 1920x1080 (invertiti per le clip verticali). Una sorgente troppo piccola per riempirli al massimo 3x viene ingrandita di 3x e risulta più piccola."
+        "tooltip": "2K, 4K e 1080p adattano l'output entro 2560x1440, 3840x2160 o 1920x1080 (ruotati per le clip in verticale). Una sorgente troppo piccola per riempirli al fattore massimo (5x in modalità creativa, 3x in modalità precisa) risulta più piccola."
       },
       "video": {
         "name": "video",
-        "tooltip": "Clip sorgente da 1 a 20 secondi con un rapporto d'aspetto compreso tra 1:4 e 4:1. L'output viene renderizzato a 24 fps ed è limitato a circa 14,4 megapixel per fotogramma."
+        "tooltip": "Clip sorgente fino a 60 secondi con un rapporto d'aspetto compreso tra 1:4 e 4:1; le clip fino a 61 secondi vengono tagliate a 60. L'output mantiene la frequenza dei fotogrammi della sorgente fino a 30 fps (60 fps diventano 30 fps) ed è limitato a circa 14,4 megapixel per fotogramma."
       }
     },
     "outputs": {
       "0": {
         "tooltip": null
+      }
+    }
+  },
+  "ForecastCache": {
+    "description": "Salta le chiamate al modello finché la variazione prevista dall'ultimo passaggio calcolato rimane sotto la soglia e le prevede a partire dalle ultime chiamate calcolate.",
+    "display_name": "Cache di previsione",
+    "inputs": {
+      "end_percent": {
+        "name": "end_percent",
+        "tooltip": "I passaggi a partire da questo vengono sempre calcolati; prevedere gli ultimi passaggi riduce i dettagli fini."
+      },
+      "max_skip": {
+        "name": "max_skip",
+        "tooltip": "Numero massimo di passaggi previsti consecutivamente. L'estrapolazione oltre due passaggi sfoca le parti in movimento di un video; le immagini statiche ne tollerano di più."
+      },
+      "model": {
+        "name": "model",
+        "tooltip": "Il modello a cui aggiungere Forecast Cache."
+      },
+      "reuse_threshold": {
+        "name": "reuse_threshold",
+        "tooltip": "Variazione prevista accumulata prima che un passaggio venga calcolato di nuovo; valori più alti sono più veloci e meno fedeli."
+      },
+      "start_percent": {
+        "name": "start_percent",
+        "tooltip": "I passaggi precedenti a questo vengono sempre calcolati. La previsione necessita inoltre di tre passaggi calcolati su cui basarsi."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": "Il modello con Forecast Cache."
       }
     }
   },
@@ -11466,6 +11497,42 @@
     "outputs": {
       "0": {
         "tooltip": null
+      }
+    }
+  },
+  "IdeogramLayerizeApi": {
+    "description": "Divide un'immagine piatta in uno sfondo e livelli trasparenti separati usando Ideogram Layerize.",
+    "display_name": "Ideogram Layerize",
+    "inputs": {
+      "control_after_generate": {
+        "name": "controllo dopo la generazione"
+      },
+      "model": {
+        "name": "model",
+        "tooltip": "Modello da usare."
+      },
+      "model_prompt": {
+        "name": "prompt"
+      },
+      "model_resolution": {
+        "name": "risoluzione"
+      },
+      "model_seed": {
+        "name": "seed"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "sfondo",
+        "tooltip": "L'immagine con tutti gli oggetti separati rimossi."
+      },
+      "1": {
+        "name": "livelli",
+        "tooltip": "Livelli trasparenti dal basso verso l'alto, ciascuno ritagliato alle proprie dimensioni."
+      },
+      "2": {
+        "name": "layer_stack",
+        "tooltip": "Lo sfondo e tutti i livelli nelle loro posizioni originali, per Create Layered Image."
       }
     }
   },
@@ -24455,6 +24522,32 @@
       }
     }
   },
+  "PrunaLipsyncNode": {
+    "description": "Sincronizza le labbra di una persona in un video con un nuovo parlato usando Pruna P-Video-2 Pro Lipsync. Il parlato diventa la colonna sonora. L'output è a 24 fps.",
+    "display_name": "Pruna P-Video-2 Pro Lipsync",
+    "inputs": {
+      "audio": {
+        "name": "audio",
+        "tooltip": "Nuovo parlato, della durata di almeno 1 secondo. L'output dura quanto il più breve tra il video e l'audio; almeno uno dei due deve durare 60 secondi o meno."
+      },
+      "control_after_generate": {
+        "name": "controllo dopo la generazione"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Seed per la generazione. Lo stesso seed ripete il risultato."
+      },
+      "video": {
+        "name": "video",
+        "tooltip": "Video con un volto visibile, della durata di almeno 1 secondo e fino a 200 MB in formato MP4 H.264. In presenza di più volti, ne viene sincronizzato solo uno. L'output è al massimo in 1080p."
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
   "PrunaPVideoUpscaleNode": {
     "description": "Aumenta la risoluzione di un video a 720p, 1080p, 2K o 4K usando Pruna P-Video Upscale, mantenendone le proporzioni e l'audio.",
     "display_name": "Pruna P-Video Upscale",
@@ -24516,6 +24609,39 @@
       },
       "model_seed": {
         "name": "seme"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "PrunaReplaceNode": {
+    "description": "Sostituisci una o due persone in un video con le persone delle tue foto usando Pruna P-Video-2 Pro Replace, mantenendo il movimento, la videocamera e l'audio del video. L'output è a 24 fps.",
+    "display_name": "Pruna P-Video-2 Pro Replace",
+    "inputs": {
+      "control_after_generate": {
+        "name": "controllo dopo la generazione"
+      },
+      "images": {
+        "name": "immagini",
+        "tooltip": "Una foto per ogni nuova persona. Due foto corrispondono a due persone: senza un prompt sostituiscono le persone da sinistra a destra e, se il video mostra una sola persona, ne viene aggiunta una seconda."
+      },
+      "prompt": {
+        "name": "prompt",
+        "tooltip": "Facoltativo: chi diventa chi. Se il video contiene più persone o stacchi, indica chi sostituire in ogni inquadratura, ad esempio: 'In ogni inquadratura, sostituisci solo la giovane donna con la donna dell'immagine 1. Lascia invariato l'uomo anziano.' Fino a 5000 caratteri."
+      },
+      "resolution": {
+        "name": "risoluzione"
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Il seed controlla se il nodo deve essere rieseguito; i risultati non sono deterministici indipendentemente dal seed."
+      },
+      "video": {
+        "name": "video",
+        "tooltip": "Video di origine, della durata da 1 a 120 secondi, con un rapporto d'aspetto da 1:4 a 4:1."
       }
     },
     "outputs": {
@@ -31098,7 +31224,7 @@
       },
       "mtp": {
         "name": "mtp",
-        "tooltip": "Decodifica speculativa. auto usa MTP nativo adattivo quando disponibile. dflash8 e dflash16 fissano la larghezza di verifica DFlash inclusa; dflash auto si adatta tra i due. off usa la generazione ordinaria. L'output campionato differisce dalla generazione ordinaria con lo stesso seed."
+        "tooltip": "Decodifica speculativa. auto preferisce MTP nativo adattivo, altrimenti DFlash incluso adattivo quando disponibile. dflash8 e dflash16 fissano la larghezza di verifica di DFlash incluso; dflash si adatta automaticamente tra i due. off usa la generazione ordinaria. L'output campionato differisce dalla generazione ordinaria con lo stesso seed."
       },
       "prompt": {
         "name": "prompt"
@@ -31176,7 +31302,7 @@
       },
       "mtp": {
         "name": "mtp",
-        "tooltip": "Decodifica speculativa. auto usa MTP nativo adattivo quando disponibile. dflash8 e dflash16 fissano la larghezza di verifica DFlash inclusa; dflash auto si adatta tra i due. off usa la generazione ordinaria. L'output campionato differisce dalla generazione ordinaria con lo stesso seed."
+        "tooltip": "Decodifica speculativa. auto preferisce MTP nativo adattivo, altrimenti DFlash incluso adattivo quando disponibile. dflash8 e dflash16 fissano la larghezza di verifica di DFlash incluso; dflash si adatta automaticamente tra i due. off usa la generazione ordinaria. L'output campionato differisce dalla generazione ordinaria con lo stesso seed."
       },
       "prompt": {
         "name": "prompt"
@@ -31254,7 +31380,7 @@
       },
       "mtp": {
         "name": "mtp",
-        "tooltip": "Decodifica speculativa. auto usa MTP nativo adattivo quando disponibile. dflash8 e dflash16 fissano la larghezza di verifica DFlash inclusa; dflash auto si adatta tra i due. off usa la generazione ordinaria. L'output campionato differisce dalla generazione ordinaria con lo stesso seed."
+        "tooltip": "Decodifica speculativa. auto preferisce MTP nativo adattivo, altrimenti DFlash incluso adattivo quando disponibile. dflash8 e dflash16 fissano la larghezza di verifica di DFlash incluso; dflash si adatta automaticamente tra i due. off usa la generazione ordinaria. L'output campionato differisce dalla generazione ordinaria con lo stesso seed."
       },
       "prompt": {
         "name": "prompt"
@@ -31580,7 +31706,7 @@
   },
   "TopazVideoEnhanceV2": {
     "description": "Dai nuova vita ai video con una potente tecnologia di upscaling e recupero.",
-    "display_name": "Topaz Video Enhance",
+    "display_name": "Topaz Video Enhance (Legacy)",
     "inputs": {
       "dynamic_compression_level": {
         "name": "livello di compressione dinamica",
@@ -31609,6 +31735,51 @@
       },
       "video": {
         "name": "video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoEnhanceV3": {
+    "description": "Aumenta la risoluzione del video a FullHD o 4K e ne rende più fluido il movimento con l'interpolazione dei fotogrammi.",
+    "display_name": "Topaz Video Enhance",
+    "inputs": {
+      "interpolation_model": {
+        "name": "interpolation_model"
+      },
+      "upscaler_model": {
+        "name": "upscaler_model"
+      },
+      "upscaler_model_sharpness": {
+        "name": "nitidezza"
+      },
+      "upscaler_model_upscaler_resolution": {
+        "name": "upscaler_resolution"
+      },
+      "video": {
+        "name": "video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "tooltip": null
+      }
+    }
+  },
+  "TopazVideoHyperion": {
+    "description": "Converti video SDR in HDR, oppure video a 8 bit in 10 bit, con Topaz Hyperion. La risoluzione e la frequenza dei fotogrammi rimangono invariate.",
+    "display_name": "Topaz Hyperion Video HDR & Bit Depth",
+    "inputs": {
+      "model": {
+        "name": "modello",
+        "tooltip": "HDR: converte video SDR in HDR a 10 bit (PQ, BT.2020). Bit-Depth: converte video a 8 bit in 10 bit e lo mantiene SDR."
+      },
+      "video": {
+        "name": "video",
+        "tooltip": "Fino a 9000 fotogrammi."
       }
     },
     "outputs": {

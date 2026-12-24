@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "En tant que nouveau nœud {nodeType}",
     "assetDetails": "Détails de la ressource",
+    "assetId": "ID de la ressource",
+    "contentHash": "Hachage du contenu",
     "controls": "Commandes",
+    "copyAssetId": "Copier l’ID de la ressource",
+    "copyContentHash": "Copier le hachage du contenu",
+    "copyFailed": "Impossible de copier. Sélectionnez le texte et copiez-le vous-même.",
     "copyFileName": "Copier le nom du fichier",
     "createdOn": "Créé le {date}",
     "details": "Détails",
@@ -982,6 +987,66 @@
     "savedIn": "Enregistré dans",
     "zoom": "Zoom",
     "zoomLevel": "Zoom : {level}"
+  },
+  "assetLineage": {
+    "aboutEditedVersions": "À propos des versions modifiées",
+    "andMore": "et plus encore",
+    "back": "Retour",
+    "cannotLoad": "Impossible de charger l’historique pour le moment",
+    "cannotLoadMore": "Impossible de charger plus de fichiers.",
+    "cantMatch": "Impossible d’établir une correspondance",
+    "deleted": "Supprimé",
+    "edited": "Modifié",
+    "editedFrom": "Modifié à partir de {file}",
+    "editedVersionsHelp": "Si le workflow a été modifié après l’enregistrement de cette version, utilisez « Ouvrir comme workflow » en bas pour voir la version exacte qui a été exécutée.",
+    "export": {
+      "description": "Téléchargez l’historique de ce fichier au format ZIP pour le conserver ou le partager.",
+      "downloaded": "Historique téléchargé",
+      "excluded": "Non inclus",
+      "failed": "Impossible d’exporter l’historique. Réessayez.",
+      "ids": "ID des ressources et hachages de contenu",
+      "included": "Éléments inclus",
+      "limited": "Vous avez atteint la limite horaire d’exportation.",
+      "people": "Noms des personnes ayant exécuté chaque étape",
+      "prompts": "Prompts",
+      "steps": "Chaque étape et le moment où elle a eu lieu",
+      "title": "Exporter l’historique",
+      "workflows": "Noms et versions des workflows"
+    },
+    "filesCount": "{count} fichier | {count} fichiers",
+    "generationDetails": "Détails de la génération",
+    "help": {
+      "copies": "Plusieurs fichiers ont exactement ce contenu. N’importe lequel d’entre eux pourrait être celui utilisé ici.",
+      "deleted": "Un membre du projet a supprimé ce fichier au cours des 30 derniers jours.",
+      "editClaimed": "La personne ayant téléversé ce fichier indique l’avoir modifié dans l’éditeur de mask, mais nous ne pouvons pas le confirmer.",
+      "editStripped": "Ce fichier a été téléversé sans son workflow enregistré.",
+      "identical": "Ces fichiers sont identiques, mais cela ne signifie pas que l’un a été créé à partir de l’autre.",
+      "partial": "Certains fichiers utilisés pour créer celui-ci peuvent manquer dans cette liste.",
+      "sourcesGuessed": "Comfy n’a pas enregistré les sources de ce fichier ; il s’agit donc de notre meilleure estimation à partir du workflow.",
+      "sourcesNotRecorded": "Comfy n’a pas enregistré les sources de ce fichier.",
+      "tooMany": "Ce fichier a été créé à partir de plus de fichiers que nous ne pouvons en vérifier à la fois. Ceux que nous n’avons pas pu vérifier sont affichés comme indisponibles.",
+      "workflowGone": "Cette exécution a utilisé les fichiers ci-dessous, mais son workflow a disparu ; nous ne pouvons donc pas déterminer lesquels ont servi à créer ce fichier."
+    },
+    "noInputs": "Créé sans aucun fichier",
+    "notChecked": "Non vérifié",
+    "openedFiles": "Fichiers que vous avez ouverts",
+    "ranOn": "Exécuté le",
+    "runBy": "Exécuté par",
+    "sameContentAs": "Même contenu que {file}",
+    "sameContentAsFiles": "Même contenu que {count} fichiers",
+    "showMore": "Afficher plus",
+    "showing": "Affichage de {shown} sur {total}",
+    "sources": "Sources",
+    "tryAgain": "Réessayer",
+    "tryAgainIn": "Réessayer dans {seconds} seconde. | Réessayer dans {seconds} secondes.",
+    "tryAgainInMinutes": "Réessayer dans {minutes} minute. | Réessayer dans {minutes} minutes.",
+    "unavailable": "Indisponible",
+    "unsavedWorkflow": "Workflow non enregistré",
+    "uploaded": "Ce fichier a été téléversé, et non créé dans Comfy ; aucune exécution n’est donc à afficher.",
+    "version": "v{version}",
+    "versionEdited": "Version {version}, modifiée",
+    "versionNotChecked": "Version {version}, non vérifiée",
+    "workflow": "Workflow"
   },
   "auth": {
     "accountChanged": {
@@ -1707,6 +1772,7 @@
     "Hide Link": "Masquer le lien",
     "Hide Links": "Masquer les liens",
     "Horizontal": "Horizontal",
+    "How it was made": "Comment cela a été créé",
     "Inputs": "Entrées",
     "Left": "Gauche",
     "Make Setter": "Créer un setter",
@@ -1767,7 +1833,9 @@
     "additionalInfo": "Informations supplémentaires",
     "api": "API",
     "apiPricing": "Tarification de l’API",
+    "becameAvailable": "${amount} est devenu disponible",
     "charge": "Débiter",
+    "coveredEarlierUsage": "${amount} a couvert une utilisation antérieure",
     "creditUnit": "Crédit | Crédits",
     "credits": "Crédits",
     "creditsAvailable": "Crédits disponibles",
@@ -1840,6 +1908,7 @@
       "defaultCardBlockedTitle": "La page de paiement ne s'est pas ouverte",
       "deniedCreatorOnly": "Seule la personne qui a créé cet espace de travail peut finaliser la configuration de sa facturation.",
       "deniedTopupsPaused": "Les recharges de crédits sont actuellement suspendues pour cet espace de travail.",
+      "dialogLoadFailed": "Impossible d’ouvrir cette boîte de dialogue. Rechargez la page et réessayez.",
       "howManyCredits": "Combien de crédits souhaitez-vous ajouter ?",
       "insufficientMessage": "Vous n'avez pas assez de crédits pour exécuter ce workflow.",
       "insufficientTitle": "Crédits insuffisants",
@@ -5263,7 +5332,8 @@
     },
     "purchasesStopped": "L’achat de crédits n’est pas disponible pour le moment",
     "switchWorkspace": "Changer d’espace de travail",
-    "topUpCredits": "Recharger des crédits"
+    "topUpCredits": "Recharger des crédits",
+    "uncoveredUsage": "Utilisation non couverte"
   },
   "progressToast": {
     "allDownloadsCompleted": "Tous les téléchargements sont terminés",
@@ -6243,6 +6313,8 @@
       "dirtyCloseHint": "Maintenez Shift pour fermer sans invite",
       "dirtyCloseReadOnly": "Vous n’êtes pas autorisé à enregistrer les modifications apportées aux fichiers ci-dessous. La fermeture annulera vos modifications non enregistrées.",
       "dirtyCloseReadOnlyTitle": "Fermer sans enregistrer ?",
+      "dirtyCloseSaveFailed": "Impossible d’enregistrer « {workflow} ». L’onglet reste ouvert afin de conserver vos modifications.",
+      "dirtyCloseSaveSessionEnded": "Votre session a pris fin, ce workflow n’a donc pas pu être enregistré. L’onglet reste ouvert ; reconnectez-vous pour l’enregistrer.",
       "dirtyCloseTitle": "Enregistrer les modifications ?",
       "renamedButBookmarksNotUpdated": "Workflow renommé, mais vos favoris n’ont pas pu être mis à jour",
       "status": {
@@ -7423,13 +7495,14 @@
           "title": "Le rechargement automatique nécessite votre adresse de facturation"
         },
         "overLimit": {
-          "body": "Ce rechargement coûterait {attempted}, ce qui est supérieur aux {remaining} restants de votre limite mensuelle. Aucun montant ne vous a été facturé.",
-          "bodyWithTax": "Ce rechargement coûterait {attempted}, taxes comprises, ce qui est supérieur aux {remaining} restants de votre limite mensuelle. Aucun montant ne vous a été facturé.",
+          "body": "Cette recharge coûterait {attempted}, ce qui est supérieur aux {remaining} restant dans votre limite mensuelle. Vous n’avez pas été facturé.",
+          "bodyWithTax": "Cette recharge coûterait {attempted}, taxes comprises, ce qui est supérieur aux {remaining} restant dans votre limite mensuelle. Vous n’avez pas été facturé.",
           "title": "Rechargement automatique ignoré"
         }
       },
       "billingAddress": {
         "action": "Mettre à jour l’adresse de facturation",
+        "autoTopUpSkippedBody": "Nous avons besoin d’une adresse de facturation valide pour calculer la taxe. Nous avons ignoré votre recharge automatique, vous n’avez donc pas été facturé.",
         "body": "Nous avons besoin d’une adresse de facturation valide pour calculer la taxe sur votre prochaine facture.",
         "openFailed": "Impossible d’ouvrir votre profil de facturation. Réessayez.",
         "title": "Mettre à jour votre adresse de facturation",
@@ -7660,7 +7733,7 @@
         "title": "Les membres ne verront plus le solde de crédits"
       },
       "taxExemption": {
-        "approved": "Aucune taxe sur les achats couverts du {from} au {to}.",
+        "approved": "Certificat valide du {from} au {to}.",
         "contactSupport": "Contacter l’assistance",
         "declined": "Nous n’avons pas pu accepter ce certificat, les taxes s’appliquent donc toujours. Contactez l’assistance si vous avez des questions.",
         "dialog": {

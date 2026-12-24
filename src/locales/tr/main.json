@@ -954,7 +954,12 @@
   "assetDetails": {
     "asNewNode": "Yeni bir {nodeType} düğümü olarak",
     "assetDetails": "Varlık ayrıntıları",
+    "assetId": "Varlık kimliği",
+    "contentHash": "İçerik karması",
     "controls": "Kontroller",
+    "copyAssetId": "Varlık kimliğini kopyala",
+    "copyContentHash": "İçerik karmasını kopyala",
+    "copyFailed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
     "copyFileName": "Dosya adını kopyala",
     "createdOn": "{date} tarihinde oluşturuldu",
     "details": "Ayrıntılar",
@@ -982,6 +987,66 @@
     "savedIn": "Kaydedildiği yer",
     "zoom": "Yakınlaştırma",
     "zoomLevel": "Yakınlaştırma: {level}"
+  },
+  "assetLineage": {
+    "aboutEditedVersions": "Düzenlenmiş sürümler hakkında",
+    "andMore": "ve daha fazlası",
+    "back": "Geri",
+    "cannotLoad": "Geçmiş şu anda yüklenemiyor",
+    "cannotLoadMore": "Daha fazla dosya yüklenemedi.",
+    "cantMatch": "Eşleştirilemedi",
+    "deleted": "Silindi",
+    "edited": "Düzenlendi",
+    "editedFrom": "{file} dosyasından düzenlendi",
+    "editedVersionsHelp": "Bu sürüm kaydedildikten sonra iş akışı düzenlendiyse, çalışan tam sürümü görmek için alttaki 'İş akışı olarak aç' seçeneğini kullanın.",
+    "export": {
+      "description": "Saklamak veya paylaşmak için bu dosyanın geçmişini ZIP olarak indirin.",
+      "downloaded": "Geçmiş indirildi",
+      "excluded": "Dahil olmayanlar",
+      "failed": "Geçmiş dışa aktarılamadı. Tekrar deneyin.",
+      "ids": "Varlık kimlikleri ve içerik karmaları",
+      "included": "Dahil olanlar",
+      "limited": "Saatlik dışa aktarma sınırına ulaştınız.",
+      "people": "Her adımı çalıştıran kişilerin adları",
+      "prompts": "İstemler",
+      "steps": "Her adım ve gerçekleştiği zaman",
+      "title": "Geçmişi dışa aktar",
+      "workflows": "İş akışı adları ve sürümleri"
+    },
+    "filesCount": "{count} dosya | {count} dosya",
+    "generationDetails": "Oluşturma ayrıntıları",
+    "help": {
+      "copies": "Birden fazla dosya tam olarak bu içeriğe sahip. Bunlardan herhangi biri burada kullanılan dosya olabilir.",
+      "deleted": "Bir proje üyesi bu dosyayı son 30 gün içinde sildi.",
+      "editClaimed": "Yükleyen kişi bunu mask düzenleyicisinde düzenlediğini söylüyor, ancak bunu doğrulayamıyoruz.",
+      "editStripped": "Bu dosya, kaydedilmiş iş akışı olmadan yüklendi.",
+      "identical": "Bu dosyalar özdeş, ancak bu durum birinin diğerinden oluşturulduğu anlamına gelmez.",
+      "partial": "Bu dosyayı oluşturmak için kullanılan bazı dosyalar bu listede eksik olabilir.",
+      "sourcesGuessed": "Comfy bu dosyanın kaynaklarını kaydetmedi; dolayısıyla bunlar iş akışına dayanan en iyi tahminimizdir.",
+      "sourcesNotRecorded": "Comfy bu dosyanın kaynaklarını kaydetmedi.",
+      "tooMany": "Bu dosya, aynı anda kontrol edebileceğimizden daha fazla dosyadan oluşturuldu. Kontrol edemediklerimiz Kullanılamıyor olarak gösterilir.",
+      "workflowGone": "Bu çalıştırma aşağıdaki dosyaları kullandı, ancak iş akışı artık mevcut değil; bu nedenle hangilerinin bu dosyayı oluşturduğunu belirleyemiyoruz."
+    },
+    "noInputs": "Hiç dosya kullanılmadan oluşturuldu",
+    "notChecked": "Kontrol edilmedi",
+    "openedFiles": "Açtığınız dosyalar",
+    "ranOn": "Çalıştırıldığı yer",
+    "runBy": "Çalıştıran",
+    "sameContentAs": "{file} ile aynı içerik",
+    "sameContentAsFiles": "{count} dosyayla aynı içerik",
+    "showMore": "Daha fazla göster",
+    "showing": "{total} içinden {shown} gösteriliyor",
+    "sources": "Kaynaklar",
+    "tryAgain": "Tekrar dene",
+    "tryAgainIn": "{seconds} saniye sonra tekrar deneyin. | {seconds} saniye sonra tekrar deneyin.",
+    "tryAgainInMinutes": "{minutes} dakika sonra tekrar deneyin. | {minutes} dakika sonra tekrar deneyin.",
+    "unavailable": "Kullanılamıyor",
+    "unsavedWorkflow": "Kaydedilmemiş iş akışı",
+    "uploaded": "Bu dosya Comfy'de oluşturulmak yerine yüklendi; bu nedenle gösterilecek bir çalıştırma yok.",
+    "version": "v{version}",
+    "versionEdited": "Sürüm {version}, düzenlendi",
+    "versionNotChecked": "Sürüm {version}, kontrol edilmedi",
+    "workflow": "İş akışı"
   },
   "auth": {
     "accountChanged": {
@@ -1707,6 +1772,7 @@
     "Hide Link": "Bağlantıyı Gizle",
     "Hide Links": "Bağlantıları Gizle",
     "Horizontal": "Yatay",
+    "How it was made": "Nasıl oluşturuldu",
     "Inputs": "Girdiler",
     "Left": "Sol",
     "Make Setter": "Ayarlayıcı Oluştur",
@@ -1767,7 +1833,9 @@
     "additionalInfo": "Ek Bilgi",
     "api": "API",
     "apiPricing": "API Fiyatlandırması",
+    "becameAvailable": "${amount} kullanılabilir oldu",
     "charge": "Ücretlendirme",
+    "coveredEarlierUsage": "${amount} önceki kullanımı karşıladı",
     "creditUnit": "Kredi | Kredi",
     "credits": "Krediler",
     "creditsAvailable": "Mevcut kredi",
@@ -1840,6 +1908,7 @@
       "defaultCardBlockedTitle": "Ödeme sayfası açılmadı",
       "deniedCreatorOnly": "Yalnızca bu çalışma alanını oluşturan kişi faturalandırma kurulumunu tamamlayabilir.",
       "deniedTopupsPaused": "Kredi yüklemeleri şu anda bu çalışma alanı için duraklatıldı.",
+      "dialogLoadFailed": "Bu iletişim kutusu açılamadı. Sayfayı yeniden yükleyip tekrar deneyin.",
       "howManyCredits": "Kaç kredi eklemek istersiniz?",
       "insufficientMessage": "Bu iş akışını çalıştırmak için yeterli krediniz yok.",
       "insufficientTitle": "Yetersiz Kredi",
@@ -5263,7 +5332,8 @@
     },
     "purchasesStopped": "Şu anda kredi satın alma seçeneği mevcut değil",
     "switchWorkspace": "Çalışma alanını değiştir",
-    "topUpCredits": "Kredi yükle"
+    "topUpCredits": "Kredi yükle",
+    "uncoveredUsage": "Karşılanmamış kullanım"
   },
   "progressToast": {
     "allDownloadsCompleted": "Tüm indirmeler tamamlandı",
@@ -6243,6 +6313,8 @@
       "dirtyCloseHint": "Sormadan kapatmak için Shift tuşunu basılı tutun",
       "dirtyCloseReadOnly": "Aşağıdaki dosyalardaki değişiklikleri kaydetme izniniz yok. Kapatmak, kaydedilmemiş değişikliklerinizi atar.",
       "dirtyCloseReadOnlyTitle": "Kaydetmeden kapatılsın mı?",
+      "dirtyCloseSaveFailed": "\"{workflow}\" kaydedilemedi. Değişiklikleriniz korunsun diye sekme açık kalacak.",
+      "dirtyCloseSaveSessionEnded": "Oturumunuz sona erdiği için bu iş akışı kaydedilemedi. Sekme açık kalacak; kaydetmek için yeniden oturum açın.",
       "dirtyCloseTitle": "Değişiklikler Kaydedilsin mi?",
       "renamedButBookmarksNotUpdated": "İş akışı yeniden adlandırıldı, ancak yer imleriniz güncellenemedi",
       "status": {
@@ -7423,13 +7495,14 @@
           "title": "Otomatik yükleme için fatura adresiniz gerekiyor"
         },
         "overLimit": {
-          "body": "Bu yükleme {attempted} tutarında olurdu; bu, aylık limitinizde kalan {remaining} tutarından fazla. Sizden ücret alınmadı.",
-          "bodyWithTax": "Bu yükleme, vergi dahil {attempted} tutarında olurdu; bu, aylık limitinizde kalan {remaining} tutarından fazla. Sizden ücret alınmadı.",
+          "body": "Bu yükleme {attempted} tutacaktı; bu, aylık limitinizde kalan {remaining} tutardan fazladır. Ücret alınmadı.",
+          "bodyWithTax": "Bu yükleme vergiyle birlikte {attempted} tutacaktı; bu, aylık limitinizde kalan {remaining} tutardan fazladır. Ücret alınmadı.",
           "title": "Otomatik yükleme atlandı"
         }
       },
       "billingAddress": {
         "action": "Fatura adresini güncelle",
+        "autoTopUpSkippedBody": "Vergiyi hesaplamak için geçerli bir fatura adresine ihtiyacımız var. Otomatik yüklemenizi atladık; bu nedenle ücret alınmadı.",
         "body": "Bir sonraki faturanızdaki vergiyi hesaplamak için geçerli bir fatura adresine ihtiyacımız var.",
         "openFailed": "Faturalandırma profiliniz açılamadı. Tekrar deneyin.",
         "title": "Fatura adresinizi güncelleyin",
@@ -7660,7 +7733,7 @@
         "title": "Üyeler kredi bakiyesini artık göremeyecek"
       },
       "taxExemption": {
-        "approved": "{from} ile {to} tarihleri arasındaki kapsam dâhilindeki satın alımlarda vergi yoktur.",
+        "approved": "Sertifika {from} ile {to} arasında geçerlidir.",
         "contactSupport": "Destekle iletişime geç",
         "declined": "Bu belgeyi kabul edemedik, bu nedenle vergi hâlâ uygulanıyor. Sorularınız varsa destekle iletişime geçin.",
         "dialog": {
