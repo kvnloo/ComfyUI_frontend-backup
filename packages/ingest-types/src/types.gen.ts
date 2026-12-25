@@ -26061,6 +26061,13 @@ export type DeleteUserdataFileErrors = {
    */
   404: string
   /**
+   * The file is a workflow file and several of the caller's live workflows have its
+   * workflow name, so the workflow saved from it cannot be told apart. Nothing is
+   * deleted or retired, and a retry gets the same answer while the name stays shared.
+   *
+   */
+  409: string
+  /**
    * Internal server error.
    */
   500: string
