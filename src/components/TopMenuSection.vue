@@ -11,7 +11,7 @@
         :aria-hidden="isActionBarsHidden || isChromeHiddenByStartScreen"
         :class="
           cn(
-            'max-h-16 min-w-0 flex-1 transition-all duration-300 ease-in-out',
+            'max-h-16 min-w-0 flex-1 transition-all duration-300 ease-in-out max-sm:flex-none',
             startScreenChromeClass,
             isActionBarsHidden &&
               'max-h-0 -translate-x-8 overflow-hidden opacity-0',
@@ -21,14 +21,16 @@
         <SubgraphBreadcrumb />
       </div>
 
-      <div class="ml-(--comfy-canvas-gutter) flex flex-col items-end gap-1">
+      <div
+        class="ml-(--comfy-canvas-gutter) flex max-w-full min-w-0 flex-col items-end gap-1 max-sm:ml-1 max-sm:flex-1"
+      >
         <div
           data-testid="top-menu-actionbars"
           :inert="isActionBarsHidden || isChromeHiddenByStartScreen"
           :aria-hidden="isActionBarsHidden || isChromeHiddenByStartScreen"
           :class="
             cn(
-              'flex max-h-24 items-start gap-2 transition-all duration-300 ease-in-out',
+              'flex max-h-24 max-w-full flex-wrap items-start justify-end gap-2 transition-all duration-300 ease-in-out max-sm:max-h-40',
               startScreenChromeClass,
               isActionBarsHidden &&
                 'max-h-0 translate-x-8 overflow-hidden opacity-0',
@@ -40,7 +42,7 @@
             data-testid="action-bar-card"
             :class="
               cn(
-                'pointer-events-auto relative z-1 flex flex-col',
+                'pointer-events-auto relative z-1 flex max-w-full flex-col',
                 isActionbarContainerEmpty
                   ? 'has-[.border-dashed]:floating-panel'
                   : 'floating-panel',
@@ -50,7 +52,7 @@
             <div
               :class="
                 cn(
-                  'actionbar-container relative flex items-center gap-2',
+                  'actionbar-container relative flex max-w-full flex-wrap items-center justify-end gap-2 max-sm:grid max-sm:grid-cols-1 max-sm:justify-items-end',
                   isActionbarContainerEmpty &&
                     'w-0 min-w-0 has-[.border-dashed]:w-auto has-[.border-dashed]:min-w-auto',
                 )
@@ -68,87 +70,89 @@
                 :queue-overlay-expanded="isQueueOverlayExpanded"
                 @update:progress-target="updateProgressTarget"
               />
-              <CurrentUserButton
-                v-if="
-                  isLoggedIn &&
-                  !isIntegratedTabBar &&
-                  !flags.billingNewUxEnabled
-                "
-                class="shrink-0"
-              />
-              <LoginButton
-                v-else-if="
-                  !isLoggedIn &&
-                  !isIntegratedTabBar &&
-                  !flags.billingNewUxEnabled
-                "
-              />
-              <Button
-                v-if="managerState.shouldShowExtensionsButton.value"
-                :tooltip="t('menu.manageExtensions')"
-                tooltip-side="bottom"
-                variant="secondary"
-                size="icon"
-                :aria-label="t('menu.manageExtensions')"
-                @click="openCustomNodeManager"
-              >
-                <i class="icon-[comfy--extensions-blocks]" />
-                <span
-                  v-if="shouldShowRedDot"
-                  class="absolute top-0.5 right-1 size-2 rounded-full bg-destructive"
-                />
-              </Button>
-              <CloudButton
-                v-if="isCloudButtonShown || hasCloudUploadRecovery"
-                :show-cloud-action="isCloudButtonShown"
-              />
-              <Button
-                v-if="!isCloudButtonShown && isDeployButtonShown"
-                :tooltip="t('deployToComfyApi.buttonLabel')"
-                tooltip-side="bottom"
-                variant="secondary"
-                size="icon"
-                :aria-label="t('deployToComfyApi.buttonLabel')"
-                data-testid="run-bar-deploy"
-                @click="openDeployInstallationDialog"
-              >
-                <i class="icon-[lucide--rocket]" />
-              </Button>
-              <Button
-                v-if="isCloud && canShareWorkflow()"
-                :tooltip="t('actionbar.shareTooltip')"
-                tooltip-side="bottom"
-                variant="secondary"
-                size="icon"
-                :aria-label="t('actionbar.shareTooltip')"
-                @click="() => openShareDialog().catch(toastErrorHandler)"
-                @pointerenter="prefetchShareDialog"
-              >
-                <i class="icon-[comfy--send]" />
-              </Button>
-              <div v-if="!isPropertiesPanelOpen" class="relative">
-                <Button
-                  :tooltip="t('rightSidePanel.togglePanel')"
-                  tooltip-side="bottom"
-                  :class="
-                    cn(
-                      showErrorIndicatorOnPanelButton &&
-                        'outline-1 outline-destructive',
-                    )
+              <div class="flex items-center gap-2 empty:hidden">
+                <CurrentUserButton
+                  v-if="
+                    isLoggedIn &&
+                    !isIntegratedTabBar &&
+                    !flags.billingNewUxEnabled
                   "
+                  class="shrink-0"
+                />
+                <LoginButton
+                  v-else-if="
+                    !isLoggedIn &&
+                    !isIntegratedTabBar &&
+                    !flags.billingNewUxEnabled
+                  "
+                />
+                <Button
+                  v-if="managerState.shouldShowExtensionsButton.value"
+                  :tooltip="t('menu.manageExtensions')"
+                  tooltip-side="bottom"
                   variant="secondary"
                   size="icon"
-                  :aria-label="t('rightSidePanel.togglePanel')"
-                  @click="openPropertiesPanel"
+                  :aria-label="t('menu.manageExtensions')"
+                  @click="openCustomNodeManager"
                 >
-                  <i class="icon-[lucide--panel-right]" />
+                  <i class="icon-[comfy--extensions-blocks]" />
+                  <span
+                    v-if="shouldShowRedDot"
+                    class="absolute top-0.5 right-1 size-2 rounded-full bg-destructive"
+                  />
                 </Button>
-                <Badge
-                  v-if="showErrorIndicatorOnPanelButton"
-                  variant="dot"
-                  severity="danger"
-                  class="absolute -top-1 -right-1"
+                <CloudButton
+                  v-if="isCloudButtonShown || hasCloudUploadRecovery"
+                  :show-cloud-action="isCloudButtonShown"
                 />
+                <Button
+                  v-if="!isCloudButtonShown && isDeployButtonShown"
+                  :tooltip="t('deployToComfyApi.buttonLabel')"
+                  tooltip-side="bottom"
+                  variant="secondary"
+                  size="icon"
+                  :aria-label="t('deployToComfyApi.buttonLabel')"
+                  data-testid="run-bar-deploy"
+                  @click="openDeployInstallationDialog"
+                >
+                  <i class="icon-[lucide--rocket]" />
+                </Button>
+                <Button
+                  v-if="isCloud && canShareWorkflow()"
+                  :tooltip="t('actionbar.shareTooltip')"
+                  tooltip-side="bottom"
+                  variant="secondary"
+                  size="icon"
+                  :aria-label="t('actionbar.shareTooltip')"
+                  @click="() => openShareDialog().catch(toastErrorHandler)"
+                  @pointerenter="prefetchShareDialog"
+                >
+                  <i class="icon-[comfy--send]" />
+                </Button>
+                <div v-if="!isPropertiesPanelOpen" class="relative">
+                  <Button
+                    :tooltip="t('rightSidePanel.togglePanel')"
+                    tooltip-side="bottom"
+                    :class="
+                      cn(
+                        showErrorIndicatorOnPanelButton &&
+                          'outline-1 outline-destructive',
+                      )
+                    "
+                    variant="secondary"
+                    size="icon"
+                    :aria-label="t('rightSidePanel.togglePanel')"
+                    @click="openPropertiesPanel"
+                  >
+                    <i class="icon-[lucide--panel-right]" />
+                  </Button>
+                  <Badge
+                    v-if="showErrorIndicatorOnPanelButton"
+                    variant="dot"
+                    severity="danger"
+                    class="absolute -top-1 -right-1"
+                  />
+                </div>
               </div>
             </div>
             <FreeTierQuota v-if="!isActionbarFloating" />

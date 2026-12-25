@@ -20,14 +20,16 @@
       :style
       :class="
         cn(
-          'actionbar pointer-events-auto',
+          'actionbar pointer-events-auto max-w-full',
           isDragging && 'pointer-events-none select-none',
           !isDocked && 'fixed z-1 floating-panel',
         )
       "
       data-testid="actionbar-panel"
     >
-      <div class="relative flex items-center gap-2 select-none">
+      <div
+        class="relative flex items-center gap-2 select-none max-sm:flex-wrap max-sm:justify-end max-sm:gap-1"
+      >
         <span
           ref="dragHandleRef"
           :class="

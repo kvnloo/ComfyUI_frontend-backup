@@ -8,7 +8,7 @@
       size="unset"
       :class="
         cn(
-          'h-full gap-1.5 rounded-l-lg rounded-r-none px-4',
+          'h-full gap-1.5 rounded-l-lg rounded-r-none px-4 max-sm:gap-1 max-sm:px-1',
           !paymentRecoveryLock && 'font-light',
           blockedBy && 'opacity-50',
         )
